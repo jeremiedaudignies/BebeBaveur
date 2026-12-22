@@ -403,7 +403,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.6';
+const VERSION='3.7';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -699,7 +699,7 @@ function agir(S0,a,ct){
   const x0=xpDe(J);J.monstres++;ev('victoire',{id:cb.id,boss:cb.id===sc.boss});if(cb.id===sc.boss)S.aides=aides;if(cb.id!==sc.boss){const v=butin(ct.monstres[cb.id]);J.or=(J.or||0)+v;J.xp=x0+v;ev('or',{v,total:J.or,xp:cb.atb?x0:null});if(cb.atb&&niveauDe(J.xp)>niveauDe(x0))J.coeurs=Math.min(VIE,J.coeurs+2);
    if(aides.length)ev('renfort',{l:aides.map(i=>{const K=S.joueurs[i],w=Math.ceil(v/2),y=xpDe(K);K.or=(K.or||0)+w;K.xp=y+w;if(niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v:w,xp:y}})})}if(cb.id===sc.boss){S.vainqueur=S.actif;trophees();S.phase='fin';ev('fin');return}
   // récompense : une carte bonus du monde (ni piège, ni clé)
-  const p=S.pioches[cb.m],k=p.findIndex(id=>ct.cartes[id]&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0])};
+  const p=S.pioches[cb.m],k=p.findIndex(id=>ct.cartes[id]&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true)};
  const combattre=id=>{const f=forceMonstre(ct.monstres[id],J,S,ct,id);
   S.combat={id,m:M(),pv:f.pv,max:f.max,poing:f.poing,renf:f.renf,tour:'attaque',sort:null,charme:false,carapace:false};if(ct.avance){S.combat.atb=Avance.force(id,[S.actif],S,ct);if(ct.monstres[id].mega&&S.joueurs.length>1)S.combat.appel=true}else J.coeurs=Math.ceil(J.coeurs);ev('combat',{id})};
  const toucher=(cb,deg)=>{cb.pv=Math.max(0,cb.pv-deg);return cb.pv};
@@ -707,9 +707,9 @@ function agir(S0,a,ct){
    if(e.t==='perte'){ev('degats',{v:e.v,coeurs:Math.max(0,J.coeurs-e.v)});blesser(e.v)}
    if(e.t==='vole'){const m=M(),o=carteAuHasard(J);if(o)remettre(o.id,m);ev('perdu',{id:o?o.id:null})}
    if(e.t==='jambe'){const d=J.inv.find(x=>x.id===id);if(d)d.u=ct.cartes[id].usages||3;else J.inv.push({id,u:ct.cartes[id].usages||3})}}};
- const recevoir=id=>{const c=ct.cartes[id];S.etape='fini';
+ const recevoir=(id,butin)=>{const c=ct.cartes[id];S.etape='fini';
   if(c.cat==='piege'){J.pieges=(J.pieges||0)+1;ev('piege',{id});if(J.inv.some(o=>aEffet(o,'refaire',ct)))S.choix={id};else subir(id);return}
-  ev('tresor',{id});
+  ev('tresor',{id,butin});
   if(c.cat==='passage'){S.passages[id]=S.actif;return}
   if(c.immediat){for(const e of c.effets)if(e.t==='soin')soigner(soinDe(e.v,J,ct));return}
   J.inv.push(c.usages?{id,u:c.usages}:{id})};
@@ -1701,6 +1701,7 @@ async monde(x) {
   await montrer(rouleau(ct.scenarios[S.scenario].mondes[x.m].nom, 'geant'), 'leger', 1250);
 },
 async tresor(x) {
+  if (x.butin) return montrerButin(x);
   await montrerPrise(x, false);
 },
 async piege(x) {
@@ -2127,6 +2128,21 @@ async function coffre(j, id, neg) {
   return d;
 }
 // ... et c'est un monstre : sa carte jaillit du coffre, puis il la crève
+// carte gagnée au combat : elle suit la bourse, sans coffre ni attente
+async function montrerButin(x) {
+  sentir(x.j, 'souriant');
+  const d = document.createElement('div');
+  d.className = 'calque tresor bbGain';
+  d.innerHTML = '<div class="rayons"></div>' + portrait(x.j, 'souriant') + '<div class="gc surgit">' + vive(carte(x.id)) + '</div>';
+  document.body.append(d);
+  Bruit.carte();
+  Bruit.trophee();
+  Fx.eclat(LARG / 2, HAUT / 2, { n: 42, c: COUL.or, vit: 10, haut: 4, g: 0.3, s: 12, lum: false });
+  await dodo(4000);
+  d.classList.add('sortie');
+  await dodo(230);
+  d.remove();
+}
 async function montrerPrise(x, neg) {
   const d = await coffre(x.j, x.id, neg),
     humeur = neg ? 'fache' : 'souriant';
