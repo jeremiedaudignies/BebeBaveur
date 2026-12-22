@@ -102,7 +102,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .horreur{box-shadow:0 0 0 80px #080208}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='2.4';
+const VERSION='2.5';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -459,7 +459,9 @@ const Musique={
  fondre(v,vers,d=this.FONDU){v.de=this.niveau(v);v.vers=vers;v.t0=performance.now();v.d=d;clearTimeout(v.fin);
   if(v.g){const c=Bruit.c.currentTime,p=v.g.gain;p.cancelScheduledValues(c);p.setValueAtTime(v.de,c);p.linearRampToValueAtTime(vers,c+d)}
   if(!vers)v.fin=setTimeout(()=>v.a.pause(),d*1000+40)},
- jouer(k){if(!this.pret||k===this.cours)return;this.cours=k;const u=this.url(k)||null;if(u===this.src)return;this.src=u;this.fondre(this.m[0],0);if(!u)return;this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.a.src=u;v.a.loop=true;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1)}},
+ // la musique d'un monde reprend là où elle s'était arrêtée ; les autres repartent du début
+ pos:{},
+ jouer(k){if(!this.pret||k===this.cours)return;if(this.src&&SITUATIONS.Mondes[this.cours])this.pos[this.src]=this.m[0].saut??this.m[0].a.currentTime;this.cours=k;const u=this.url(k)||null;if(u===this.src)return;this.src=u;this.fondre(this.m[0],0);if(!u)return;this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.saut=SITUATIONS.Mondes[k]&&this.pos[u]||undefined;v.a.onloadedmetadata=()=>{if(v.saut)v.a.currentTime=v.saut;v.saut=undefined};v.a.src=u;v.a.loop=true;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1)}},
  jingle(k){const u=this.url(k);if(!this.pret||!u)return false;this.enJingle=k;this.fondre(this.m[0],0);this.fondre(this.j[0],0);this.j.reverse();const v=this.j[0];clearTimeout(v.fin);v.f0=this.FONDU;v.a.onloadedmetadata=()=>{v.f0=Math.min(this.FONDU,(v.a.duration||8)/4);this.fondre(v,1,v.f0)};v.a.src=u;v.a.play().catch(()=>{if(this.j[0]===v)this.couper()});return true},
  couper(){if(!this.pret)return;if(this.enJingle){this.enJingle=null;this.fondre(this.j[0],0,Math.max(.05,Math.min(this.j[0].f0||this.FONDU,(this.j[0].a.duration-this.j[0].a.currentTime)||this.FONDU)))}if(this.src){this.m[0].a.play().catch(()=>{});this.fondre(this.m[0],1)}},
  // attend un instant précis du son en cours (au plus 2 s de retard au chargement)
@@ -753,7 +755,7 @@ const Anim={
  async debut(){panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300)},
  async lancer(x){S.dernier=x.d;const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
  async bloque(){sentir(S.actif,'fache');Bruit.rate();pionDe(S.actif).animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260,iterations:2});await dodo(600)},
- async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,mz=CASES[av.joueurs[x.j].case][3];cadrerMonde(mz);await dodo(620);p.classList.add('marche');const n=x.chemin.length,t=n>8?130:255;
+ async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,mz=CASES[av.joueurs[x.j].case][3];cadrerMonde(mz);await dodo(620);p.classList.add('marche');const n=x.chemin.length,t=n>8?260:510;
   for(const k of x.chemin){const[a,b,,m]=CASES[k];if(m!==mz){mz=m;cadrerMonde(m)}p.style.transitionDuration=t*VITESSE+'ms';p.style.left=pc(a);p.style.top=pc(b);c.animate([{transform:'none'},{transform:'translateY(-42%) scale(1.120,1.080)',offset:.5},{transform:'scale(1.120,.860)',offset:.92},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++)}
   p.classList.remove('marche');p.style.transitionDuration='';await dodo(450)},
  async monde(x){jingle('porte','porte');ambiance();await montrer(rouleau(ct.scenarios[S.scenario].mondes[x.m].nom,'geant'),'leger',1250)},
