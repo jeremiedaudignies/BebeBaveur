@@ -409,7 +409,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .role.fait{grid-template-columns:120px 1fr;min-height:120px}.role.fait .tf{width:100px;height:120px}.role.fait p{font-size:29px;color:#fff}.role.fait.seul{grid-template-columns:1fr;text-align:center}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='4.3';
+const VERSION='4.4';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -2201,12 +2201,18 @@ async function coffre(j, id, neg) {
     { duration: 560 }
   );
   let i = 0,
-    sonne = false;
+    sonne = false,
+    crie = false;
   const temps = [1050, 2750, 4430, 5830, 6940, 7720, 8280];
   await BB.repere(t0, T, cleSon ? null : son, (ms) => {
     if (!son && !sonne && ms >= T * 1000 - 960) {
       sonne = true;
       Bruit.coffre();
+    }
+    // le monstre s'annonce depuis le coffre encore fermé
+    if (m && !crie && ms >= 5000) {
+      crie = true;
+      Bruit.cri(m.att, cle(id, m), true);
     }
     if (cleSon || i >= temps.length || ms < temps[i]) return;
     while (i < temps.length && ms >= temps[i]) i++;
@@ -2491,7 +2497,7 @@ async function crever(d, id) {
     );
   });
   Bruit.craque(1.13);
-  Bruit.cri(m.att, cle(id, m), true);
+  Bruit.cri(m.att, cle(id, m));
   BB.halo(c, COUL[t][1], w * 0.92, 390, true, d);
   Fx.eclat(c.x, c.y, { n: 36, c: COUL[t], vit: 13, s: 12, haut: 3, g: 0.22, lum: false });
   await dodo(462);
