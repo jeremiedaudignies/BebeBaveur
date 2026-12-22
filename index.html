@@ -224,15 +224,18 @@ function garnir(S,m,ct){
  // une clé encore cachée est posée au plus tard au 2e remplissage du monde
  S.poses=S.poses||{};S.poses[m]=(S.poses[m]||0)+1;if(S.poses[m]>=2){const c=p.findIndex(id=>ct.cartes[id]?.cat==='passage');if(c>=0&&libres.length>voulus.length)voulus.push(p[c])}
  const main=voulus.map(id=>{const k=p.indexOf(id);if(k>=0)p.splice(k,1);return id});while(main.length<libres.length&&p.length)main.push(p.pop());
- libres.forEach((c,i)=>{if(main[i])S.sol[c]=main[i]})}
-function nouvellePartie(ct,{scenario,joueurs,opts}){
+ // jamais deux fois de suite la même disposition : ni la même carte sur le même carré, ni les monstres aux mêmes places
+ S.avant=S.avant||{};const av=S.avant[m]||{},betes=o=>Object.keys(o).filter(c=>ct.monstres[o[c]]).sort().join();let pose,k=0;
+ do{const l=melange(libres);pose={};main.forEach((id,i)=>pose[l[i]]=id)}while(++k<200&&(libres.some(c=>pose[c]&&pose[c]===av[c])||betes(pose)&&betes(pose)===betes(av)));
+ Object.assign(S.sol,pose);S.avant[m]=pose}
+function nouvellePartie(ct,{scenario,joueurs,opts,avant}){
  const sc=ct.scenarios[scenario],hors=new Set((sc.garantis||[]).map(g=>g.carte)),pioches={};
  sc.mondes.forEach((m,i)=>{const p=[];
   for(const[id,n]of Object.entries(m.cartes||{}))if((ct.cartes[id]||ct.monstres[id])&&!hors.has(id)&&id!==sc.boss)for(let k=0;k<n;k++)p.push(id);
   pioches[i]=melange(p)});
  const S={phase:'jeu',scenario,opts:opts||{},actif:0,evN:Date.now(),evts:[],hist:[],passages:{},garantis:(sc.garantis||[]).map(()=>0),pioches,combat:null,choix:null,depl:null,etape:'de',trophees:{},vu:null,tour:1,
   joueurs:joueurs.map(j=>({nom:j.nom,fig:j.fig,visage:j.visage||null,coeurs:VIE,case:'D',inv:[],monstres:0,passe:0}))};
- S.sol={};sc.mondes.forEach((_,m)=>garnir(S,m,ct));return S;
+ S.sol={};S.avant=avant||{};sc.mondes.forEach((_,m)=>garnir(S,m,ct));return S;
 }
 function atouts(j,ct){ // meilleure arme + alliés, casque + bouclier
  const best=(cat,t)=>{let b=null;for(const o of j.inv){const c=ct.cartes[o.id];if(c&&c.cat===cat)for(const e of c.effets)if(e.t===t&&(!b||e.v>b.v))b={id:o.id,v:e.v}}return b};
@@ -354,7 +357,7 @@ function agir(S0,a,ct){
   if(!id&&force){const k=p.indexOf(force);if(k>=0)p.splice(k,1);id=force}
   if(!id)id=pose;
   else if(pose){ // carte posée remplacée par un passage : un monstre reste sur un autre carré, le reste retourne à la pioche
-   const a=ct.monstres[pose]&&JAUNES(M()).find(c=>S.sol[c]&&!ct.monstres[S.sol[c]]);if(a){remettre(S.sol[a],M());S.sol[a]=pose}else remettre(pose,M())}
+   const a=ct.monstres[pose]&&melange(JAUNES(M())).find(c=>S.sol[c]&&!ct.monstres[S.sol[c]]);if(a){remettre(S.sol[a],M());S.sol[a]=pose}else remettre(pose,M())}
   if(id)reveler(id);else{ev('vide');S.etape='fini'}};
  const o=a.i!=null?J.inv[a.i]:null,libre=!S.combat&&!S.choix;
  if(S.phase==='fin')return S0;
@@ -585,7 +588,7 @@ const rouleau=(t,c='')=>`<div class="rouleau ${c}"><span>${h(t)}</span></div>`;
 const actions={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;Bruit.reveil();const[n,...p]=b.dataset.a.split(':');actions[n]?.(...p)});
 function avertir(t){const b=$('#avis');b.textContent=t;b.classList.add('on');clearTimeout(avertir.t);avertir.t=setTimeout(()=>b.classList.remove('on'),2600)}
-const sauver=()=>mem.set('partie',S);
+const sauver=()=>{mem.set('partie',S);if(S?.avant)mem.set('places',S.avant)};
 async function jouer(a){
  if(occupe)return;occupe=true;document.body.classList.add('occupe');
  try{while(a){const n=agir(S,a,ct);if(n===S)break;const av=S;S=n;sauver();if(!S)break;
@@ -612,7 +615,7 @@ function preparation(){mem.set('prep',prep);document.body.className='accueil';
 actions.fig=i=>{const j=prep.joueurs[i],k=FIGS.indexOf(j.fig);for(let n=1;n<5;n++){const f=FIGS[(k+n)%4],a=prep.joueurs.find(x=>x.fig===f&&x!==j);if(!a||n===1&&prep.joueurs.length===4){if(a)a.fig=j.fig;j.fig=f;break}}Bruit.pas();preparation();rhabiller()};
 actions.plusJ=()=>{prep.joueurs.push({nom:'Joueur '+(prep.joueurs.length+1),fig:FIGS.find(f=>!prep.joueurs.some(j=>j.fig===f))});Bruit.pas();preparation()};
 actions.moinsJ=i=>{prep.joueurs.splice(i,1);preparation()};
-actions.lancerPartie=async()=>{await Visages.habiller(prep.joueurs);if($('.prep'))jouer({t:'nouvelle',...clone(prep)})};
+actions.lancerPartie=async()=>{await Visages.habiller(prep.joueurs);if($('.prep'))jouer({t:'nouvelle',...clone(prep),avant:mem.get('places')})};
 actions.accueil=()=>{if(!occupe){couche.innerHTML='';accueil()}};
 document.addEventListener('input',e=>{const v=e.target.dataset.vol;if(v){Musique.volumes(v,+e.target.value);e.target.nextElementSibling.textContent=e.target.value+' %'}if(e.target.dataset.nom!=null&&prep){prep.joueurs[e.target.dataset.nom].nom=e.target.value||'?';mem.set('prep',prep)}});
 document.addEventListener('change',e=>{if(e.target.id==='scen'){prep.scenario=e.target.value;preparation()}});
