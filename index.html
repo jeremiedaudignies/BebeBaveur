@@ -136,9 +136,10 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .progres{position:absolute;right:44px;top:calc(calc(var(--vh)*50) - 212px);width:380px;height:423px;z-index:4;padding:24px;display:grid;gap:18px;align-content:start;background:linear-gradient(#1b3260,#101f40);border:3px solid var(--trait);border-radius:24px;animation:surgit .45s}.progres h2{margin:0;font:700 40px var(--ti);color:#ffe9a8;transform-origin:0 50%}.progres h2 b{font-size:62px;color:#ffd04a}.xp i{background:linear-gradient(#ffe88a,#f0a020);transition:transform .12s}.gains{display:grid;gap:14px}.gains p{margin:0;display:grid;grid-template-columns:1fr 52px 28px 52px;font:700 26px var(--ti);text-align:right;animation:entre .4s}.gains span{text-align:left}.gains i{font-style:normal;color:#8fa6d0}.gains .pl{color:#8ef08a}
 .vieB{display:flex;align-items:center;gap:9px}.vieB em{font:700 17px var(--ti);color:#ffe27a;white-space:nowrap}.vieB .jau{flex:1;height:26px}.vieB .jau span{font-size:16px}.vieB .jau:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(4,12,34,.55) calc(10% - 2px) 10%)}.vieB .jau span{z-index:1}.autre .vieB em{font-size:13px}.autre .vieB .jau{height:17px}.autre .vieB .jau span{font-size:12px}
 .inter{cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;font-weight:600;margin-right:12px}.inter span{white-space:nowrap}.inter input{position:absolute;opacity:0;width:0;flex:none}.inter i{flex:none;width:74px;height:42px;border-radius:21px;background:#0a1530;border:2px solid #6d86b8;position:relative;transition:background .2s;justify-self:end}.inter i:after{content:'';position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#9fb2d8;transition:transform .2s}.inter input:checked+i{background:linear-gradient(#ffd766,#d8891c);border-color:#ffe08a}.inter input:checked+i:after{transform:translateX(32px);background:#fff}
+#brume{position:absolute;inset:0;pointer-events:none}#brume img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transition:opacity 1.8s ease-in-out}#brume .levee{opacity:0}#carteP{transition-duration:.9s}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.0';
+const VERSION='3.1';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -381,6 +382,9 @@ const clesDe=(sc,ct)=>[...new Set(sc.mondes.flatMap(m=>Object.keys(m.cartes||{})
 // un passage garanti se trouve dans les mondes situés avant son entrée
 const avantEntree=(sc,carte,m)=>{const k=sc.mondes.findIndex(x=>x.entree===carte);return k<0||m<k};
 const monde=j=>CASES[j.case][3];
+// un monde se découvre en arrivant sur sa première case, ou devant sa porte
+const decouvre=c=>CASES[c][3]+(CASES[c][2]==='k'?1:0);
+const decouvert=S=>Math.max(S.decouvert||0,S.zone||0,...S.joueurs.map(j=>decouvre(j.case)));
 const ouvert=(S,sc,m)=>sc.mondes.slice(1,m+1).every(x=>!x.entree||S.passages[x.entree]!=null);
 
 // cases accessibles : {case: chemin}. On s'arrête devant une porte fermée ; on ne revient pas sur ses pas dans un même déplacement.
@@ -454,7 +458,7 @@ function agir(S0,a,ct){
   for(const x of J.inv.slice())for(const e of ct.cartes[x.id]?.effets||[])if(e.t==='jambe'){moins+=e.v;x.u--;if(x.u<=0)perdre(J,x)}
   const total=Math.max(0,d-moins),options=accessibles(S,J,total,ct);ev('lancer',{d,moins,total});
   if(Object.keys(options).length){S.depl={total,options};S.etape='aller'}else{ev('bloque');S.etape='fini'}break}
- case'aller':{const p=S.depl?.options[a.c];if(!p||S.etape!=='aller')return S0;const m0=M();J.case=a.c;J.pas=(J.pas||0)+p.length;S.depl=null;S.etape='fini';ev('aller',{chemin:p});
+ case'aller':{const p=S.depl?.options[a.c];if(!p||S.etape!=='aller')return S0;const m0=M();J.case=a.c;J.pas=(J.pas||0)+p.length;S.depl=null;S.etape='fini';S.decouvert=Math.max(decouvert(S),...p.map(decouvre));ev('aller',{chemin:p});
   if(M()!==m0)ev('monde',{m:M()});const t=CASES[a.c][2];if(t==='j'&&(S.sol[a.c]||a.force))tirer(a.force);else if(t==='a')combattre(sc.boss);break}
  case'piege':{if(!S.choix)return S0;const id=S.choix.id;S.choix=null;
   if(!a.foulard){subir(id);break}
@@ -746,12 +750,16 @@ const reveler=l=>{for(const x of l||[]){const d=document.createElement('div');d.
 const visageCombat=h=>{sentir(S.actif,h==='neutre'?null:h);const i=$('#moi .osc img');if(i&&S)i.src=Visages.fig(S.joueurs[S.actif],h)};
 const pc=v=>(v/19.32).toFixed(3)+'%';
 function ecranJeu(){humeurs={};document.body.className='jeu';arene.hidden=true;couche.innerHTML='';
- app.innerHTML=`<main class="jeuM"><div class="plat" id="plat"><div id="carteP"><img class="fondP" src="${I('plateau')}" alt="Plateau"><div id="vides"></div><div id="faune"></div><div id="cases"></div><div id="pions">${S.joueurs.map((j,i)=>`<div class="pion" id="pion${i}"><div class="corps"><img decoding="sync" data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div></div>`).join('')}</div></div><div id="table"></div></div><aside id="pan"></aside></main>`;placer()}
+ app.innerHTML=`<main class="jeuM"><div class="plat" id="plat"><div id="carteP"><img class="fondP" src="${I('plateau')}" alt="Plateau"><div id="vides"></div><div id="faune"></div><div id="brume">${[1,2,3,4,5].map(m=>`<img src="${I('brume_'+m)}" alt="">`).join('')}</div><div id="cases"></div><div id="pions">${S.joueurs.map((j,i)=>`<div class="pion" id="pion${i}"><div class="corps"><img decoding="sync" data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div></div>`).join('')}</div></div><div id="table"></div></div><aside id="pan"></aside></main>`;placer()}
 function placer(sauf){const parCase={};S.joueurs.forEach((j,i)=>(parCase[j.case]=parCase[j.case]||[]).push(i));
  S.joueurs.forEach((j,i)=>{if(i===sauf)return;const p=$('#pion'+i),l=parCase[j.case],k=l.indexOf(i),[x,y]=CASES[j.case];p.style.left=pc(x+(l.length>1?(k-(l.length-1)/2)*46:0));p.style.top=pc(y);p.style.zIndex=Math.round(y)+(i===S.actif?3000:0);p.classList.toggle('actif',i===S.actif)})}
 const COTE=907,plan=t=>{const e=$('#carteP');if(e)e.style.transform=t};
 // cadre la carte sur les cases utiles ; si elles ne tiennent pas en hauteur, montre tout le plateau
-const viser=(...cs)=>{const y=cs.map(c=>CASES[c][1]*COTE/1932),a=Math.min(...y)-110,b=Math.max(...y)+50;b-a>HAUT?plan(`translate(${(COTE-HAUT)/2}px,0) scale(${HAUT/COTE})`):plan(`translate(0,${Math.max(HAUT-COTE,Math.min(0,HAUT/2-(a+b)/2))}px)`)};
+// tant que tous les mondes ne sont pas découverts, la vue s'arrête aux mondes connus (et aux cases où l'on peut aller)
+let vueA=0;const CONNU=[[0,515,526,907],[0,272,526,907]];
+const brume=v=>{vueA=v;document.querySelectorAll('#brume img').forEach((e,i)=>e.classList.toggle('levee',i<v));faune()};
+const viser=(...cs)=>{if(CONNU[vueA]){let[x0,y0,x1,y1]=CONNU[vueA];for(const c of cs){const[x,y]=CASES[c].map?.(v=>v*COTE/1932);x0=Math.min(x0,x-50);x1=Math.max(x1,x+50);y0=Math.min(y0,y-90);y1=Math.max(y1,y+50)}const k=Math.max(HAUT/COTE,Math.min(COTE/(x1-x0),HAUT/(y1-y0))),l=COTE*k;return plan(`translate(${l<=COTE?(COTE-l)/2:Math.max(COTE-l,Math.min(0,COTE/2-(x0+x1)/2*k))}px,${Math.max(HAUT-l,Math.min(0,HAUT/2-(y0+y1)/2*k))}px) scale(${k})`)}
+ const y=cs.map(c=>CASES[c][1]*COTE/1932),a=Math.min(...y)-110,b=Math.max(...y)+50;b-a>HAUT?plan(`translate(${(COTE-HAUT)/2}px,0) scale(${HAUT/COTE})`):plan(`translate(0,${Math.max(HAUT-COTE,Math.min(0,HAUT/2-(a+b)/2))}px)`)};
 const zoomer=(c,k=2.6)=>{const[x,y]=CASES[c].map?.(v=>v*COTE/1932)||[];plan(`translate(${Math.max(COTE-COTE*k,Math.min(0,COTE/2-x*k))}px,${Math.max(HAUT-COTE*k,Math.min(0,HAUT/2-y*k))}px) scale(${k})`)};
 // zoom sur un monde entier, le temps d'un déplacement
 const cadrerMonde=m=>{const l=Object.values(CASES).filter(c=>c[3]===m),r=COTE/1932,X=l.map(c=>c[0]*r),Y=l.map(c=>c[1]*r),x0=Math.min(...X)-70,x1=Math.max(...X)+70,y0=Math.min(...Y)-105,y1=Math.max(...Y)+50,k=Math.max(1.5,Math.min(2.4,COTE/(x1-x0),HAUT/(y1-y0)));plan(`translate(${Math.max(COTE-COTE*k,Math.min(0,COTE/2-(x0+x1)/2*k))}px,${Math.max(HAUT-COTE*k,Math.min(0,HAUT/2-(y0+y1)/2*k))}px) scale(${k})`)};
@@ -761,8 +769,8 @@ const vider=()=>{const e=$('#vides');if(e)e.innerHTML=Object.keys(CASES).filter(
 const suivre=()=>viser(S.joueurs[S.actif].case,...(S.etape==='aller'&&S.depl?Object.keys(S.depl.options):[]));
 // une seule musique par combat, du coffre jusqu'à la victoire : celle du monstre, sinon « Combat »
 const musCombat=m=>m?.musique&&Musique.url(m.musique)?m.musique:'combat';
-const ambiance=()=>{if(!S)return;S.zone=Math.max(S.zone||0,...S.joueurs.map(monde));faune();const m=ct.scenarios[S.scenario].mondes[S.zone];Musique.jouer(S.combat?musCombat(ct.monstres[S.combat.id]):m.musique)};
-function dessiner(){if(!S)return;if(S.phase==='fin')return void podium();if(!$('.jeuM'))return;ambiance();placer();panneau();vider();
+const ambiance=()=>{if(!S)return;S.zone=Math.max(S.zone||0,...S.joueurs.map(monde));const m=ct.scenarios[S.scenario].mondes[S.zone];Musique.jouer(S.combat?musCombat(ct.monstres[S.combat.id]):m.musique)};
+function dessiner(){if(!S)return;if(S.phase==='fin')return void podium();if(!$('.jeuM'))return;ambiance();brume(decouvert(S));placer();panneau();vider();
  const c=$('#cases');c.innerHTML=S.etape==='aller'&&S.depl&&!S.combat?Object.keys(S.depl.options).map(k=>{const[x,y,t]=CASES[k];return`<button class="cible ${t}${t==='j'&&!S.sol[k]?' v':''}" data-a="aller:${k}" style="left:${pc(x)};top:${pc(y)}" aria-label="Aller ici"></button>`}).join(''):'';
  if(!S.combat)suivre();if(S.combat){if(arene.hidden)areneOuvre();areneMaj()}else arene.hidden=true;
  couche.innerHTML=S.vu?`<div class="voile"><button class="fondV" data-a="fermerVu" aria-label="Fermer"></button><div class="eventail">${S.vu.cartes.map(id=>`<div>${carte(id)}</div>`).join('')}</div></div>`:S.choix?`<div class="voile piegeV"><div class="colC"><div class="gc">${carte(S.choix.id)}</div><div class="duo"><button class="btn grand" data-a="piege">Subir</button><button class="btn grand" data-a="piege:1"><img src="${I('c_foulard')}" alt="">Foulard</button></div></div></div>`:ui.modal?ui.modal():''}
@@ -854,11 +862,11 @@ const pionDe=j=>$('#pion'+j);
 const majCoeurs=(c)=>{const e=S.combat||!arene.hidden?$('#cmoi'):$('#cj');if(e)e.innerHTML=S.combat?.atb?'':arene.hidden?vie(S.joueurs[S.actif],c):coeurs(c,VIE)};
 const fermerArene=async()=>{if(arene.hidden)return;arene.animate([{clipPath:'circle(75% at 50% 45%)'},{clipPath:'circle(0% at 50% 45%)'}],{duration:420,easing:'ease-in'});await dodo(400);arene.hidden=true;suivre()};
 const Anim={
- async debut(){panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300)},
+ async debut(){brume(decouvert(S));panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300)},
  async lancer(x){S.dernier=x.d;const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
  async bloque(){sentir(S.actif,'fache');Bruit.rate();pionDe(S.actif).animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260,iterations:2});await dodo(600)},
  async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,mz=CASES[av.joueurs[x.j].case][3];cadrerMonde(mz);await dodo(620);p.classList.add('marche');const n=x.chemin.length,t=n>8?260:510;
-  for(const k of x.chemin){const[a,b,,m]=CASES[k];if(m!==mz){mz=m;cadrerMonde(m)}p.style.transitionDuration=t*VITESSE+'ms';p.style.left=pc(a);p.style.top=pc(b);c.animate([{transform:'none'},{transform:'translateY(-42%) scale(1.120,1.080)',offset:.5},{transform:'scale(1.120,.860)',offset:.92},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++)}
+  for(const k of x.chemin){const[a,b,,m]=CASES[k];if(m!==mz){mz=m;cadrerMonde(m)}p.style.transitionDuration=t*VITESSE+'ms';p.style.left=pc(a);p.style.top=pc(b);c.animate([{transform:'none'},{transform:'translateY(-42%) scale(1.120,1.080)',offset:.5},{transform:'scale(1.120,.860)',offset:.92},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++);if(decouvre(k)>vueA){brume(decouvre(k));viser();Bruit.charme();await dodo(1900);if(i<n)cadrerMonde(m)}}
   p.classList.remove('marche');p.style.transitionDuration='';await dodo(450)},
  async monde(x){jingle('porte','porte');ambiance();await montrer(rouleau(ct.scenarios[S.scenario].mondes[x.m].nom,'geant'),'leger',1250)},
  async tresor(x){const d=await coffre(x.j,x.id);d.insertAdjacentHTML('beforeend',`<div class="gc jaillit">${vive(carte(x.id))}</div>`);d.classList.add('ouvre');sentir(x.j,'souriant');$('.portrait',d).outerHTML=portrait(x.j,'souriant');Fx.eclat(LARG/2,HAUT*.62,{n:220,c:COUL.or,vit:20,s:14,v:85,haut:8,g:.32});Fx.explosion(LARG/2,HAUT*.55,'or');secousse(d,1.6);await dodo(6000);d.classList.add('sortie');await dodo(230);d.remove()},
@@ -953,7 +961,7 @@ const FAUNE=[
  ['chauve','chauve',9,0,'1520,430 1620,330 1740,400 1700,540 1580,520 1520,430'],
  ['dragon','dragon',22,0,'1080,1220 1250,1080 1480,1130 1720,960 1850,1130 1850,1130 1700,1330 1480,1540 1200,1420 1080,1220']];
 // l'animal d'un monde apparaît dès qu'un joueur l'atteint, et y reste
-function faune(){const f=$('#faune');if(!f||!S)return;const z=S.zone||0,k=COTE/1932;for(let m=+(f.dataset.n||0);m<=z;m++){if(!FAUNE[m])continue;const[b,cl,t,q,ch]=FAUNE[m];
+function faune(){const f=$('#faune');if(!f||!S)return;const z=vueA,k=COTE/1932;for(let m=+(f.dataset.n||0);m<=z;m++){if(!FAUNE[m])continue;const[b,cl,t,q,ch]=FAUNE[m];
   const e=document.createElement('span');e.className='bete '+cl;e.innerHTML=`<i>${BETES[b]}${b==='poisson'?'<u></u><u></u><u></u>':b==='dragon'?`<em>${BETES.flamme}</em>`:''}</i>`;f.append(e);
   const P=ch.split(' ').map(p=>p.split(',').map(v=>v*k)),D=P.map((p,i)=>i?Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])||34:0),L=D.reduce((a,b)=>a+b),K=[];let d=0,sens=1,
    T=(p,s)=>`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%) scaleX(${s})`;
