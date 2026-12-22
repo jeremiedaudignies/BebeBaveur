@@ -80,6 +80,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .portrait{position:absolute;left:46px;top:150px;width:330px;height:423px;z-index:2;border-radius:50%;border:6px solid #ffe08a;box-shadow:0 0 0 5px #5a3208,0 0 60px rgba(255,200,80,.7),0 18px 34px rgba(0,0,0,.6);object-fit:cover;animation:surgit .45s}.portrait.sans{border-radius:26px}.tresor .portrait{animation:surgit .45s,balance 1.6s .45s ease-in-out infinite}.piegeA .portrait{animation:surgit .45s,grogne .35s .45s ease-in-out infinite}
 @keyframes balance{50%{transform:translateY(-12px) rotate(2deg)}}@keyframes grogne{25%{transform:translateX(-5px) rotate(-1.5deg)}75%{transform:translateX(5px) rotate(1.5deg)}}
 .coffre svg{display:block;overflow:visible}.dedans{opacity:0}.ouvre .dedans{opacity:1}
+.actuel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(90px,1fr) auto auto auto;gap:9px;padding:12px}.actuel .tete.grande{width:100%;height:auto;min-height:0;border-width:3px;border-radius:20px}.tete.grande{container-type:size}.tete.grande img{height:max(152cqh,330px);top:4px}.actuel .id .trs{flex:none}.actuel .inv{grid-template-columns:repeat(6,1fr);max-height:112px;gap:7px}.actuel .inv:empty{display:none}.actuel .cj .ic{width:calc(10% - 2px)}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
@@ -607,7 +608,7 @@ const stats=(t,x)=>`<div class="stats"><span>+${t.att}${poing}</span><span>+${t.
 function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix;
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<img src="${I('t_'+k)}" alt="${h(TROPHEES[k].nom)}">`).join('');
  p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
- <section class="actuel"><div class="tete"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt=""></div><div class="id"><b>${h(J.nom)}</b>${stats(t,exp(S,A))}<div class="trs">${tro(A)}</div></div><div class="cj" id="cj">${coeurs(J.coeurs,VIE)}</div>
+ <section class="actuel"><div class="tete grande"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt=""></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A))}</div><div class="cj" id="cj">${coeurs(J.coeurs,VIE)}</div>
  <div class="inv">${J.inv.map((o,i)=>{const c=ct.cartes[o.id];return vign(o.id,o.cd?`<i>${o.cd}</i>`:o.u>1||c.cat==='piege'?`<i>${o.u}</i>`:'',(o.u===0?'use ':'')+(c.cat==='piege'?'mal ':'')+([t.arme?.id,t.casque?.id,t.bouclier?.id].includes(o.id)?'eqp':''),`data-a="carte:${A}:${i}"`)}).join('')}</div></section>
  <section class="autres">${S.joueurs.map((j,i)=>i===A?'':`<button class="autre" data-a="voir:${i}"><div class="tete"><img data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div><div><div class="nom"><b>${h(j.nom)}</b>${stats(atouts(j,ct),exp(S,i))}</div>${coeurs(j.coeurs,VIE)}</div></button>`).join('')}</section>
  <button class="lance ${pret?'pret':''}" data-a="lancer" ${pret?'':'disabled'} aria-label="Lancer le dé">${face(S.dernier||6)}<span>${S.etape==='aller'?'Choisis ta case':'Lancer'}</span></button>`}
@@ -745,7 +746,7 @@ const Visages={
  async habiller(joueurs){for(const j of joueurs){if(!j.visage||this.url[`${j.visage}|${j.fig}|neutre`])continue;
    try{const v=this.cache[j.visage]=this.cache[j.visage]||await Coffre.tx('visages','readonly',s=>s.get(j.visage));if(!v)continue;const f=await this.image(I(j.fig));
     for(const[h]of HUMEURS){const u=this.url[`${j.visage}|tete|${h}`]=this.url[`${j.visage}|tete|${h}`]||URL.createObjectURL(new Blob([v[h]],{type:'image/png'})),t=await this.image(u);this.url[`${j.visage}|${j.fig}|${h}`]=await this.composer(f,t,TETES[j.fig])}}catch(e){console.warn(e)}}},
- composer(f,t,cx){const P=34,k=2,c=document.createElement('canvas'),x=c.getContext('2d'),w=f.naturalWidth,hh=138,l=hh*.78;c.width=w*k;c.height=(460+P)*k;x.scale(k,k);x.drawImage(f,0,P,w,460);x.clearRect(0,0,w,P+97);
+ composer(f,t,cx){const P=34,k=2,c=document.createElement('canvas'),x=c.getContext('2d'),w=f.naturalWidth*460/f.naturalHeight,hh=138,l=hh*.78;c.width=w*k;c.height=(460+P)*k;x.scale(k,k);x.drawImage(f,0,P,w,460);x.clearRect(0,0,w,P+97);
   x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=8;x.shadowOffsetY=4;x.drawImage(t,cx-l/2,P+110-hh,l,hh);x.restore();x.lineWidth=2.5;x.strokeStyle='#241a1c';x.beginPath();x.ellipse(cx,P+110-hh/2,l/2,hh/2,0,0,7);x.stroke();
   return new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/png'))},
  async garder(id,prises){const v={};for(const[h]of HUMEURS)v[h]=await prises[h].blob.arrayBuffer();await Coffre.poser('visages',id,v);this.cache[id]=v;this.oublier(id)},
