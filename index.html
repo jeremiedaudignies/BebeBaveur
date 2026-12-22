@@ -403,7 +403,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.8';
+const VERSION='3.9';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1366,21 +1366,30 @@ const reveler=l=>{for(const x of l||[]){const d=document.createElement('div');d.
 const acteur=()=>!arene.hidden&&arene.classList.contains('atb')&&B?B.qui:S.actif;
 const visageCombat=h=>{sentir(acteur(),h==='neutre'?null:h);const i=$('#moi .osc img');if(i&&S)i.src=Visages.fig(S.joueurs[acteur()],h)};
 const pc=v=>(v/19.32).toFixed(3)+'%';
-function ecranJeu(){humeurs={};document.body.className='jeu';arene.hidden=true;couche.innerHTML='';
+function ecranJeu(){cam=null;large=false;humeurs={};document.body.className='jeu';arene.hidden=true;couche.innerHTML='';
  app.innerHTML=`<main class="jeuM"><div class="plat" id="plat"><div id="carteP"><img class="fondP" src="${I('plateau')}" alt="Plateau"><div id="vides"></div><div id="faune"></div><div id="brume">${[1,2,3,4,5].map(m=>`<img src="${I('brume_'+m)}" alt="">`).join('')}</div><div id="cases"></div><div id="pions">${S.joueurs.map((j,i)=>`<div class="pion" id="pion${i}"><div class="corps"><img decoding="sync" data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div></div>`).join('')}</div></div><div id="table"></div></div><aside id="pan"></aside></main>`;placer()}
 function placer(sauf){const parCase={};S.joueurs.forEach((j,i)=>(parCase[j.case]=parCase[j.case]||[]).push(i));
  S.joueurs.forEach((j,i)=>{if(i===sauf)return;const p=$('#pion'+i),l=parCase[j.case],k=l.indexOf(i),[x,y]=CASES[j.case];p.style.left=pc(x+(l.length>1?(k-(l.length-1)/2)*46:0));p.style.top=pc(y);p.style.zIndex=Math.round(y)+(i===S.actif?3000:0);p.classList.toggle('actif',i===S.actif)})}
 const COTE=907,plan=t=>{const e=$('#carteP');if(e)e.style.transform=t};
-// La caméra reste fixe sur les mondes connus et s'élargit à chaque découverte. Elle ne bouge sinon que si une case à montrer sort du cadre.
+// La caméra montre environ un quart de la carte, autour des personnages. S'ils sont trop loin l'un de l'autre, elle montre tous les mondes connus.
+// Elle ne bouge que si quelque chose à montrer approche du bord, pour ne pas fatiguer les yeux.
 let vueA=0;const CONNU=[[0,515,526,907],[0,260,526,907]];
 const brume=v=>{vueA=v;document.querySelectorAll('#brume img').forEach((e,i)=>e.classList.toggle('levee',i<v));faune()};
-const viser=(...cs)=>{const cadre=([x0,y0,x1,y1])=>{const k=Math.max(HAUT/COTE,Math.min(COTE/(x1-x0),HAUT/(y1-y0))),l=COTE*k;return{k,x:l<=COTE?(COTE-l)/2:Math.max(COTE-l,Math.min(0,COTE/2-(x0+x1)/2*k)),y:Math.max(HAUT-l,Math.min(0,HAUT/2-(y0+y1)/2*k))}};
- const b=(CONNU[vueA]||[0,0,COTE,COTE]).slice();let v=cadre(b);const P=cs.map(c=>[CASES[c][0]*COTE/1932,CASES[c][1]*COTE/1932]).filter(([x,y])=>{const X=x*v.k+v.x,Y=y*v.k+v.y;return X<24||X>COTE-24||Y<24||Y>HAUT-24});
- if(P.length){for(const[x,y]of P){b[0]=Math.min(b[0],x-50);b[2]=Math.max(b[2],x+50);b[1]=Math.min(b[1],y-60);b[3]=Math.max(b[3],y+50)}v=cadre(b)}
- plan(`translate(${v.x}px,${v.y}px) scale(${v.k})`)};
+const GROS=2;let cam=null,large=false;
+const boite=cs=>{const P=cs.map(c=>CASES[c].slice(0,2).map(v=>v*COTE/1932)),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);return[Math.min(...X)-42,Math.min(...Y)-84,Math.max(...X)+42,Math.max(...Y)+30]};
+const cadreDe=([x0,y0,x1,y1],max=GROS)=>{const k=Math.max(HAUT/COTE,Math.min(max,COTE/(x1-x0),HAUT/(y1-y0))),l=COTE*k;return{k,h:HAUT,x:l<=COTE?(COTE-l)/2:Math.max(COTE-l,Math.min(0,COTE/2-(x0+x1)/2*k)),y:Math.max(HAUT-l,Math.min(0,HAUT/2-(y0+y1)/2*k))}};
+const union=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+const viser=(...cs)=>{const b=boite(cs),tous=boite(S.joueurs.map(j=>j.case)),tient=(o,m=1)=>o[2]-o[0]<=COTE/GROS*m&&o[3]-o[1]<=HAUT/GROS*m;
+ // revenir au gros plan demande un peu plus de proximité que le quitter : pas de va-et-vient
+ large=!tient(tous,large?.9:1);let v;
+ if(large)v=cadreDe(union(CONNU[vueA]||[0,0,COTE,COTE],union(b,tous)),COTE);
+ else{const tout=union(b,tous),o=tient(tout)?tout:b,dedans=cam&&cam.k===GROS&&cam.h===HAUT&&o[0]*GROS+cam.x>=0&&o[2]*GROS+cam.x<=COTE&&o[1]*GROS+cam.y>=0&&o[3]*GROS+cam.y<=HAUT;v=dedans?cam:cadreDe(o)}
+ cam=v;plan(`translate(${v.x}px,${v.y}px) scale(${v.k})`)};
 // carrés jaunes déjà visités : vides comme les ronds
 const caseVide=(k,n='vide')=>`<img class="cv" data-c="${k}" src="${I('case_'+n)}" style="left:${pc(CASES[k][0])};top:${pc(CASES[k][1])}" alt="">`;
 const vider=()=>{const e=$('#vides');if(e)e.innerHTML=Object.keys(CASES).filter(k=>CASES[k][2]==='j'&&!S.sol[k]).map(k=>caseVide(k)).join('')};
+// pendant la marche : la position réelle du pion remplace celle déjà enregistrée
+const suivrePas=(i,k)=>{const j=S.joueurs[i],c=j.case;j.case=k;try{viser(k)}finally{j.case=c}};
 const suivre=()=>viser(S.joueurs[S.actif].case,...(S.etape==='aller'&&S.depl?Object.keys(S.depl.options):[]));
 // une seule musique par combat, du coffre jusqu'à la victoire : celle du monstre, sinon « Combat »
 const musCombat=m=>m?.musique&&Musique.url(m.musique)?m.musique:'combat';
@@ -1724,8 +1733,8 @@ const Anim={
  async lancer(x){S.dernier=x.d;const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
  async bloque(){sentir(S.actif,'fache');Bruit.rate();pionDe(S.actif).animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260,iterations:2});await dodo(600)},
  async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,av0=CASES[av.joueurs[x.j].case];c.animate([{transform:'none'},{transform:'scale(1.08,.9)'},{transform:'none'}],{duration:220*VITESSE,easing:BB.doux});await dodo(220);p.classList.add('marche');const n=x.chemin.length,t=n>8?260:510;
-  for(const k of x.chemin){const[a,b]=CASES[k];glisser(p,av0,CASES[k],t,'linear');av0=CASES[k];c.animate([{transform:'none',easing:BB.sortir},{transform:'translateY(-42%) scale(1.04,1.05)',offset:.48,easing:BB.lancer},{transform:'scale(1.09,.9)',offset:.9,easing:BB.poser},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++);
-   if(decouvre(k)>vueA){brume(decouvre(k));viser(k);Bruit.charme();await dodo(1900)}}
+  for(const k of x.chemin){suivrePas(x.j,k);const[a,b]=CASES[k];glisser(p,av0,CASES[k],t,'linear');av0=CASES[k];c.animate([{transform:'none',easing:BB.sortir},{transform:'translateY(-42%) scale(1.04,1.05)',offset:.48,easing:BB.lancer},{transform:'scale(1.09,.9)',offset:.9,easing:BB.poser},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++);
+   if(decouvre(k)>vueA){brume(decouvre(k));suivrePas(x.j,k);Bruit.charme();await dodo(1900)}}
   p.classList.remove('marche');await dodo(450)},
 async monde(x) {
   jingle('porte', 'porte');
