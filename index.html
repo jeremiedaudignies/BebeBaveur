@@ -97,9 +97,12 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .marches.n4{right:290px}.n4~.bbP{width:330px;right:-14px}.n4~.areuh{right:210px;bottom:232px}
 .acc{position:relative}.acc .maj{position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:18px;text-shadow:0 2px 5px #000}.maj .btn{min-width:170px}
 .tresor>.gc,.piegeA>.gc{width:min(calc(var(--vh)*60),470px)}
+.calque.horreur{background:radial-gradient(circle at 50% 78%,color-mix(in srgb,var(--c) 55%,#1a0208),#080208 72%)}.horreur .rayons{background:repeating-conic-gradient(color-mix(in srgb,var(--c) 60%,transparent) 0 9deg,transparent 9deg 18deg);animation:tourne 9s linear infinite reverse}.horreur .halo{background:radial-gradient(var(--c),transparent 66%)}.horreur .portrait{animation:surgit .3s,grogne .22s .3s linear infinite}.bond{position:absolute;left:330px;top:calc(calc(var(--vh)*50) - 350px);width:860px;height:680px;object-fit:contain;z-index:5;transform-origin:36% 96%;animation:bond .9s cubic-bezier(.2,.9,.3,1.100) both,souffle 1s .9s ease-in-out infinite;filter:drop-shadow(0 0 40px var(--c)) drop-shadow(0 20px 20px #000)}
+@keyframes bond{0%{transform:translateY(40px) scale(.05) rotate(-20deg);opacity:0}15%{opacity:1}45%{transform:translateY(-130px) scale(1.150) rotate(6deg)}65%{transform:translateY(20px) scale(1.060,.92)}100%{transform:none}}
+.horreur{box-shadow:0 0 0 80px #080208}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='2.2';
+const VERSION='2.3';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -754,10 +757,7 @@ const Anim={
   for(const k of x.chemin){const[a,b,,m]=CASES[k];if(m!==mz){mz=m;cadrerMonde(m)}p.style.transitionDuration=t*VITESSE+'ms';p.style.left=pc(a);p.style.top=pc(b);c.animate([{transform:'none'},{transform:'translateY(-42%) scale(1.120,1.080)',offset:.5},{transform:'scale(1.120,.860)',offset:.92},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++)}
   p.classList.remove('marche');p.style.transitionDuration='';await dodo(450)},
  async monde(x){jingle('porte','porte');ambiance();await montrer(rouleau(ct.scenarios[S.scenario].mondes[x.m].nom,'geant'),'leger',1250)},
- async tresor(x){const q=centre(pionDe(x.j),.5,.8);Fx.eclat(q.x,q.y,{n:40,c:COUL.or,haut:3});const cle=/^cle/.test(x.id)&&Musique.jingle('cle'),long=!cle&&Musique.jingle('tresor_pos'),T=long?BADABAM:1.1;if(!cle&&!long)Bruit.coffre();
-  const d=document.createElement('div');d.className='calque tresor';d.style.setProperty('--t',T+'s');d.innerHTML=`<div class="rayons"></div><div class="halo"></div><div class="coffre">${COFFRE}</div>${portrait(x.j,'neutre')}<div class="gc jaillit">${carte(x.id)}</div>`;document.body.append(d);const f=$('.coffre',d),t0=performance.now();
-  if(long){let on=true;Musique.instant(T-.12).then(()=>on=false);while(on){const k=Math.min(1,(performance.now()-t0)/T/1000);if(k>.06){const a=2+16*k*k;f.animate([0,1,-1,.7,-.7,0].map((v,i)=>({transform:`translate(${v*a}px,${i%2?-a*.6:0}px) rotate(${v*a*.28}deg) scale(${1+k*.16})`})),{duration:260});Fx.eclat(LARG/2,HAUT*.72,{n:3+k*k*26|0,c:COUL.or,vit:4+k*9,s:9,v:50,haut:2+k*4,g:.12})}await new Promise(r=>setTimeout(r,Math.max(270,900-900*k)))}}else await dodo(T*1000);
-  d.classList.add('ouvre');sentir(x.j,'souriant');$('.portrait',d).outerHTML=portrait(x.j,'souriant');Fx.eclat(LARG/2,HAUT*.62,{n:220,c:COUL.or,vit:20,s:14,v:85,haut:8,g:.32});Fx.explosion(LARG/2,HAUT*.55,'or');secousse(d,1.6);await dodo(6000);d.classList.add('sortie');await dodo(230);d.remove()},
+ async tresor(x){const d=await coffre(x.j,x.id);d.insertAdjacentHTML('beforeend',`<div class="gc jaillit">${carte(x.id)}</div>`);d.classList.add('ouvre');sentir(x.j,'souriant');$('.portrait',d).outerHTML=portrait(x.j,'souriant');Fx.eclat(LARG/2,HAUT*.62,{n:220,c:COUL.or,vit:20,s:14,v:85,haut:8,g:.32});Fx.explosion(LARG/2,HAUT*.55,'or');secousse(d,1.6);await dodo(6000);d.classList.add('sortie');await dodo(230);d.remove()},
  async piege(x){jingle('tresor_neg','piege');sentir(x.j,'fache');secousse($('#plat'),.8);if(!S.choix)await montrer(`${portrait(x.j,'fache')}<div class="gc tombe">${carte(x.id)}</div>`,'piegeA',6000)},
  async degats(x){sentir(x.j,'fache');const p=pionDe(x.j);Bruit.poison();const c=centre(p,.5,.4);Fx.explosion(c.x,c.y,'poison');pop(p,'-'+x.v);majCoeurs(x.coeurs);secousse($('#plat'),.6);await dodo(800)},
  async soin(x){if(!x.v)return;arene.hidden?sentir(x.j,'souriant'):visageCombat('souriant');Bruit.soin();const e=arene.hidden?pionDe(x.j):$('#moi'),c=centre(e,.5,.6);Fx.eclat(c.x,c.y,{n:44,c:['#ffd0d4','#ff6a78','#e3202f','#fff'],vit:4,haut:4,g:-.05,v:60});pop(e,'+'+x.v,'bien');majCoeurs(x.coeurs);await dodo(750)},
@@ -770,8 +770,8 @@ const Anim={
  // tous les carrés d'un monde visités : ils se retournent un à un et redeviennent jaunes
  async repousse(x){viser(...x.cases);Bruit.charme();await dodo(600);const l=x.cases.map(c=>$(`#vides [data-c="${c}"]`)).filter(Boolean);for(const e of l){e.animate([{transform:'translate(-50%,-50%) rotateY(0)'},{transform:'translate(-50%,-85%) scale(1.5) rotateY(90deg)'}],{duration:190*VITESSE,easing:'ease-in'}).onfinish=()=>{e.src=I('case_pleine');const q=centre(e);Fx.eclat(q.x,q.y,{n:34,c:COUL.or,vit:7,haut:2,s:9});Bruit.carte();e.animate([{transform:'translate(-50%,-85%) scale(1.5) rotateY(-90deg)'},{transform:'translate(-50%,-50%) scale(1.25)',offset:.7},{transform:'translate(-50%,-50%)'}],{duration:380*VITESSE,easing:'ease-out'})};await dodo(170)}await dodo(900)},
  async vide(){Bruit.rate();await dodo(300)},
- async combat(x){const J=S.joueurs[S.actif],m=def(x.id);Musique.jouer(null);Musique.jingle('monstre');$('#cases').innerHTML='';zoomer(J.case);await dodo(300);
-  await entree(x.id);const cb=S.combat;if(!cb)return;Musique.jouer(m.musique||'combat');if(Musique.enJingle)Musique.couper();areneOuvre();areneMaj();$('#sorts').innerHTML='';arene.animate([{clipPath:'circle(0% at 50% 45%)'},{clipPath:'circle(75% at 50% 45%)'}],{duration:480,easing:'ease-out'});osc('#moi').animate([{transform:'translateX(-768px)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.8,.3,1.200)'});osc('#lui').animate([{transform:'translateX(768px)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.3,1.200)'});await dodo(520);Bruit.terre();secousse(arene,.8);await dodo(280)},
+ async combat(x){const J=S.joueurs[S.actif],m=def(x.id);$('#cases').innerHTML='';if(x.id===ct.scenarios[S.scenario].boss){Musique.jouer(null);Musique.jingle('monstre');zoomer(J.case);await dodo(300);await entree(x.id)}else await surprise(x.id);
+  const cb=S.combat;if(!cb)return;Musique.jouer(m.musique||'combat');if(Musique.enJingle)Musique.couper();areneOuvre();areneMaj();$('#sorts').innerHTML='';arene.animate([{clipPath:'circle(0% at 50% 45%)'},{clipPath:'circle(75% at 50% 45%)'}],{duration:480,easing:'ease-out'});osc('#moi').animate([{transform:'translateX(-768px)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.8,.3,1.200)'});osc('#lui').animate([{transform:'translateX(768px)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.3,1.200)'});await dodo(520);Bruit.terre();secousse(arene,.8);await dodo(280)},
  async attaque(x){visageCombat('neutre');$('#sorts').innerHTML='';await rouler($('#deA'),x.d,true);if(x.sort)await sortilege(x.sort,'#lui');await reveler(x.revele);if(!x.deg){Bruit.rate();pop($('#lui'),'0');await dodo(700);return}
   await frapper(x);majLui(x.pv);if(x.deg)visageCombat('souriant');await encaisser('#lui',x.deg,1,x.pv<=0?'BAM !':x.d===3?'BIM !':'PAF !')},
  async jet(x){$('#sorts').innerHTML='';const a=centre($('#moi'),.8,.3),b=centre($('#lui')),i=document.createElement('img');i.src=sprite(x.id);i.className='jete';i.style.left=a.x+'px';i.style.top=a.y+'px';document.body.append(i);Bruit.elan();i.animate([{transform:'translate(-50%,-50%) rotate(0)'},{transform:`translate(calc(-50% + ${(b.x-a.x)/2}px),calc(-50% - 170px)) rotate(360deg)`,offset:.5},{transform:`translate(calc(-50% + ${b.x-a.x}px),calc(-50% + ${b.y-a.y}px)) rotate(720deg)`}],{duration:620*VITESSE});await dodo(600);i.remove();await reveler(x.revele);if(!x.deg){visageCombat('fache');pop($('#lui'),'0');await dodo(900);return}Bruit.poison();Fx.explosion(b.x,b.y,def(x.id).effets[0].e==='raclette'?'or':'poison');majLui(x.pv);await encaisser('#lui',x.deg,1,'GLOUPS !')},
@@ -792,7 +792,22 @@ const Anim={
  async fin(){arene.hidden=true;await Fin.generique();await Fin.comptage()},
 };
 const BADABAM=9; // seconde du BADABAM dans le son « Carte bonus »
-// pas lourds, tremblements, cris et yeux dans le noir, puis le monstre se montre à la 9e seconde
+// le coffre tremble jusqu'au BADABAM : rien ne dit encore si c'est une carte ou un monstre
+async function coffre(j,id){
+ const q=centre(pionDe(j),.5,.8);Fx.eclat(q.x,q.y,{n:40,c:COUL.or,haut:3});const cle=/^cle/.test(id)&&Musique.jingle('cle'),long=!cle&&Musique.jingle('tresor_pos'),T=long?BADABAM:1.1;if(!cle&&!long)Bruit.coffre();
+ const d=document.createElement('div');d.className='calque tresor';d.style.setProperty('--t',T+'s');d.innerHTML=`<div class="rayons"></div><div class="halo"></div><div class="coffre">${COFFRE}</div>${portrait(j,'neutre')}`;document.body.append(d);const f=$('.coffre',d),t0=performance.now();
+ if(!long){await dodo(T*1000);return d}
+ let on=true;Musique.instant(T-.12).then(()=>on=false);while(on){const k=Math.min(1,(performance.now()-t0)/T/1000);if(k>.06){const a=2+16*k*k;f.animate([0,1,-1,.7,-.7,0].map((v,i)=>({transform:`translate(${v*a}px,${i%2?-a*.6:0}px) rotate(${v*a*.28}deg) scale(${1+k*.16})`})),{duration:260});Fx.eclat(LARG/2,HAUT*.72,{n:3+k*k*26|0,c:COUL.or,vit:4+k*9,s:9,v:50,haut:2+k*4,g:.12})}await new Promise(r=>setTimeout(r,Math.max(270,900-900*k)))}
+ return d}
+// ... et c'est un monstre : il bondit du coffre, puis sa carte s'affiche
+async function surprise(id){
+ const m=def(id),t=COUL[m.att]?m.att:'coup',j=S.actif,d=await coffre(j,id),gros=sprite(id)!==image(id);
+ Musique.jouer(null);if(Musique.enJingle&&!Musique.jingle('monstre'))Musique.couper();d.style.setProperty('--c',COUL[t][2]);d.classList.add('ouvre','horreur');sentir(j,'fache');$('.portrait',d).outerHTML=portrait(j,'fache');
+ if(gros)d.insertAdjacentHTML('beforeend',`<img class="bond" src="${sprite(id)}" alt="">`);Bruit.combat();Bruit.cri(m.att);Fx.explosion(LARG/2,HAUT*.62,t);Fx.eclat(LARG/2,HAUT*.62,{n:200,c:COUL[t],vit:20,s:16,v:80,haut:7,g:.3});secousse(d,3);
+ if(gros){await dodo(420);Bruit.terre();secousse(d,3.5);await dodo(480);Bruit.cri(m.att);secousse(d,2.5);await dodo(1100);$('.bond',d).remove()}
+ d.insertAdjacentHTML('beforeend',`<div class="gc jaillit">${carte(id,{...m,coeurs:S.combat?.pv??m.coeurs,poing:S.combat?.poing??m.poing})}</div>`);secousse(d,1.5);
+ await dodo(4000);sentir(j);d.classList.add('sortie');await dodo(230);d.remove()}
+// boss final : pas lourds, tremblements, cris et yeux dans le noir, puis le monstre se montre à la 9e seconde
 async function entree(id){
  const m=def(id),t=m.att||'morsure',T=9,t0=performance.now(),son=Musique.enJingle==='monstre',d=document.createElement('div'),ombre=sprite(id)!==image(id);
  d.className='calque entree';d.style.setProperty('--t',T+'s');d.style.setProperty('--c',(COUL[t]||COUL.coup)[2]);
