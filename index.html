@@ -103,7 +103,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .grandT .gc{width:min(calc(var(--vh)*43),100%)}.actuel .id .trs button{display:block;margin:-4px 0}.actuel .id .trs img{width:34px;height:42px}.actuel .id .trs{gap:3px}.tro .bs b .ic{width:1em;height:1em}.tro .bs span{line-height:1.150}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='2.6';
+const VERSION='2.7';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -892,7 +892,7 @@ const Fin={
    <h3>Et dans leurs propres rôles</h3>${['bebe','papamouth','maman',...melange(Object.keys(ROLES).filter(k=>!['bebe','papamouth','maman'].includes(k))).slice(0,4)].map(role).join('')}
    <h3>Équipe technique</h3><dl><dt>Bave épongée</dt><dd>${37+S.tour} litres</dd><dt>« C'est pas juste ! » entendus</dt><dd>${12+S.tour*2}</dd><dt>Bavoirs utilisés</dt><dd>0 (hélas)</dd><dt>Cascades</dt><dd>${S.joueurs.reduce((n,j)=>n+(j.ko||0),0)} K.O. sans filet</dd><dt>Lancers de dé truqués</dt><dd>On ne dira rien</dd></dl>
    <h2>Aucun mammouth n'a été maltraité<br>pendant cette partie.</h2><h3>Enfin, presque.</h3><h2>Merci à ${h(v.nom)}<br>pour le coup final !</h2></div></div><div class="poursuite"></div></main>`;
-  await Promise.all([...document.querySelectorAll('.defile img')].map(i=>i.decode?.().catch(()=>{})));const d=$('.defile'),H=d.offsetHeight,a=d.animate([{transform:`translateY(${HAUT}px)`},{transform:`translateY(${-H}px)`}],{duration:(H+HAUT)/92*1000*VITESSE,fill:'both'});
+  await Promise.all([...document.querySelectorAll('.defile img')].map(i=>i.decode?.().catch(()=>{})));const d=$('.defile'),H=d.offsetHeight,a=d.animate([{transform:`translateY(${HAUT}px)`},{transform:`translateY(${-H}px)`}],{duration:(H+HAUT)/50*1000*VITESSE,fill:'both'});
   let fini=false;a.onfinish=()=>fini=true;this.courir(()=>!fini&&!this.vite);while(!fini&&!this.vite)await new Promise(r=>setTimeout(r,60));a.cancel();d.remove()},
  // en bas de l'écran : les héros poursuivent le bébé... puis c'est l'inverse
  async courir(actif){let sens=1;while(actif()){await this.attendre(2500);const p=$('.poursuite');if(!p||!actif())return;const he=S.joueurs.map(j=>`<img src="${Visages.fig(j,sens>0?'souriant':'fache')}" alt="">`).join(''),b=`<img class="bb" src="${sprite('bebe')}" alt="">`;p.innerHTML=`<div class="${sens>0?'':'inv'}">${sens>0?he+b:he+'<u></u>'+b}</div>`;const e=p.firstChild,w=e.offsetWidth;for(const i of e.children)i.animate([{transform:'none'},{transform:'translateY(-26px) rotate(5deg)'},{transform:'none'}],{duration:330+Math.random()*120,iterations:40});Bruit.cri('bave');
