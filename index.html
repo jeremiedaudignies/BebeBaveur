@@ -102,7 +102,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .horreur{box-shadow:0 0 0 80px #080208}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='2.3';
+const VERSION='2.4';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -792,9 +792,9 @@ const Anim={
  async fin(){arene.hidden=true;await Fin.generique();await Fin.comptage()},
 };
 const BADABAM=9; // seconde du BADABAM dans le son « Carte bonus »
-// le coffre tremble jusqu'au BADABAM : rien ne dit encore si c'est une carte ou un monstre
+// le coffre tremble jusqu'au BADABAM ; seul le son annonce un monstre (« Carte monstre » dès le début)
 async function coffre(j,id){
- const q=centre(pionDe(j),.5,.8);Fx.eclat(q.x,q.y,{n:40,c:COUL.or,haut:3});const cle=/^cle/.test(id)&&Musique.jingle('cle'),long=!cle&&Musique.jingle('tresor_pos'),T=long?BADABAM:1.1;if(!cle&&!long)Bruit.coffre();
+ const q=centre(pionDe(j),.5,.8);Fx.eclat(q.x,q.y,{n:40,c:COUL.or,haut:3});const cle=/^cle/.test(id)&&Musique.jingle('cle'),long=!cle&&(ct.monstres[id]&&Musique.jingle('monstre')||Musique.jingle('tresor_pos')),T=long?BADABAM:1.1;if(!cle&&!long)Bruit.coffre();
  const d=document.createElement('div');d.className='calque tresor';d.style.setProperty('--t',T+'s');d.innerHTML=`<div class="rayons"></div><div class="halo"></div><div class="coffre">${COFFRE}</div>${portrait(j,'neutre')}`;document.body.append(d);const f=$('.coffre',d),t0=performance.now();
  if(!long){await dodo(T*1000);return d}
  let on=true;Musique.instant(T-.12).then(()=>on=false);while(on){const k=Math.min(1,(performance.now()-t0)/T/1000);if(k>.06){const a=2+16*k*k;f.animate([0,1,-1,.7,-.7,0].map((v,i)=>({transform:`translate(${v*a}px,${i%2?-a*.6:0}px) rotate(${v*a*.28}deg) scale(${1+k*.16})`})),{duration:260});Fx.eclat(LARG/2,HAUT*.72,{n:3+k*k*26|0,c:COUL.or,vit:4+k*9,s:9,v:50,haut:2+k*4,g:.12})}await new Promise(r=>setTimeout(r,Math.max(270,900-900*k)))}
@@ -802,7 +802,7 @@ async function coffre(j,id){
 // ... et c'est un monstre : il bondit du coffre, puis sa carte s'affiche
 async function surprise(id){
  const m=def(id),t=COUL[m.att]?m.att:'coup',j=S.actif,d=await coffre(j,id),gros=sprite(id)!==image(id);
- Musique.jouer(null);if(Musique.enJingle&&!Musique.jingle('monstre'))Musique.couper();d.style.setProperty('--c',COUL[t][2]);d.classList.add('ouvre','horreur');sentir(j,'fache');$('.portrait',d).outerHTML=portrait(j,'fache');
+ Musique.jouer(null);d.style.setProperty('--c',COUL[t][2]);d.classList.add('ouvre','horreur');sentir(j,'fache');$('.portrait',d).outerHTML=portrait(j,'fache');
  if(gros)d.insertAdjacentHTML('beforeend',`<img class="bond" src="${sprite(id)}" alt="">`);Bruit.combat();Bruit.cri(m.att);Fx.explosion(LARG/2,HAUT*.62,t);Fx.eclat(LARG/2,HAUT*.62,{n:200,c:COUL[t],vit:20,s:16,v:80,haut:7,g:.3});secousse(d,3);
  if(gros){await dodo(420);Bruit.terre();secousse(d,3.5);await dodo(480);Bruit.cri(m.att);secousse(d,2.5);await dodo(1100);$('.bond',d).remove()}
  d.insertAdjacentHTML('beforeend',`<div class="gc jaillit">${carte(id,{...m,coeurs:S.combat?.pv??m.coeurs,poing:S.combat?.poing??m.poing})}</div>`);secousse(d,1.5);
