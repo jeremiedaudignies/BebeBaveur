@@ -137,9 +137,10 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .vieB{display:flex;align-items:center;gap:9px}.vieB em{font:700 17px var(--ti);color:#ffe27a;white-space:nowrap}.vieB .jau{flex:1;height:26px}.vieB .jau span{font-size:16px}.vieB .jau:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(4,12,34,.55) calc(10% - 2px) 10%)}.vieB .jau span{z-index:1}.autre .vieB em{font-size:13px}.autre .vieB .jau{height:17px}.autre .vieB .jau span{font-size:12px}
 .inter{cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;font-weight:600;margin-right:12px}.inter span{white-space:nowrap}.inter input{position:absolute;opacity:0;width:0;flex:none}.inter i{flex:none;width:74px;height:42px;border-radius:21px;background:#0a1530;border:2px solid #6d86b8;position:relative;transition:background .2s;justify-self:end}.inter i:after{content:'';position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#9fb2d8;transition:transform .2s}.inter input:checked+i{background:linear-gradient(#ffd766,#d8891c);border-color:#ffe08a}.inter input:checked+i:after{transform:translateX(32px);background:#fff}
 #brume{position:absolute;inset:0;pointer-events:none}#brume img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transition:opacity 1.8s ease-in-out}#brume .levee{opacity:0}#carteP{transition-duration:.9s}
+.tete.grande img{transform-origin:50% 24%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.pvic{font:700 .82em var(--ti);color:#ffd04a;letter-spacing:.02em}.tro .pvic{color:#8a4b10}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.1';
+const VERSION='3.2';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -685,6 +686,7 @@ const POING_B=svg(`<path d="${P_POING}" fill="#fff"/><path d="M11 6v4.200M14.400
 const ecu=svg('<path d="M12 2.300 20.500 5v6.500c0 5-3.500 8.300-8.500 10.300-5-2-8.500-5.300-8.500-10.300V5z" fill="#2b62c4" stroke="#0b1838" stroke-width="1.600"/><path d="M12 4.400v15.200c3.900-1.700 6.700-4.300 6.700-8.200V6.400z" fill="#5f97ee"/>');
 const etoile=svg('<path d="m12 2 2.900 6.500 7.100.7-5.400 4.700 1.600 7L12 17.200 5.800 20.900l1.600-7L2 9.200l7.100-.7z" fill="#ffd04a" stroke="#6a3c06" stroke-width="1.400"/>');
 const piece=svg('<circle cx="12" cy="12" r="10" fill="#ffc02e" stroke="#6a3c06" stroke-width="1.600"/><circle cx="12" cy="12" r="7" fill="#ffd95e" stroke="#c07a10" stroke-width="1.300"/><path d="m12 7 1.500 3.300 3.600.4-2.700 2.400.8 3.500L12 14.800l-3.200 1.800.8-3.500-2.700-2.400 3.600-.4z" fill="#c07a10"/><path d="M5.500 9.500A7.500 7.500 0 0 1 10 5" stroke="#fff6cf" stroke-width="1.600" fill="none" stroke-linecap="round"/>','0 0 24 24','piece');
+const pvic='<em class="pvic">PV</em>'; // points de victoire
 const tr=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IC={photo:tr('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),retour:tr('<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>'),menu:tr('<path d="M4 7h16M4 12h16M4 17h16"/>'),fermer:tr('<path d="M6 6l12 12M18 6 6 18"/>'),note:tr('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),plus:tr('<path d="M12 5v14M5 12h14"/>'),corbeille:tr('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>')};
 const coeurs=(n,m)=>`<div class="coeurs">${Array.from({length:m},(_,i)=>i<n?coeurP:coeurV).join('')}</div>`;
@@ -692,7 +694,7 @@ const coeurs=(n,m)=>`<div class="coeurs">${Array.from({length:m},(_,i)=>i<n?coeu
 const NOMS={nourriture:'nourriture empoisonnée',raclette:'fromage à raclette',harpon:'harpon',poison:'poison',feu:'feu',glace:'glace',foudre:'foudre',eau:'eau',terre:'terre',charme:'charme',magie:'toute magie',armes:'armes',armes_feu:'armes à feu'};
 const gabarit=(ill,cad,t,b,cl='')=>`<div class="carte ${cl}"><img class="ill" src="${ill}" alt=""><img class="cad" src="${cad}" alt=""><div class="ht"><span>${h(t)}</span></div><div class="bs">${b}</div></div>`;
 function carte(id,o){const c=o||def(id);if(!c)return'';return c.type==='monstre'?gabarit(image(id,c),cadre(id,c),c.nom,`<b class="force">${c.coeurs} ${coeurP} &nbsp;+${c.poing} ${poing}</b>`):gabarit(image(id,c),cadre(id,c),c.nom,`<span>${h(c.texte)}</span>`,c.leg?'leg':'')}
-const trophee=k=>gabarit(I('t_'+k),I('cadre_trophee'),TROPHEES[k].nom,`<b>3 ${etoile}</b><span>${TROPHEES[k].texte}</span>`,'tro');
+const trophee=k=>gabarit(I('t_'+k),I('cadre_trophee'),TROPHEES[k].nom,`<b>3 ${pvic}</b><span>${TROPHEES[k].texte}</span>`,'tro');
 const vign=(id,extra='',cl='',att='')=>`<button class="vign ${cl}" ${att} aria-label="${h(def(id)?.nom)}"><img src="${image(id)}" alt="">${extra}</button>`;
 const rouleau=(t,c='')=>`<div class="rouleau ${c}"><span>${h(t)}</span></div>`;
 // --- actions ---
@@ -774,12 +776,12 @@ function dessiner(){if(!S)return;if(S.phase==='fin')return void podium();if(!$('
  const c=$('#cases');c.innerHTML=S.etape==='aller'&&S.depl&&!S.combat?Object.keys(S.depl.options).map(k=>{const[x,y,t]=CASES[k];return`<button class="cible ${t}${t==='j'&&!S.sol[k]?' v':''}" data-a="aller:${k}" style="left:${pc(x)};top:${pc(y)}" aria-label="Aller ici"></button>`}).join(''):'';
  if(!S.combat)suivre();if(S.combat){if(arene.hidden)areneOuvre();areneMaj()}else arene.hidden=true;
  couche.innerHTML=S.vu?`<div class="voile"><button class="fondV" data-a="fermerVu" aria-label="Fermer"></button><div class="eventail">${S.vu.cartes.map(id=>`<div>${carte(id)}</div>`).join('')}</div></div>`:S.choix?`<div class="voile piegeV"><div class="colC"><div class="gc">${carte(S.choix.id)}</div><div class="duo"><button class="btn grand" data-a="piege">Subir</button><button class="btn grand" data-a="piege:1"><img src="${I('c_foulard')}" alt="">Foulard</button></div></div></div>`:ui.modal?ui.modal():''}
-const stats=(t,x,plus='')=>`<div class="stats"><span>+${t.att}${poing}</span><span>+${t.def}${ecu}</span><span>${x}${etoile}</span>${plus}</div>`;
+const stats=(t,x,plus='')=>`<div class="stats"><span>+${t.att}${poing}</span><span>+${t.def}${ecu}</span><span>${x}${pvic}</span>${plus}</div>`;
 function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix;
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<button data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('');
  const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
  p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
- <section class="actuel"><div class="tete grande"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt=""></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse)}</div><div class="cj" id="cj">${vie(J)}</div>
+ <section class="actuel"><div class="tete grande"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="" style="transform:${Pitre.t}"></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse)}</div><div class="cj" id="cj">${vie(J)}</div>
  <div class="inv">${J.inv.map((o,i)=>{const c=ct.cartes[o.id];return vign(o.id,o.cd?`<i>${o.cd}</i>`:o.u>1||c.cat==='piege'?`<i>${o.u}</i>`:'',(o.u===0?'use ':'')+(c.cat==='piege'?'mal ':'')+([t.arme?.id,t.casque?.id,t.bouclier?.id].includes(o.id)?'eqp':''),`data-a="carte:${A}:${i}"`)}).join('')}</div></section>
  <section class="autres">${S.joueurs.map((j,i)=>i===A?'':`<button class="autre" data-a="voir:${i}"><div class="tete"><img data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div><div><div class="nom"><b>${h(j.nom)}</b>${stats(atouts(j,ct),exp(S,i))}</div>${vie(j)}</div></button>`).join('')}</section>
  <button class="lance ${pret?'pret':''}" data-a="lancer" ${pret?'':'disabled'} aria-label="Lancer le dé">${face(S.dernier||6)}<span>${S.etape==='aller'?'Choisis ta case':'Lancer'}</span></button>`}
@@ -1070,6 +1072,25 @@ Object.assign(actions,{
  photoOter:async()=>{const j=prep.joueurs[Photo.i];await Visages.oter(j.visage);j.visage=null;Photo.fermer();preparation()},
 });
 document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'photo'in t.dataset&&t.files[0]){const u=URL.createObjectURL(t.files[0]);try{const i=await Visages.image(u);await Photo.prendre(i,i.naturalWidth,i.naturalHeight)}catch(x){avertir('Photo illisible')}URL.revokeObjectURL(u)}});
+
+// ---------- Le joueur actif fait le pitre dans son cadre ----------
+const Pitre={
+ t:'translateX(-50%)',k:-1,j:null,
+ poses:[ // [décalage x %, y %, rotation, zoom], tirés au sort dans ces intervalles
+  ()=>[0,0,0,1],()=>[-14,2,-14,1.05],()=>[14,2,14,1.05],
+  ()=>[0,9,entre2(-6,6),1.65],()=>[entre2(-8,8),12,entre2(-16,16),1.95], // gros plan du visage
+  ()=>[entre2(-20,20),44,entre2(-10,10),1.15], // surgit d'en bas
+  ()=>[-46,6,26,1.2],()=>[46,6,-26,1.2], // passe la tête par le côté
+  ()=>[entre2(-12,12),-16,180,1.05]], // la tête en bas
+ suivant(){const e=document.querySelector('.actuel .tete.grande img');clearTimeout(this.m);this.m=setTimeout(()=>this.suivant(),1500+Math.random()*1500);
+  if(!e||!S||occupe||!arene.hidden||document.hidden||ui.modal)return;const J=S.joueurs[S.actif];let k;do k=Math.floor(Math.random()*this.poses.length);while(k===this.k);
+  if(this.j!==S.actif){this.j=S.actif;k=0}this.k=k;const[x,y,r,z]=this.poses[k](),sens=r===180||Math.random()<.7?1:-1;
+  this.t=`translateX(-50%) translate(${x}%,${y}%) rotate(${r}deg) scale(${z*sens},${z})`;e.style.transform=this.t;
+  // le visage change au milieu du mouvement
+  const l=J.coeurs<=3?['fache','fache','neutre']:['souriant','neutre','fache'],h=l[Math.floor(Math.random()*3)];setTimeout(()=>{if(e.isConnected&&!occupe)e.src=Visages.fig(J,h)},180)},
+};
+const entre2=(a,b)=>a+Math.random()*(b-a);
+Pitre.suivant();
 // ---------- Fin de partie : générique, décompte des points, podium ----------
 const ROLES={bebe:['Le Bébé Baveur','A refusé de porter un bavoir pendant tout le tournage'],papamouth:['Le Papamouth','A mangé toute la raclette avant la scène finale'],maman:['La Maman enragée',"Quelqu'un n'avait pas rangé sa chambre"],chien:['Le Chien à 3 têtes','Trois cachets, mais une seule gamelle'],robot:['Le Robot détraqué','A oublié son texte. Et son bras.'],loup:['Le Loup enragé','Dort toujours avec une veilleuse'],mammouth:['Le Mammouth','Quatre heures de brushing chaque matin'],egouts:['Le Monstre des égouts',"N'a pas pris de douche, pour être plus vrai"],pieuvre:['La Pieuvre géante','Huit bras, et toujours personne pour la vaisselle'],requin:['Le Grand Requin','Végétarien depuis lundi'],fantome:['Le Fantôme','Personne ne l\'a vu sur le tournage'],araignee:["L'Araignée",'A tissé elle-même son costume']};
 const MERITES=[['monstres',n=>['Terreur des monstres',`${n} monstre${n>1?'s':''} au tapis`]],['ko',n=>["Médaille d'or de la chute",`${n} K.O., tous très artistiques`]],['pieges',n=>['Aimant à pièges',`${n} piège${n>1?'s':''} sur la figure`]],['pas',n=>['Baskets les plus usées',`${n} cases avalées`]]];
@@ -1105,7 +1126,7 @@ actions.passerFin=()=>{Fin.vite=true};
 let podiumId=0;
 async function podium(){const id=++podiumId,ici=()=>id===podiumId&&$('.podium');arene.hidden=true;couche.innerHTML='';document.body.className='accueil';
  const cl=S.joueurs.map((j,i)=>({j,i,x:exp(S,i)})).sort((a,b)=>b.x-a.x),sc=[...new Set(cl.map(o=>o.x))];cl.forEach(o=>o.r=sc.indexOf(o.x));const ordre=cl.length>2?[cl[1],cl[0],...cl.slice(2)]:cl.length>1?[cl[1],cl[0]]:cl,HA=[250,175,115,70];
- app.innerHTML=`<main class="podium"><div class="rayons"></div><div class="titreP"></div><div class="marches n${cl.length}">${ordre.map(o=>`<div class="marche r${o.r}" data-r="${o.r}"><div class="heroP"><img src="${Visages.fig(o.j,o.r?'fache':'souriant')}" alt=""></div><div class="socle" style="height:${HA[o.r]}px"><b>${h(o.j.nom)}</b><em>${o.x}${etoile}</em><i>${o.r+1}</i></div></div>`).join('')}</div><img class="bbP" src="${sprite('bebe')}" alt=""><div class="areuh">Areuh !</div><button class="btn grand finP" data-a="terminer">Accueil</button></main>`;
+ app.innerHTML=`<main class="podium"><div class="rayons"></div><div class="titreP"></div><div class="marches n${cl.length}">${ordre.map(o=>`<div class="marche r${o.r}" data-r="${o.r}"><div class="heroP"><img src="${Visages.fig(o.j,o.r?'fache':'souriant')}" alt=""></div><div class="socle" style="height:${HA[o.r]}px"><b>${h(o.j.nom)}</b><em>${o.x}${pvic}</em><i>${o.r+1}</i></div></div>`).join('')}</div><img class="bbP" src="${sprite('bebe')}" alt=""><div class="areuh">Areuh !</div><button class="btn grand finP" data-a="terminer">Accueil</button></main>`;
  await dodo(500);
  for(let r=sc.length-1;r>=0;r--){if(!ici())return;if(!r){for(let k=0;k<16;k++){Bruit.b(180+k*8,90,.09,.35+k*.03,'lowpass');await dodo(95)}if(!ici())return}
   document.querySelectorAll(`.marche[data-r="${r}"]`).forEach(e=>{e.classList.add('la');const c=centre(e,.5,.9);Fx.eclat(c.x,c.y,{n:r?30:120,c:r?COUL.terre:COUL.or,vit:r?7:15,haut:r?2:6,lum:!r})});Bruit.choc(r?1:1.7);secousse($('.marches'),r?.7:1.8);await dodo(r?1100:300)}
