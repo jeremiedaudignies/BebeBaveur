@@ -403,7 +403,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.7';
+const VERSION='3.8';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -846,9 +846,10 @@ const Musique={
  async instant(s){const v=this.j[0],k=this.enJingle,t=performance.now();while(this.enJingle===k&&this.j[0]===v&&v.a.currentTime<s&&performance.now()-t<(s+2)*1000)await new Promise(r=>setTimeout(r,16));const r=s*1000-(performance.now()-t);if((this.enJingle!==k||this.j[0]!==v)&&r>0)await new Promise(q=>setTimeout(q,r))},
 };
 // ---------- Bruitages fabriqués par l'application ----------
+const SND=['bois1', 'bois2', 'bouclier1', 'bouclier2', 'charme', 'coup1', 'coup2', 'coup3', 'cri_araignee', 'cri_bebe', 'cri_cheval_feu', 'cri_cheval_glace', 'cri_chien', 'cri_egouts', 'cri_fantome', 'cri_hurle', 'cri_loup', 'cri_maman', 'cri_mammouth', 'cri_monstre_feu', 'cri_papamouth', 'cri_pieuvre', 'cri_requin', 'cri_robot', 'eau', 'elan1', 'elan2', 'elan3', 'epee1', 'epee2', 'epee3', 'feu', 'fort1', 'fort2', 'foudre', 'glace', 'griffe1', 'griffe2', 'hache1', 'hache2', 'mort', 'pique1', 'pique2', 'poison', 'soin', 'terre', 'tir'],SN=n=>`snd/${n}.mp3`;
 const Bruit={
  c:null,init(){if(this.c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();this.eff=c.createGain();this.eff.connect(c.destination);this.s=c.createDynamicsCompressor();this.g=c.createGain();this.g.gain.value=.8;this.g.connect(this.s);this.s.connect(this.eff);
-  const n=this.n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;c.resume?.()},
+  const n=this.n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;c.resume?.();this.charger()},
  reveil(){if(this.c&&this.c.state!=='running')this.c.resume?.().catch(()=>{})},
  // note : fréquence de départ -> d'arrivée
  o(f,f2,t,v=.3,type='sine',q=0,vib){if(!this.c)return;const c=this.c,z=c.currentTime+q,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,z);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),z+t);
@@ -866,37 +867,65 @@ const Bruit={
  carte(){this.b(700,3600,.2,.3)},
  coffre(){this.b(200,700,.35,.35);this.o(90,150,.3,.18,'sawtooth');this.air([523,659,784,1047,1319],.085,.2,'triangle',.45);for(let i=0;i<8;i++)this.o(1800+Math.random()*1800,2600,.12,.05,'sine',.8+i*.07)},
  piege(){this.o(220,60,.7,.3,'sawtooth');this.o(233,63,.7,.3,'sawtooth');this.b(400,90,.6,.5,'lowpass')},
- soin(){this.air([392,523,659,784,1047],.09,.16,'sine')},
+ soin0(){this.air([392,523,659,784,1047],.09,.16,'sine')},
  trophee(){this.air([523,523,523,698,880,1047],.12,.22,'square');this.air([262,0,0,349,440,523],.12,.2,'triangle')},
  porte(){this.o(70,55,.9,.35,'sawtooth');this.b(300,120,.9,.45,'lowpass');this.air([330,440,660],.12,.16,'triangle',.7)},
  combat(){this.o(98,98,.35,.4,'sawtooth');this.o(147,147,.35,.25,'sawtooth');this.o(92,60,.7,.45,'sawtooth',.38);this.b(120,50,.9,.7,'lowpass',.38)},
- elan(){this.b(500,2800,.17,.45,'bandpass',0,1.5)},
- lame(){this.b(5200,2400,.13,.35,'highpass');this.o(2300,1900,.28,.1,'square');this.o(3170,2900,.32,.07,'square')},
- choc(f=1){this.b(1800,140,.2*f,.9,'lowpass');this.o(150,42,.24*f,.75,'sine');this.o(90,38,.2,.35,'square')},
- garde(){this.o(1250,1180,.4,.18,'square');this.o(1870,1790,.45,.12,'square');this.b(4000,2500,.09,.4,'highpass')},
- tir(){this.b(3200,120,.4,1,'lowpass');this.o(190,40,.3,.8,'square')},
+ elan0(){this.b(500,2800,.17,.45,'bandpass',0,1.5)},
+ lame0(){this.b(5200,2400,.13,.35,'highpass');this.o(2300,1900,.28,.1,'square');this.o(3170,2900,.32,.07,'square')},
+ choc0(f=1){this.b(1800,140,.2*f,.9,'lowpass');this.o(150,42,.24*f,.75,'sine');this.o(90,38,.2,.35,'square')},
+ garde0(){this.o(1250,1180,.4,.18,'square');this.o(1870,1790,.45,.12,'square');this.b(4000,2500,.09,.4,'highpass')},
+ tir0(){this.b(3200,120,.4,1,'lowpass');this.o(190,40,.3,.8,'square')},
  rate(){this.o(520,190,.32,.16,'triangle')},
- feu(){this.b(260,1500,.55,.8,'lowpass');this.b(900,300,.5,.35,'bandpass',.12)},
- glace(){for(let i=0;i<9;i++)this.o(2100+Math.random()*2300,1500,.16,.09,'sine',i*.04);this.b(6500,3500,.35,.22,'highpass')},
- foudre(){this.b(6500,300,.55,.95,'lowpass');for(let i=0;i<6;i++)this.b(5000,800,.04,.7,'highpass',i*.055)},
- eau(){this.b(400,1700,.5,.55,'bandpass',0,.8);for(let i=0;i<6;i++)this.o(300+Math.random()*350,900,.08,.13,'sine',i*.06)},
- terre(){this.b(130,55,.7,1,'lowpass');this.o(62,34,.6,.6,'square')},
- poison(){for(let i=0;i<8;i++)this.o(180+Math.random()*230,480,.09,.17,'sine',i*.065);this.b(1100,450,.5,.22)},
- charme(){this.air([659,784,988,1319,1568],.1,.13,'sine');this.air([330,392,494],.18,.1,'triangle')},
- mort(){this.o(420,38,1,.4,'sawtooth');this.b(3000,70,1.05,.7,'lowpass');this.o(80,30,.7,.7,'sine',.32);for(let i=0;i<12;i++)this.o(900+Math.random()*1900,300,.15,.05,'triangle',.4+i*.05)},
+ feu0(){this.b(260,1500,.55,.8,'lowpass');this.b(900,300,.5,.35,'bandpass',.12)},
+ glace0(){for(let i=0;i<9;i++)this.o(2100+Math.random()*2300,1500,.16,.09,'sine',i*.04);this.b(6500,3500,.35,.22,'highpass')},
+ foudre0(){this.b(6500,300,.55,.95,'lowpass');for(let i=0;i<6;i++)this.b(5000,800,.04,.7,'highpass',i*.055)},
+ eau0(){this.b(400,1700,.5,.55,'bandpass',0,.8);for(let i=0;i<6;i++)this.o(300+Math.random()*350,900,.08,.13,'sine',i*.06)},
+ terre0(){this.b(130,55,.7,1,'lowpass');this.o(62,34,.6,.6,'square')},
+ poison0(){for(let i=0;i<8;i++)this.o(180+Math.random()*230,480,.09,.17,'sine',i*.065);this.b(1100,450,.5,.22)},
+ charme0(){this.air([659,784,988,1319,1568],.1,.13,'sine');this.air([330,392,494],.18,.1,'triangle')},
+ mort0(){this.o(420,38,1,.4,'sawtooth');this.b(3000,70,1.05,.7,'lowpass');this.o(80,30,.7,.7,'sine',.32);for(let i=0;i<12;i++)this.o(900+Math.random()*1900,300,.15,.05,'triangle',.4+i*.05)},
  ko(){this.air([494,440,392,330,247],.15,.22,'square');this.o(110,44,.8,.45,'triangle',.7)},
  envol(){this.o(260,1250,.95,.2,'sine',0,[9,40]);this.b(500,2700,.95,.25)},
  fanfare(){this.air([523,523,523,523,415,466,523,0,466,523],.15,.25,'square');this.air([330,330,330,330,262,294,330,0,294,330],.15,.18,'square');this.air([131,0,131,0,104,117,131,0,117,131],.15,.35,'triangle')},
- cri(m){const s={
+ cri0(m){const s={
    morsure:()=>{this.o(150,68,.75,.5,'sawtooth',0,[27,34]);this.b(500,180,.7,.55,'bandpass',0,1.4)},
    charge:()=>{this.o(330,560,.35,.3,'sawtooth',0,[18,24]);this.o(560,300,.6,.32,'sawtooth',.33,[22,36])},
    spectre:()=>{this.o(330,640,.55,.2,'sine',0,[6,16]);this.o(640,270,.85,.22,'sine',.5,[6,20])},
    venin:()=>{this.b(5200,2500,.75,.4,'bandpass',0,2);this.o(95,58,.6,.2,'sawtooth',0,[34,24])},
    feu:()=>{this.o(210,85,.8,.35,'sawtooth',0,[24,30]);this.b(300,1300,.8,.6,'lowpass')},
-   glace:()=>{this.o(950,370,.75,.2,'sawtooth',0,[16,90]);this.glace()},
-   eau:()=>{this.o(100,60,.85,.4,'sawtooth',0,[9,18]);this.eau()},
+   glace:()=>{this.o(950,370,.75,.2,'sawtooth',0,[16,90]);this.glace0()},
+   eau:()=>{this.o(100,60,.85,.4,'sawtooth',0,[9,18]);this.eau0()},
    tir:()=>this.air([880,440,660,220],.09,.18,'square'),
    bave:()=>{this.o(430,740,.3,.28,'sawtooth',0,[7,30]);this.o(740,390,.8,.32,'sawtooth',.28,[8,50])}}[m];(s||(()=>this.o(140,70,.7,.45,'sawtooth',0,[22,30])))()},
+ // ---- bruitages enregistrés dans snd/ : armes, magies, cris ----
+ ech:{},charger(){if(!this.c||this.pretE)return;this.pretE=true;const c=this.c,l=this.lim=c.createDynamicsCompressor();l.threshold.value=-9;l.knee.value=6;l.ratio.value=10;l.attack.value=.002;l.release.value=.12;const g=c.createGain();g.gain.value=.65;l.connect(g);g.connect(this.eff);
+  for(const n of SND)fetch(SN(n)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>c.decodeAudioData(b,ok,ko))).then(b=>{this.ech[n]=b}).catch(()=>{})},
+ dern:{},
+ // joue un son (variante tirée au sort, jamais deux fois la même) ; q : retard, de : début dans le son, r : vitesse
+ e(n,{v=1,q=0,de=0,r=1,flou=.04}={}){const l=SND.filter(x=>x.replace(/\d$/,'')===n&&this.ech[x]);if(!this.c||!l.length)return false;let k=l[Math.random()*l.length|0];if(l.length>1&&k===this.dern[n])k=l[(l.indexOf(k)+1)%l.length];this.dern[n]=k;
+  const c=this.c,z=c.currentTime+q,s=c.createBufferSource(),g=c.createGain();s.buffer=this.ech[k];s.playbackRate.value=r*(1+(Math.random()*2-1)*flou);g.gain.setValueAtTime(de?.0001:v,z);if(de)g.gain.linearRampToValueAtTime(v,z+.012);s.connect(g);g.connect(this.lim);s.start(z,de);return true},
+ // l'arme fend l'air : le sifflement culmine juste avant le contact, ms après l'appel
+ elan(ms=360){const x=(ms-30)/1000-.29;this.e('elan',{v:.6,q:Math.max(0,x),de:Math.max(0,-x)})||this.elan0()},
+ arme(k){const f=/bois/.test(k)?'bois':/hach/.test(k)?'hache':/harpon/.test(k)?'pique':'epee';this.e(f,{r:/dague/.test(k)?1.22:/leg/.test(k)?.93:1})||this.lame0()},
+ griffe(){this.e('griffe')||this.elan0()},
+ choc(f=1,v=1){this.e(f>=1.05?'fort':'coup',{v:v*Math.min(1.15,.45+f*.5)})||this.choc0(f)},
+ garde(){this.e('bouclier')||this.garde0()},
+ tir(){this.e('tir')||this.tir0()},
+ soin(){this.e('soin',{flou:0})||this.soin0()},
+ charme(){this.e('charme',{flou:0})||this.charme0()},
+ // magie complète : elle enfle pendant le vol et éclate au contact
+ sort(e,q=0){this.e(e,{q})||this[e+'0']?.()},
+ feu(){this.e('feu',{de:.38})||this.feu0()},
+ glace(){this.e('glace',{de:.3})||this.glace0()},
+ foudre(){this.sort('foudre')},
+ eau(){this.e('eau',{de:.4})||this.eau0()},
+ terre(){this.e('terre',{de:.47,v:.8})||this.terre0()},
+ poison(){this.e('poison',{de:.4})||this.poison0()},
+ VOIX:{morsure:'loup',charge:'mammouth',spectre:'fantome',venin:'araignee',feu:'monstre_feu',glace:'cheval_glace',eau:'pieuvre',tir:'robot',bave:'bebe'},
+ // k : dessin du monstre ; un monstre inventé prend la voix de son type d'attaque
+ cri(t,k,arrive){const n='cri_'+(k==='loup'&&arrive?'hurle':SND.includes('cri_'+k)?k:this.VOIX[t]||'monstre_feu');this.e(n,{flou:.03})||this.cri0(t)},
+ mort(t,k){const n='cri_'+(SND.includes('cri_'+k)?k:this.VOIX[t]);if(!this.e('mort'))return this.mort0();this.e(n,{r:.72,v:.8,flou:.02})},
 };
 // ---------- Particules, projectiles, désintégration, dés en 3D ----------
 const dodo=ms=>new Promise(r=>setTimeout(r,ms*VITESSE));
@@ -1457,7 +1486,7 @@ async function impactCommun(
     r = rect(el);
   const distance = (garde ? 10 : fort ? 55 : 33) * sens;
   const col = garde ? COUL.glace : COUL[element] || (fort ? COUL.or : COUL.coup);
-  if (!garde) Bruit.choc(fort ? 1.32 : 0.86);
+  if (!garde) Bruit.choc(fort ? 1.32 : 0.86, COUL[element] ? 0.65 : 1);
   if (mot) bulle(el, mot);
   pop(el, val, garde ? 'bien' : '');
   const taille = Math.min(r.height, r.width);
@@ -1554,7 +1583,7 @@ async function frapper(x) {
     );
   }
   await dodo(360);
-  if (k) Bruit.lame();
+  if (k) Bruit.arme(k);
   entaille(lui);
 }
 async function sortilege(id, vers) {
@@ -1573,7 +1602,7 @@ async function sortilege(id, vers) {
     340
   );
   await dodo(165);
-  Bruit[e]?.();
+  Bruit.sort(e);
   if (e === 'foudre') {
     Fx.eclair({ x: b.x - 54, y: 0 }, b);
     await dodo(64);
@@ -1589,7 +1618,7 @@ async function riposter(m) {
     t = m.att || 'morsure';
   const k = cle(S.combat?.id, m),
     h = rect(o).height;
-  Bruit.cri(t);
+  Bruit.cri(t, k);
   if (t === 'morsure' || t === 'charge' || t === 'spectre') {
     const [pre, vol, ret, portee, y, ang] =
       t === 'charge'
@@ -1640,10 +1669,13 @@ async function riposter(m) {
       const p = centre($('#lui'), 0.5, 0.95);
       Bruit.terre();
       Fx.eclat(p.x, p.y, { n: 19, c: COUL.terre, haut: 2, vit: 5, lum: false });
-    } else if (!fant) Bruit.elan();
+    } else if (!fant) Bruit.elan(vol);
     await dodo(vol);
     if (fant) Fx.explosion(b.x, b.y, 'spectre');
-    else if (!ch) entaille(moi, 'griffes');
+    else if (!ch) {
+      if (!plonge) Bruit.griffe();
+      entaille(moi, 'griffes');
+    }
     return;
   }
   const pre =
@@ -1671,7 +1703,7 @@ async function riposter(m) {
   );
   await dodo(pre);
   const a = centre(o, 0.24, t === 'bave' ? 0.63 : 0.42);
-  if (t !== 'glace' && t !== 'eau') Bruit[{ venin: 'poison', bave: 'eau' }[t] || t]?.();
+  Bruit.sort({ venin: 'poison', bave: 'eau' }[t] || t, { glace: 0.1, bave: 0.05 }[t]);
   await Fx.projectile(a, b, t === 'tir' ? 'or' : t, vol);
 }
 const jingle=(k,b)=>{if(!Musique.jingle(k))Bruit[b]()};
@@ -1911,7 +1943,7 @@ async victoire(x) {
     { easing: BB.doux }
   );
   await dodo(310);
-  Bruit.mort();
+  Bruit.mort(def(x.id).att, cle(x.id, def(x.id)));
   im.getAnimations().forEach((a) => a.cancel());
   Fx.desintegrer(im, { haut: def(x.id).att === 'spectre' || x.boss, limite: 520 });
   Fx.eclat(c.x, c.y, { n: 22, c: COUL.or, vit: 8, haut: 4, s: 9, lum: false });
@@ -1966,7 +1998,7 @@ async victoire(x) {
   viser(x.de,x.vers);await dodo(300);const de=CASES[x.de],vers=CASES[x.vers],c=$('.corps',p);sentir(x.j,'fache');p.style.zIndex=9500;p.classList.add('ame');Bruit.envol();const vol=glisser(p,de,vers,1150);c.animate([{transform:'none'},{transform:'translateY(-70%) rotate(540deg) scale(1.7)',offset:.5},{transform:'rotate(1080deg)'}],{duration:1150*VITESSE,easing:'ease-in-out'});
   let vole=true;finDe(vol,1150).then(()=>vole=false);while(vole){const q=centre(p,.5,.3);Fx.eclat(q.x,q.y,{n:2,c:COUL.ame,vit:1.6,s:12,v:32,g:0});await dodo(50)}p.classList.remove('ame');Bruit.pose();const q=centre(p,.5,.9);Fx.eclat(q.x,q.y,{n:20,c:COUL.ame,vit:6});majCoeurs(VIE);await dodo(350);
   if(x.id){Bruit.carte();await montrer(`<div class="gc vole">${carte(x.id)}</div>`,'piegeA',3000)}},
- async trophee(x){sentir(x.j,'souriant');jingle('trophee','trophee');setTimeout(()=>Fx.eclat(LARG/2,HAUT*.45,{n:140,c:COUL.or,vit:18,s:12,v:80,haut:5}),180);await montrer(`<div class="rayons"></div><div class="trophA"><img src="${Visages.fig(S.joueurs[x.j],'souriant')}" alt=""><div class="gc">${vive(trophee(x.k))}</div></div>`,'tresor',2500)},
+ async trophee(x){sentir(x.j,'souriant');jingle('trophee','trophee');setTimeout(()=>Fx.eclat(LARG/2,HAUT*.45,{n:140,c:COUL.or,vit:18,s:12,v:80,haut:5}),180);await montrer(`<div class="rayons"></div><div class="trophA"><img src="${Visages.fig(S.joueurs[x.j],'souriant')}" alt=""><div class="gc">${vive(trophee(x.k))}</div></div>`,'tresor',5500)},
  async fin(){arene.hidden=true;await Fin.generique();await Fin.comptage()},
 };
 const BADABAM = 9;
@@ -2224,7 +2256,7 @@ async function entree(id) {
     }
     if (ms >= cris[0]) {
       while (ms >= cris[0]) cris.shift();
-      Bruit.cri(t);
+      Bruit.cri(t, cle(id, m));
       if (cris.length === 2) $('.portrait', d).outerHTML = portrait(S.actif, 'fache');
       BB.halo({ x: LARG * 0.64, y: HAUT * 0.5 }, c[2], HAUT * 0.66, 580, false, d);
     }
@@ -2232,7 +2264,7 @@ async function entree(id) {
   d.bbImages = null;
   d.classList.add('vu');
   Bruit.combat();
-  Bruit.cri(t);
+  Bruit.cri(t, cle(id, m), true);
   d.insertAdjacentHTML('beforeend', '<div class="gc surgit">' + vive(carteM(id)) + '</div>');
   sentir(S.actif, 'fache');
   Fx.eclat(LARG * 0.56, HAUT * 0.5, { n: 28, c, vit: 9, lum: false });
@@ -2326,7 +2358,7 @@ async function crever(d, id) {
     [0.76, 270],
     [1, 180]
   ]) {
-    Bruit.choc(force);
+    Bruit.choc0(force);
     BB.mouvement(
       g,
       [
@@ -2391,8 +2423,8 @@ async function crever(d, id) {
       { fill: 'forwards' }
     );
   });
-  Bruit.choc(1.13);
-  Bruit.cri(m.att);
+  Bruit.choc0(1.13);
+  Bruit.cri(m.att, cle(id, m), true);
   BB.halo(c, COUL[t][1], w * 0.92, 390, true, d);
   Fx.eclat(c.x, c.y, { n: 36, c: COUL[t], vit: 13, s: 12, haut: 3, g: 0.22, lum: false });
   await dodo(462);
@@ -2457,7 +2489,7 @@ Object.assign(Anim,{
  // les coéquipiers sautent dans l'arène
  async equipe(x){couche.innerHTML='';if(x.eq.length<2)return;areneOuvre();atbMaj();for(const i of x.eq.slice(1))heroA(i).style.opacity=0;
   for(const i of x.eq.slice(1)){const e=heroA(i),o=$('.osc',e);e.style.opacity='';Bruit.elan();$('img',e).src=Visages.fig(S.joueurs[i],'souriant');o.animate([{transform:'translate(-420px,-260px) rotate(-200deg)'},{transform:'translate(-120px,-190px) rotate(-60deg)',offset:.5},{transform:'scale(1.06,.9)',offset:.86},{transform:'none'}],{duration:620*VITESSE,easing:'ease-in'});await dodo(540);const c=centre(e,.5,.96);Bruit.terre();secousse(arene,.8);Fx.eclat(c.x,c.y,{n:36,c:COUL.terre,vit:6,haut:2,s:14,lum:false})}
-  await dodo(450);Bruit.cri(def(S.combat.id).att);secousse(arene,1.4);await dodo(500);for(const i of x.eq)$('img',heroA(i)).src=Visages.fig(S.joueurs[i])},
+  await dodo(450);Bruit.cri(def(S.combat.id).att,cle(S.combat.id,def(S.combat.id)));secousse(arene,1.4);await dodo(500);for(const i of x.eq)$('img',heroA(i)).src=Visages.fig(S.joueurs[i])},
 async atbJ(x) {
   const b = B,
     p = b.j[x.j];
@@ -2731,7 +2763,7 @@ const Fin={
   await Promise.all([...document.querySelectorAll('.defile img')].map(i=>i.decode?.().catch(()=>{})));const d=$('.defile'),H=d.offsetHeight,bas=$('.fen').offsetHeight-60,a=d.animate([{transform:`translateY(${bas}px)`},{transform:`translateY(${-H}px)`}],{duration:(H+bas)/50*1000*VITESSE,fill:'both'});
   let fini=false;a.onfinish=()=>fini=true;this.courir(()=>!fini&&!this.vite);while(!fini&&!this.vite)await new Promise(r=>setTimeout(r,60));a.cancel();d.remove()},
  // en bas de l'écran : les héros poursuivent le bébé... puis c'est l'inverse
- async courir(actif){let sens=1;while(actif()){await this.attendre(2500);const p=$('.poursuite');if(!p||!actif())return;const he=S.joueurs.map(j=>`<img class="${FIG_MIROIR.has(j.fig)===(sens>0)?'mir':''}" src="${Visages.fig(j,sens>0?'souriant':'fache')}" alt="">`).join(''),b=`<img class="bb ${sens>0?'':'mir'}" src="${sprite('bebe')}" alt="">`;p.innerHTML=`<div class="${sens>0?'':'inv'}">${sens>0?he+b:he+'<u></u>'+b}</div>`;const e=p.firstChild,w=e.offsetWidth;for(const i of e.children)i.animate([{transform:'none'},{transform:'translateY(-26px) rotate(5deg)'},{transform:'none'}],{duration:330+Math.random()*120,iterations:40});Bruit.cri('bave');
+ async courir(actif){let sens=1;while(actif()){await this.attendre(2500);const p=$('.poursuite');if(!p||!actif())return;const he=S.joueurs.map(j=>`<img class="${FIG_MIROIR.has(j.fig)===(sens>0)?'mir':''}" src="${Visages.fig(j,sens>0?'souriant':'fache')}" alt="">`).join(''),b=`<img class="bb ${sens>0?'':'mir'}" src="${sprite('bebe')}" alt="">`;p.innerHTML=`<div class="${sens>0?'':'inv'}">${sens>0?he+b:he+'<u></u>'+b}</div>`;const e=p.firstChild,w=e.offsetWidth;for(const i of e.children)i.animate([{transform:'none'},{transform:'translateY(-26px) rotate(5deg)'},{transform:'none'}],{duration:330+Math.random()*120,iterations:40});Bruit.cri('bave','bebe');
    e.animate(sens>0?[{transform:`translateX(${-w}px)`},{transform:`translateX(${LARG}px)`}]:[{transform:`translateX(${LARG}px)`},{transform:`translateX(${-w}px)`}],{duration:6500*VITESSE,fill:'both'});for(let k=0;k<20&&actif();k++){await this.attendre(325);if($('.bb')){const c=centre($('.bb'),.6,.9);Fx.eclat(c.x,c.y,{n:7,c:COUL.bave,vit:4,haut:3,g:.35,s:9,lum:false})}}sens=-sens}},
  // --- décompte : chaque trophée rapporte 3 points, le vainqueur du boss aussi ---
  async comptage(){this.vite=false;const gains=[...Object.keys(TROPHEES).filter(k=>S.trophees[k]!=null).map(k=>({j:S.trophees[k],img:I('t_'+k),nom:TROPHEES[k].nom}))];if(S.vainqueur!=null)gains.push({j:S.vainqueur,img:image('bebe'),nom:'Vainqueur du Bébé Baveur',boss:true});for(const j of S.aides||[])gains.push({j,img:image('bebe'),nom:'Coup de main contre le Bébé Baveur',boss:true,v:1});
@@ -2753,7 +2785,7 @@ async function podium(){const id=++podiumId,ici=()=>id===podiumId&&$('.podium');
  if(!ici())return;$('.titreP').innerHTML=rouleau(cl.filter(o=>!o.r).map(o=>o.j.nom).join(' et ')+' !','geant');$('.podium').classList.add('gagne');Bruit.fanfare();
  let n=0;const t=setInterval(()=>{if(++n>22||!ici())return clearInterval(t);Fx.eclat(LARG*(.1+Math.random()*.8),HAUT*(.08+Math.random()*.4),{n:55,c:[COUL.or,COUL.feu,COUL.glace,COUL.poison][n%4],vit:11,s:9,v:65})},420);
  await dodo(2600);if(!ici())return; // le bébé a le dernier mot
- $('.podium').classList.add('bave');Bruit.cri('bave');await dodo(700);for(let k=0;k<16&&ici();k++){const c=centre($('.bbP'),.62,.62);for(let i=0;i<7;i++)Fx.p({x:c.x,y:c.y,vx:-4-Math.random()*15,vy:-5-Math.random()*8,g:.36,s:9+Math.random()*16,v:85,c:COUL.bave[Math.random()*4|0],f:.99});await dodo(60)}Bruit.eau()}
+ $('.podium').classList.add('bave');Bruit.cri('bave','bebe');await dodo(700);for(let k=0;k<16&&ici();k++){const c=centre($('.bbP'),.62,.62);for(let i=0;i<7;i++)Fx.p({x:c.x,y:c.y,vx:-4-Math.random()*15,vy:-5-Math.random()*8,g:.36,s:9+Math.random()*16,v:85,c:COUL.bave[Math.random()*4|0],f:.99});await dodo(60)}Bruit.eau()}
 // ---------- Atelier : cartes, monstres, scénarios ----------
 const CATS={arme:'Arme',casque:'Casque',bouclier:'Bouclier',allie:'Allié',magie:'Magie',bijou:'Bijou',accessoire:'Accessoire',bonus:'Bonus',rubis:'Gemme',piege:'Piège',passage:'Passage'};
 const ELEMS=['poison','feu','glace','foudre','eau','terre'],FAIBLES=['nourriture','raclette','harpon'];
