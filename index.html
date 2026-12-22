@@ -409,7 +409,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .role.fait{grid-template-columns:120px 1fr;min-height:120px}.role.fait .tf{width:100px;height:120px}.role.fait p{font-size:29px;color:#fff}.role.fait.seul{grid-template-columns:1fr;text-align:center}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='4.2';
+const VERSION='4.3';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -841,17 +841,23 @@ function agir(S0,a,ct){
 }
 // ---------- Stockage sur l'iPad (musiques et contenu créé dans l'Atelier) ----------
 const Coffre={
- b:null,ouvrir(){return this.b=this.b||new Promise((ok,ko)=>{const r=indexedDB.open('bebebaveur',3);r.onupgradeneeded=()=>{for(const n of['sons','contenu','visages'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})},
+ b:null,ouvrir(){return this.b=this.b||new Promise((ok,ko)=>{const r=indexedDB.open('bebebaveur',4);r.onupgradeneeded=()=>{for(const n of['sons','contenu','visages','bruits'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})},
  async tx(n,mode,f){const b=await this.ouvrir();return new Promise((ok,ko)=>{const t=b.transaction(n,mode),r=f(t.objectStore(n));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)})},
  async tout(n){const k=await this.tx(n,'readonly',s=>s.getAllKeys()),v=await this.tx(n,'readonly',s=>s.getAll());return Object.fromEntries(k.map((x,i)=>[x,v[i]]))},
  poser(n,k,v){return this.tx(n,'readwrite',s=>s.put(v,k))},oter(n,k){return this.tx(n,'readwrite',s=>s.delete(k))},
 };
+// contenu d'un fichier .zip
+async function dezip(f){const b=await f.arrayBuffer(),v=new DataView(b),T=new TextDecoder,r=[];let e=b.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)return r;let p=v.getUint32(e+16,true);
+ for(let i=v.getUint16(e+10,true);i>0;i--){const m=v.getUint16(p+10,true),t=v.getUint32(p+20,true),a=v.getUint16(p+28,true),o=v.getUint32(p+42,true),nom=T.decode(new Uint8Array(b,p+46,a)),c=nom.split('/').pop(),d=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true);p+=46+a+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  if(!/\.(mp3|m4a|wav)$/i.test(c)||c[0]==='.'||/^__MACOSX/.test(nom))continue;let z=new Blob([new Uint8Array(b,d,t)]);if(m===8)z=await new Response(z.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();else if(m)continue;r.push(new File([z],c,{type:'audio/mpeg'}))}return r}
 // ---------- Musiques : tes fichiers, attribués aux situations du jeu ----------
 const Musique={
  fichiers:{},sons:{},cours:null,
  url(k){return this.fichiers[this.sons[k]]},
  async charger(){this.sons=mem.get('sons')||{};if(!mem.get('sonsMaman')){if(this.sons.combat&&!this.sons.combat_maman)this.sons.combat_maman=this.sons.combat;mem.set('sonsMaman',1);mem.set('sons',this.sons)}const t=await Coffre.tout('sons');Object.values(this.fichiers).forEach(u=>URL.revokeObjectURL(u));this.fichiers={};for(const n of Object.keys(t).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})))this.fichiers[n]=URL.createObjectURL(new Blob([t[n].data],{type:t[n].type}));this.cours=null;this.src=null;if(this.pret)this.fondre(this.m[0],0,.2)},
- async importer(l){for(const f of l){const n=f.name.replace(/\.[^.]+$/,'');await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});for(const k of this.deviner(n))if(!this.sons[k])this.sons[k]=n}mem.set('sons',this.sons);await this.charger()},
+ // un fichier qui porte le nom d'un bruitage remplace ce bruitage ; les autres sont des musiques. Un pack .zip en contient plusieurs.
+ async importer(l){let nb=0;const L=[];for(const f of l)if(/\.zip$/i.test(f.name)){const c=await dezip(f),F=new Set(c.map(x=>famille(x.name.replace(/\.[^.]+$/,''))));for(const k of Object.keys(await Coffre.tout('bruits')))if(F.has(famille(k)))await Coffre.oter('bruits',k);L.push(...c)}else L.push(f);
+  for(const f of L){const n=f.name.replace(/\.[^.]+$/,'');if(BRUITAGES.has(famille(n))&&f.size<450000){await Coffre.poser('bruits',n,await f.arrayBuffer());nb++;continue}await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});for(const k of this.deviner(n))if(!this.sons[k])this.sons[k]=n}mem.set('sons',this.sons);if(nb)await Bruit.perso();await this.charger();return nb},
  // première attribution d'après le nom du fichier ; tout reste modifiable
  deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
  attribuer(k,n){if(n)this.sons[k]=n;else delete this.sons[k];mem.set('sons',this.sons);this.cours=null},
@@ -882,6 +888,7 @@ const Musique={
 };
 // ---------- Bruitages fabriqués par l'application ----------
 const SND=['bois1', 'bois2', 'bouclier1', 'bouclier2', 'charme', 'coup1', 'coup2', 'coup3', 'cri_araignee', 'cri_bebe', 'cri_cheval_feu', 'cri_cheval_glace', 'cri_chien', 'cri_egouts', 'cri_fantome', 'cri_hurle', 'cri_loup', 'cri_maman', 'cri_mammouth', 'cri_monstre_feu', 'cri_papamouth', 'cri_pieuvre', 'cri_requin', 'cri_robot', 'eau', 'elan1', 'elan2', 'elan3', 'epee1', 'epee2', 'epee3', 'feu', 'fort1', 'fort2', 'foudre', 'glace', 'griffe1', 'griffe2', 'hache1', 'hache2', 'mort', 'pique1', 'pique2', 'poison', 'soin', 'terre', 'tir'],SN=n=>`snd/${n}.mp3`;
+const famille=n=>n.replace(/\d+$/,''),PLATEAU=['de','pas','pose','clic','carte','piece','coffre','piege','combat','trophee','fanfare','porte','rate','ko','envol'],BRUITAGES=new Set([...SND.map(famille),...PLATEAU,'craque','mort_bebe']);
 const Bruit={
  c:null,init(){if(this.c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();this.eff=c.createGain();this.eff.connect(c.destination);this.s=c.createDynamicsCompressor();this.g=c.createGain();this.g.gain.value=.8;this.g.connect(this.s);this.s.connect(this.eff);
   const n=this.n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;c.resume?.();this.charger()},
@@ -935,10 +942,14 @@ const Bruit={
    bave:()=>{this.o(430,740,.3,.28,'sawtooth',0,[7,30]);this.o(740,390,.8,.32,'sawtooth',.28,[8,50])}}[m];(s||(()=>this.o(140,70,.7,.45,'sawtooth',0,[22,30])))()},
  // ---- bruitages enregistrés dans snd/ : armes, magies, cris ----
  ech:{},charger(){if(!this.c||this.pretE)return;this.pretE=true;const c=this.c,l=this.lim=c.createDynamicsCompressor();l.threshold.value=-9;l.knee.value=6;l.ratio.value=10;l.attack.value=.002;l.release.value=.12;const g=c.createGain();g.gain.value=.65;l.connect(g);g.connect(this.eff);
-  for(const n of SND)fetch(SN(n)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>c.decodeAudioData(b,ok,ko))).then(b=>{this.ech[n]=b}).catch(()=>{})},
+  this.perso()},
+ // tes bruitages (gardés sur l'appareil) passent avant ceux du jeu, famille par famille
+ decoder(n,b){return new Promise((ok,ko)=>this.c.decodeAudioData(b,ok,ko)).then(b=>{this.ech[n]=b}).catch(()=>{})},
+ siens:new Set,async perso(){if(!this.c)return;let U={};try{U=await Coffre.tout('bruits')}catch(e){}this.siens=new Set(Object.keys(U).map(famille));for(const k in this.ech)if(this.siens.has(famille(k)))delete this.ech[k];
+  await Promise.all([...Object.entries(U).map(([n,b])=>this.decoder(n,b)),...SND.filter(n=>!this.ech[n]&&!this.siens.has(famille(n))).map(n=>fetch(SN(n)).then(r=>r.arrayBuffer()).then(b=>this.decoder(n,b)).catch(()=>{}))])},
  dern:{},
  // joue un son (variante tirée au sort, jamais deux fois la même) ; q : retard, de : début dans le son, r : vitesse
- e(n,{v=1,q=0,de=0,r=1,flou=.04}={}){const l=SND.filter(x=>x.replace(/\d$/,'')===n&&this.ech[x]);if(!this.c||!l.length)return false;let k=l[Math.random()*l.length|0];if(l.length>1&&k===this.dern[n])k=l[(l.indexOf(k)+1)%l.length];this.dern[n]=k;
+ e(n,{v=1,q=0,de=0,r=1,flou=.04}={}){const l=Object.keys(this.ech).filter(x=>famille(x)===n);if(!this.c||!l.length)return false;let k=l[Math.random()*l.length|0];if(l.length>1&&k===this.dern[n])k=l[(l.indexOf(k)+1)%l.length];this.dern[n]=k;
   const c=this.c,z=c.currentTime+q,s=c.createBufferSource(),g=c.createGain();s.buffer=this.ech[k];s.playbackRate.value=r*(1+(Math.random()*2-1)*flou);g.gain.setValueAtTime(de?.0001:v,z);if(de)g.gain.linearRampToValueAtTime(v,z+.012);s.connect(g);g.connect(this.lim);s.start(z,de);return true},
  // l'arme fend l'air : le sifflement culmine juste avant le contact, ms après l'appel
  elan(ms=360){const x=(ms-30)/1000-.29;this.e('elan',{v:.6,q:Math.max(0,x),de:Math.max(0,-x)})||this.elan0()},
@@ -959,9 +970,12 @@ const Bruit={
  poison(){this.e('poison',{de:.4})||this.poison0()},
  VOIX:{morsure:'loup',charge:'mammouth',spectre:'fantome',venin:'araignee',feu:'monstre_feu',glace:'cheval_glace',eau:'pieuvre',tir:'robot',bave:'bebe'},
  // k : dessin du monstre ; un monstre inventé prend la voix de son type d'attaque
- cri(t,k,arrive){const n='cri_'+(k==='loup'&&arrive?'hurle':SND.includes('cri_'+k)?k:this.VOIX[t]||'monstre_feu');this.e(n,{flou:.03})||this.cri0(t)},
- mort(t,k){const n='cri_'+(SND.includes('cri_'+k)?k:this.VOIX[t]);if(!this.e('mort'))return this.mort0();this.e(n,{r:.72,v:.8,flou:.02})},
+ cri(t,k,arrive){const n='cri_'+(k==='loup'&&arrive?'hurle':SND.includes('cri_'+k)||this.siens.has('cri_'+k)?k:this.VOIX[t]||'monstre_feu');this.e(n,{flou:.03})||this.cri0(t)},
+ mort(t,k){if(this.siens.has('mort_'+k)&&this.e('mort_'+k,{flou:.02}))return;const n='cri_'+(SND.includes('cri_'+k)?k:this.VOIX[t]);if(this.siens.has('mort')&&this.e('mort',{flou:.02}))return;if(!this.e('mort'))return this.mort0();this.e(n,{r:.72,v:.8,flou:.02})},
+ craque(f){this.e('craque',{v:Math.min(1,.4+f*.5)})||this.choc0(f)},
 };
+// sons du plateau : le tien s'il existe, sinon celui du jeu
+for(const n of PLATEAU){const o=Bruit[n];Bruit[n]=function(...a){return this.siens.has(n)&&this.e(n)||o.apply(this,a)}}
 // ---------- Particules, projectiles, désintégration, dés en 3D ----------
 const dodo=ms=>new Promise(r=>setTimeout(r,ms*VITESSE));
 let VITESSE=1;
@@ -1471,13 +1485,13 @@ actions.user=(i,c)=>{ui.modal=null;couche.innerHTML='';jouer({t:'utiliser',i:+i,
 actions.regarder=(i,m)=>{ui.modal=null;couche.innerHTML='';jouer({t:'utiliser',i:+i,monde:+m})};
 const LIRE=tr('<path d="M7 4.500v15l12-7.500z"/>');
 const ligneSon=([k,n])=>`<label class="ligne"><span>${h(n)}</span><select class="champ" data-son="${k}"><option value="">${ /^(tresor|monstre|cle|porte|victoire|ko|trophee|fin)/.test(k)?'Son du jeu':'Aucun'}</option>${Object.keys(Musique.fichiers).map(f=>`<option ${Musique.sons[k]===f?'selected':''}>${h(f)}</option>`).join('')}</select><button class="rond pt" data-a="ecouter:${k}" aria-label="Écouter" ${Musique.url(k)?'':'disabled'}>${LIRE}</button></label>`;
-const parametres=()=>fenetre(`<header><h2>Paramètres</h2><label class="inter"><span>Combat avancé</span><input type="checkbox" data-avance ${ct.avance?'checked':''}><i></i></label><label class="btn">${IC.plus}Importer des sons<input type="file" accept="audio/*,.mp3,.m4a,.wav" multiple data-import hidden></label><button class="rond" data-a="fermerSons" aria-label="Fermer">${IC.fermer}</button></header><div class="volumes">${[['mus','Musiques'],['eff','Effets et bruitages']].map(([k,n])=>`<label><span>${n}</span><input type="range" min="0" max="100" step="5" value="${Musique.vol[k]}" data-vol="${k}"><output>${Musique.vol[k]} %</output></label>`).join('')}</div>${Object.keys(Musique.fichiers).length?`<div class="fichiers">${Object.keys(Musique.fichiers).map((f,i)=>`<span>${h(f)}<button data-a="oterSon:${i}" aria-label="Retirer ${h(f)}">${IC.corbeille}</button></span>`).join('')}</div>`:''}<div class="situations">${Object.entries(SITUATIONS).map(([t,l])=>`<section><h3>${t}</h3>${Object.entries(l).map(ligneSon).join('')}</section>`).join('')}</div>`,'param');
+const parametres=()=>fenetre(`<header><h2>Paramètres</h2><label class="inter"><span>Combat avancé</span><input type="checkbox" data-avance ${ct.avance?'checked':''}><i></i></label><label class="btn">${IC.plus}Importer des sons<input type="file" accept="audio/*,.mp3,.m4a,.wav,.zip,application/zip" multiple data-import hidden></label><button class="rond" data-a="fermerSons" aria-label="Fermer">${IC.fermer}</button></header><div class="volumes">${[['mus','Musiques'],['eff','Effets et bruitages']].map(([k,n])=>`<label><span>${n}</span><input type="range" min="0" max="100" step="5" value="${Musique.vol[k]}" data-vol="${k}"><output>${Musique.vol[k]} %</output></label>`).join('')}</div>${Object.keys(Musique.fichiers).length?`<div class="fichiers">${Object.keys(Musique.fichiers).map((f,i)=>`<span>${h(f)}<button data-a="oterSon:${i}" aria-label="Retirer ${h(f)}">${IC.corbeille}</button></span>`).join('')}</div>`:''}<div class="situations">${Object.entries(SITUATIONS).map(([t,l])=>`<section><h3>${t}</h3>${Object.entries(l).map(ligneSon).join('')}</section>`).join('')}</div>`,'param');
 const rafraichir=()=>{const y=$('.param')?.scrollTop||0;ouvrir(parametres);if($('.param'))$('.param').scrollTop=y};
 actions.sons=()=>{debloquer();ouvrir(parametres)};
 actions.fermerSons=()=>{Musique.couper();actions.fermer();if(!$('.jeuM'))Musique.jouer('accueil')};
 actions.ecouter=k=>{if(Musique.enJingle===k)Musique.couper();else Musique.jingle(k)};
 actions.oterSon=async i=>{await Musique.oter(Object.keys(Musique.fichiers)[i]);rafraichir()};
-document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'avance'in t.dataset){ct.avance=t.checked;mem.set('avance',ct.avance);if(S)panneau();return}if(t.dataset?.son){Musique.attribuer(t.dataset.son,t.value);rafraichir()}else if(t.dataset&&'import'in t.dataset&&t.files.length){try{await Musique.importer([...t.files])}catch(x){avertir("Stockage de l'iPad plein")}rafraichir()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'avance'in t.dataset){ct.avance=t.checked;mem.set('avance',ct.avance);if(S)panneau();return}if(t.dataset?.son){Musique.attribuer(t.dataset.son,t.value);rafraichir()}else if(t.dataset&&'import'in t.dataset&&t.files.length){try{const n=await Musique.importer([...t.files]);if(n)avertir(n+' bruitage'+(n>1?'s':'')+' installé'+(n>1?'s':''))}catch(x){avertir("Stockage de l'iPad plein")}rafraichir()}});
 
 // ---------- Arène de combat ----------
 function areneOuvre(){const cb=S.combat,J=S.joueurs[S.actif],m=ct.scenarios[S.scenario].mondes[cb.m],mi=MIROIR.has(cle(cb.id,def(cb.id)))&&!def(cb.id).image;
@@ -2411,7 +2425,7 @@ async function crever(d, id) {
     [0.76, 270],
     [1, 180]
   ]) {
-    Bruit.choc0(force);
+    Bruit.craque(force);
     BB.mouvement(
       g,
       [
@@ -2476,7 +2490,7 @@ async function crever(d, id) {
       { fill: 'forwards' }
     );
   });
-  Bruit.choc0(1.13);
+  Bruit.craque(1.13);
   Bruit.cri(m.att, cle(id, m), true);
   BB.halo(c, COUL[t][1], w * 0.92, 390, true, d);
   Fx.eclat(c.x, c.y, { n: 36, c: COUL[t], vit: 13, s: 12, haut: 3, g: 0.22, lum: false });
