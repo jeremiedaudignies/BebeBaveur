@@ -403,7 +403,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.5';
+const VERSION='3.6';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1310,7 +1310,7 @@ actions.maj = async () => {
 };
 const debloquer=()=>{Musique.debloquer();Bruit.reveil();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){Bruit.reveil();if(Musique.pret)try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}});
-actions.reprendre=async()=>{debloquer();majPartie();if(S)await Visages.habiller(S.joueurs);if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase==='jeu'&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
+actions.reprendre=async()=>{debloquer();majPartie();if(S)await Visages.habiller(S.joueurs);if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase==='jeu'&&!S.combat)Pitre.tour();if(S.phase==='jeu'&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
 actions.preparer=()=>{debloquer();prep=prep||mem.get('prep')||{scenario:'s1',joueurs:[{nom:'Joueur 1',fig:'f1'},{nom:'Joueur 2',fig:'f2'}]};if(!ct.scenarios[prep.scenario])prep.scenario='s1';preparation();rhabiller()};
 // les visages prêts après coup remplacent l'image sans redessiner l'écran
 const rhabiller=async()=>{await Visages.habiller(prep.joueurs);document.querySelectorAll('.prep .fig img').forEach((e,i)=>{if(prep.joueurs[i])e.src=Visages.fig(prep.joueurs[i],'souriant')})};
@@ -2622,10 +2622,12 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'pho
 
 // ---------- Une animation par tour : le joueur actif change de tête et se déguise, au centre du cadre ----------
 const Pitre={
- // la tête reste au centre, avec la place d'un chapeau au-dessus
- style(i){const f=S.joueurs[i].fig,tx=(ATTACHES[f].h[0]/ATTACHES[f].l*100).toFixed(1);return`transform-origin:${tx}% 15%;transform:translateX(-${tx}%) translateY(19%)`},
+ // la tête, avec son chapeau s'il y en a un, remplit le cadre
+ HAUTEURS:{hautdeforme:92,fete:122,toque:104,couronne:79,sombrero:81,helice:82,noel:82,cowboy:76,viking:86,melon:82,lapin:122,antennes:101,pirate:70,fleurs:40},
+ style(i){const J=S.joueurs[i],a=ATTACHES[J.fig],p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],H=p?494:460,x=p?TETES[J.fig]:a.h[0],c=Deguise.c?.chapeau,k=p?1.12:.9,bas=p?147:100,l=p?118:122,haut=Math.min(p?3:-2,c?(p?24:a.h[1])-this.HAUTEURS[c]*k-4:99),m=(haut+bas)/2;
+  return`--p:min(${(100*H/l).toFixed(1)}cqw,${(100*H/(bas-haut)).toFixed(1)}cqh);height:var(--p);left:calc(50cqw - var(--p)*${(x/H).toFixed(4)});top:calc(50cqh - var(--p)*${(m/H).toFixed(4)});transform-origin:${(x/a.l*100).toFixed(1)}% ${(m/H*100).toFixed(1)}%`},
  tour(){const i=S.actif,J=S.joueurs[i],l=J.coeurs<=3?['fache']:['souriant','neutre','fache'];Deguise.tirer();sentir(i,l[Math.random()*l.length|0]);panneau();
-  const e=$('.actuel .pitre');if(!e)return;e.classList.add('neuf');const b=e.style.transform;e.animate([{transform:b},{transform:b+' scale(1.09,.93)',offset:.25},{transform:b+' translateY(-5%) scale(.97,1.05)',offset:.55},{transform:b}],{duration:620*VITESSE,easing:'ease-in-out'})},
+  const e=$('.actuel .pitre');if(!e)return;e.classList.add('neuf');e.animate([{transform:'none'},{transform:'scale(1.05,.95)',offset:.25},{transform:'scale(.97,1.03)',offset:.55},{transform:'none'}],{duration:620*VITESSE,easing:'ease-in-out'})},
 };
 // ---------- Déguisements du joueur actif ----------
 // Chaque dessin est centré sur son point d'attache : base du chapeau, milieu des yeux (yeux à ±20), bouche, cou.
