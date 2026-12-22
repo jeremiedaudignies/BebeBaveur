@@ -95,8 +95,10 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 @keyframes monte{from{transform:translateY(420px)}}@keyframes saute{50%{transform:translateY(-34px) rotate(4deg)}}
 .fen{position:absolute;left:0;right:0;top:0;height:572px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)}.entree{box-shadow:0 0 0 80px #04060f}.podium .rouleau{margin:auto}
 .marches.n4{right:290px}.n4~.bbP{width:330px;right:-14px}.n4~.areuh{right:210px;bottom:232px}
+.acc{position:relative}.acc .maj{position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:18px;text-shadow:0 2px 5px #000}.maj .btn{min-width:170px}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
+const VERSION='2.0';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -602,7 +604,14 @@ async function jouer(a){
 // ---------- Accueil et préparation ----------
 const FIGS=['f1','f2','f3','f4'];
 function accueil(){document.body.className='accueil';arene.hidden=true;couche.innerHTML='';Musique.jouer('accueil');
- app.innerHTML=`<main class="acc"><h1><img src="${I('logo')}" alt="Le Bébé Baveur"></h1><div class="col">${S?`<button class="btn grand" data-a="reprendre">Reprendre</button>`:''}<button class="btn grand" data-a="preparer">Nouvelle partie</button><button class="btn" data-a="atelier">Atelier</button><button class="btn" data-a="sons">Paramètres</button></div></main>`}
+ app.innerHTML=`<main class="acc"><h1><img src="${I('logo')}" alt="Le Bébé Baveur"></h1><div class="col">${S?`<button class="btn grand" data-a="reprendre">Reprendre</button>`:''}<button class="btn grand" data-a="preparer">Nouvelle partie</button><button class="btn" data-a="atelier">Atelier</button><button class="btn" data-a="sons">Paramètres</button></div><div class="maj"><span>Version ${VERSION}</span>${typeof IMG==='undefined'?`<button class="btn clair" data-a="maj">Mettre à jour</button>`:''}</div></main>`}
+// recharge tous les fichiers depuis Internet ; sons, visages et partie (IndexedDB, localStorage) ne sont pas touchés
+actions.maj=async()=>{const b=$('[data-a="maj"]');if(!b||b.disabled)return;b.disabled=true;b.textContent='0 %';
+ try{const r=await fetch('sw.js?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const F=JSON.parse((await r.text()).match(/F=(\[.*?\]);/)[1].replace(/'/g,'"'));
+  if('serviceWorker'in navigator)for(const x of await navigator.serviceWorker.getRegistrations())await x.unregister();
+  let n=0;const file=F.slice(),un=async()=>{while(file.length){const q=await fetch(file.shift(),{cache:'reload'});if(!q.ok)throw 0;await q.blob();b.textContent=Math.round(++n/F.length*100)+' %'}};await Promise.all(Array.from({length:6},un));
+  if('caches'in window)for(const k of await caches.keys())await caches.delete(k);sessionStorage.setItem('maj','1');location.reload()}
+ catch(e){b.disabled=false;b.textContent='Mettre à jour';avertir('Mise à jour impossible : vérifie la connexion')}};
 const debloquer=()=>{Musique.debloquer();Bruit.reveil();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){Bruit.reveil();if(Musique.pret)try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}});
 actions.reprendre=async()=>{debloquer();majPartie();if(S)await Visages.habiller(S.joueurs);if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase==='jeu'&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
@@ -945,5 +954,5 @@ Object.assign(actions,{
  fermerA:()=>{ui.modalA=null;atelier()},
 });
 
-(async()=>{Fx.init();S=mem.get('partie');if(S&&(!S.joueurs||!S.joueurs[0].case))S=null;try{majContenu(await Coffre.tout('contenu'));await Musique.charger()}catch(e){}accueil();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+(async()=>{Fx.init();S=mem.get('partie');if(S&&(!S.joueurs||!S.joueurs[0].case))S=null;try{majContenu(await Coffre.tout('contenu'));await Musique.charger()}catch(e){}accueil();try{if(sessionStorage.getItem('maj')){sessionStorage.removeItem('maj');avertir('Version '+VERSION+' installée')}}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})();
 </script></body></html>
