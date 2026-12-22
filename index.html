@@ -137,13 +137,13 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .vieB{display:flex;align-items:center;gap:9px}.vieB em{font:700 17px var(--ti);color:#ffe27a;white-space:nowrap}.vieB .jau{flex:1;height:26px}.vieB .jau span{font-size:16px}.vieB .jau:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(4,12,34,.55) calc(10% - 2px) 10%)}.vieB .jau span{z-index:1}.autre .vieB em{font-size:13px}.autre .vieB .jau{height:17px}.autre .vieB .jau span{font-size:12px}
 .inter{cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;font-weight:600;margin-right:12px}.inter span{white-space:nowrap}.inter input{position:absolute;opacity:0;width:0;flex:none}.inter i{flex:none;width:74px;height:42px;border-radius:21px;background:#0a1530;border:2px solid #6d86b8;position:relative;transition:background .2s;justify-self:end}.inter i:after{content:'';position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#9fb2d8;transition:transform .2s}.inter input:checked+i{background:linear-gradient(#ffd766,#d8891c);border-color:#ffe08a}.inter input:checked+i:after{transform:translateX(32px);background:#fff}
 #brume{position:absolute;inset:0;pointer-events:none}#brume img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transition:opacity 1.8s ease-in-out}#brume .levee{opacity:0}#carteP{transition-duration:.9s}
-.pitre{transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.pvic{font:700 .82em var(--ti);color:#ffd04a;letter-spacing:.02em}.tro .pvic{color:#8a4b10}
+.pitre{}.pvic{font:700 .82em var(--ti);color:#ffd04a;letter-spacing:.02em}.tro .pvic{color:#8a4b10}
 .equipe .bj{padding:10px 14px;gap:6px;align-content:center}.equipe .rangA{display:grid;grid-template-columns:104px 1fr 92px;gap:10px;align-items:center;text-align:left;border-radius:12px;padding:3px 6px;min-height:42px}.equipe .rangA b{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.equipe .rangA .pv{height:30px}.equipe .rangA .pv span{font-size:17px}.equipe .rangA .temps{height:18px}.rangA.sel{background:rgba(255,224,138,.2);box-shadow:0 0 0 2px #ffe08a}.rangA.aBas{opacity:.4}.bj>.rangA:only-child{display:grid;gap:12px}
 .nomA{position:absolute;left:14px;top:-44px;height:44px;padding:0 20px;display:grid;place-items:center;font:700 23px var(--ti);color:var(--encre);background:var(--or);border:2px solid #5a3208;border-bottom:0;border-radius:14px 14px 0 0}
 .equipe .lui{width:43%;right:1%}.choisit::before{content:'';position:absolute;z-index:4;left:50%;top:-34px;margin-left:-17px;border:17px solid transparent;border-top:24px solid #ffd04a;filter:drop-shadow(0 3px 2px #000);animation:pointe .6s ease-in-out infinite alternate}@keyframes pointe{to{transform:translateY(-12px)}}.aTerre .osc{transform:translate(-60px,30%) rotate(-88deg);filter:grayscale(1) brightness(.7)}.aTerre .osc img{animation:none!important}.aTerre .arme{display:none}
 .appelV{background:radial-gradient(rgba(60,6,14,.45),rgba(6,8,20,.88))}.appelF{position:relative}.appelQ{display:flex;align-items:center;gap:40px;padding:26px 50px 26px 30px;background:linear-gradient(#1b3260,#101f40);border:3px solid var(--trait);border-radius:24px;animation:surgit .4s}.appelQ img{height:330px}.appelQ p{margin:0 0 30px;font:700 35px/1.3 var(--ti);width:640px}.appelQ .duo .btn{width:220px}
 .appelR{display:flex;gap:26px;z-index:2;position:relative}.appelR>div{width:310px;display:grid;justify-items:center;gap:14px;padding:22px 20px;background:linear-gradient(#1b3260,#101f40);border:3px solid var(--trait);border-radius:24px;animation:surgit .4s;transition:filter .3s}.appelR img{height:290px}.appelR>div>b{font-size:29px}.appelR .duo{display:flex;gap:14px}.appelR .duo .btn{width:126px}.appelR .oui{border-color:#8ef08a;box-shadow:0 0 34px rgba(120,240,120,.45)}.appelR .non{filter:saturate(.3) brightness(.65)}.choixR{height:66px;display:grid;place-items:center;font:700 29px var(--ti);color:#ffe27a}.partOr{display:flex;align-items:center;gap:10px;font:700 46px var(--ti);color:#ffe27a}.partOr .ic{width:44px;height:44px}.nivR{font:700 26px var(--ti)}.nivR b{color:#ffd04a;font-size:34px}.renfortA .jau{width:100%;height:26px}
-.piece2{animation:pose2 .42s cubic-bezier(.3,1.6,.5,1) both}@keyframes pose2{from{transform:translateY(-70px) scale(.2) rotate(-40deg);opacity:0}}.tourneH{transform-box:fill-box;transform-origin:50% 50%;animation:helice .22s linear infinite}@keyframes helice{50%{transform:scaleX(.12)}}.ressort{transform-box:fill-box;transform-origin:0 0;animation:ressort2 .5s ease-in-out infinite alternate}@keyframes ressort2{from{transform:translateY(-3px) rotate(-4deg)}to{transform:translateY(7px) rotate(5deg)}}.langueT{transform-box:fill-box;transform-origin:50% 0;animation:langue2 .35s ease-in-out infinite alternate}@keyframes langue2{to{transform:scaleY(.72) rotate(7deg)}}.bulleG{animation:bulle2 1.8s ease-in infinite}@keyframes bulle2{from{transform:scale(.15)}88%{transform:scale(1.15)}94%{transform:scale(1.35);opacity:1}95%,100%{transform:scale(1.7);opacity:0}}
+.neuf .piece2{animation:pose2 .42s cubic-bezier(.3,1.6,.5,1) both}@keyframes pose2{from{transform:translateY(-70px) scale(.2) rotate(-40deg);opacity:0}}.tourneH{transform-box:fill-box;transform-origin:50% 50%;animation:none}@keyframes helice{50%{transform:scaleX(.12)}}.ressort{transform-box:fill-box;transform-origin:0 0;animation:none}@keyframes ressort2{from{transform:translateY(-3px) rotate(-4deg)}to{transform:translateY(7px) rotate(5deg)}}.langueT{transform-box:fill-box;transform-origin:50% 0;animation:none}@keyframes langue2{to{transform:scaleY(.72) rotate(7deg)}}@keyframes bulle2{from{transform:scale(.15)}88%{transform:scale(1.15)}94%{transform:scale(1.35);opacity:1}95%,100%{transform:scale(1.7);opacity:0}}
 .reperes{fill:none;stroke:rgba(255,255,255,.85);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000)}.reperes circle{fill:rgba(255,224,138,.9);stroke:none}.fini .reperes{display:none}
 .socle .pvic{color:inherit;margin-left:.2em}
 /* Ajouter après les règles de la 3.3. Les longueurs verticales suivent --vh ou le parent. */
@@ -400,9 +400,10 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .tete.grande .pitre{height:max(152cqh,330px);height:clamp(150%,200cqh,235%)}
 .bulle b{font-size:29px}
 .aTerre .osc{transform-origin:50% 50%}
+.neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='3.4';
+const VERSION='3.5';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1687,7 +1688,7 @@ const pionDe=j=>$('#pion'+j);
 const majCoeurs=(c)=>{const e=S.combat||!arene.hidden?$('#cmoi'):$('#cj');if(e)e.innerHTML=S.combat?.atb?'':arene.hidden?vie(S.joueurs[S.actif],c):coeurs(c,VIE)};
 const fermerArene=async()=>{if(arene.hidden)return;await finDe(arene.animate([{clipPath:'circle(75% at 50% 45%)'},{clipPath:'circle(0% at 50% 45%)'}],{duration:420*VITESSE,easing:BB.doux,fill:'forwards'}),420);arene.hidden=true;arene.getAnimations().forEach(a=>a.cancel());suivre()};
 const Anim={
- async debut(){brume(decouvert(S));panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300)},
+ async debut(){brume(decouvert(S));panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300);Pitre.tour()},
  async lancer(x){S.dernier=x.d;const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
  async bloque(){sentir(S.actif,'fache');Bruit.rate();pionDe(S.actif).animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260,iterations:2});await dodo(600)},
  async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,av0=CASES[av.joueurs[x.j].case];c.animate([{transform:'none'},{transform:'scale(1.08,.9)'},{transform:'none'}],{duration:220*VITESSE,easing:BB.doux});await dodo(220);p.classList.add('marche');const n=x.chemin.length,t=n>8?260:510;
@@ -1712,9 +1713,9 @@ async piege(x) {
  async objet(x){const e=def(x.id).effets[0]?.t;if(arene.hidden){Bruit.carte();if(e==='annonce')Bruit.trophee();if(e==='bloque')Bruit.garde();if(e==='envol')Bruit.envol();await montrer(`<div class="gc surgit">${carte(x.id)}</div>`,'leger',1150);if(e==='bloque'&&x.cible!=null){sentir(x.cible,'fache');const c=centre(pionDe(x.cible));Fx.explosion(c.x,c.y,'spectre')}}},
  async echange(x){viser(S.joueurs[x.j].case,S.joueurs[x.avec].case);await dodo(500);Bruit.charme();for(const j of[x.j,x.avec]){const c=centre(pionDe(j));Fx.explosion(c.x,c.y,'spectre')}await dodo(250);for(const j of[x.j,x.avec])pionDe(j).classList.add('marche');placer();await dodo(500);for(const j of[x.j,x.avec])pionDe(j).classList.remove('marche')},
  async passe(x){if(S.joueurs[x.j]&&x.j!==S.actif)sentir(x.j,'fache');Bruit.garde();placer();const p=pionDe(x.j);p.animate([{filter:'none'},{filter:'grayscale(1) brightness(.6)'},{filter:'none'}],{duration:900});pop(p,'Zzz','bien');await dodo(900)},
- async tour(){sentir(S.actif);placer();suivre();panneau();ambiance();Bruit.clic();const j=S.joueurs[S.actif];if(S.joueurs.length<2)return;
+ async tour(){sentir(S.actif);Deguise.c=null;placer();suivre();panneau();ambiance();Bruit.clic();const j=S.joueurs[S.actif];if(S.joueurs.length<2)return Pitre.tour();
   const d=document.createElement('div');d.className='calque leger auTourC';d.innerHTML=`<div class="auTour"><img src="${Visages.fig(j,'souriant')}" alt="">${rouleau(j.nom,'geant')}</div>`;document.body.append(d);await dodo(1450);
-  const e=$('.auTour',d),a=centre(e),t=$('.actuel .tete'),b=t?centre(t):a,k=t?Math.min(1,rect(t).width/rect(e).width):.4;e.style.animation='none';d.classList.add('part');await finDe(BB.mouvement(e,[{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px) scale(${k})`,opacity:0}],420,{easing:BB.doux,fill:'forwards'}),420);d.remove()},
+  const e=$('.auTour',d),a=centre(e),t=$('.actuel .tete'),b=t?centre(t):a,k=t?Math.min(1,rect(t).width/rect(e).width):.4;e.style.animation='none';d.classList.add('part');await finDe(BB.mouvement(e,[{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px) scale(${k})`,opacity:0}],420,{easing:BB.doux,fill:'forwards'}),420);d.remove();Pitre.tour()},
  // tous les carrés d'un monde visités : ils se retournent un à un et redeviennent jaunes
  async repousse(x){viser(...x.cases);Bruit.charme();await dodo(600);const l=x.cases.map(c=>$(`#vides [data-c="${c}"]`)).filter(Boolean);for(const e of l){e.animate([{transform:'translate(-50%,-50%) rotateY(0)'},{transform:'translate(-50%,-85%) scale(1.5) rotateY(90deg)'}],{duration:190*VITESSE,easing:'ease-in'}).onfinish=()=>{e.src=I('case_pleine');const q=centre(e);Fx.eclat(q.x,q.y,{n:34,c:COUL.or,vit:7,haut:2,s:9});Bruit.carte();e.animate([{transform:'translate(-50%,-85%) scale(1.5) rotateY(-90deg)'},{transform:'translate(-50%,-50%) scale(1.25)',offset:.7},{transform:'translate(-50%,-50%)'}],{duration:380*VITESSE,easing:'ease-out'})};await dodo(170)}await dodo(900)},
  async achat(x){panneau();sentir(x.j,'souriant');for(let i=0;i<4;i++)Bruit.piece(i,i*.07);const d=document.createElement('div');d.className='calque leger';d.innerHTML=`<div class="gc surgit">${vive(carte(x.id))}</div>`;document.body.append(d);await dodo(1900);
@@ -2619,27 +2620,13 @@ Object.assign(actions,{
 });
 document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'photo'in t.dataset&&t.files[0]){const u=URL.createObjectURL(t.files[0]);try{const i=await Visages.image(u);await Photo.prendre(i,i.naturalWidth,i.naturalHeight)}catch(x){avertir('Photo illisible')}URL.revokeObjectURL(u)}});
 
-// ---------- Le joueur actif fait le pitre dans son cadre ----------
+// ---------- Une animation par tour : le joueur actif change de tête et se déguise, au centre du cadre ----------
 const Pitre={
- p:[0,0,0,1],s:1,k:-1,j:null,
- // la tête sert de pivot et reste au centre du cadre, avec la place d'un chapeau au-dessus
- style(i){if(this.j!==i){this.j=i;this.p=[0,0,0,1];this.s=1;Deguise.c=null}const f=S.joueurs[i].fig,tx=ATTACHES[f].h[0]/ATTACHES[f].l*100,[x,y,r,z]=this.p;return`transform-origin:${tx.toFixed(1)}% 15%;transform:translateX(${-tx.toFixed(1)}%) translate(${x}%,${y+19}%) rotate(${r}deg) scale(${(z*this.s).toFixed(2)},${z.toFixed(2)})`},
- poses:[ // [décalage x %, y %, rotation, zoom], tirés au sort dans ces intervalles
-  ()=>[0,0,0,1],()=>[-14,2,-14,1.05],()=>[14,2,14,1.05],
-  ()=>[0,9,entre2(-6,6),1.3],()=>[entre2(-8,8),8,entre2(-16,16),1.55], // gros plan du visage
-  ()=>[entre2(-20,20),25,entre2(-10,10),1.15], // surgit d'en bas
-  ()=>[-34,6,26,1.2],()=>[34,6,-26,1.2], // passe la tête par le côté
-  ()=>[entre2(-12,12),-8,180,1.05]], // la tête en bas
- suivant(){const e=document.querySelector('.actuel .pitre');clearTimeout(this.m);this.m=setTimeout(()=>this.suivant(),1500+Math.random()*1500);
-  // pendant l'action, il revient au centre du cadre
-  if(e&&S&&occupe&&this.k>4){this.k=0;this.p=[0,0,0,1];this.s=1;e.style.cssText=this.style(S.actif)}
-  if(!e||!S||occupe||!arene.hidden||document.hidden||ui.modal)return;const J=S.joueurs[S.actif];let k;do k=Math.floor(Math.random()*this.poses.length);while(k===this.k);
-  if(this.j!==S.actif)k=0;this.style(S.actif);this.k=k;this.p=this.poses[k]();this.s=this.p[2]===180||Math.random()<.7?1:-1;e.style.cssText=this.style(S.actif);
-  // le visage change au milieu du mouvement
-  const l=J.coeurs<=3?['fache','fache','neutre']:['souriant','neutre','fache'],h=l[Math.floor(Math.random()*3)];setTimeout(()=>{if(!e.isConnected||occupe)return;$('img',e).src=Visages.fig(J,h)},180);Deguise.c=null;$('.deguise',e).outerHTML=Deguise.dessin(J);setTimeout(()=>{if(!e.isConnected||occupe)return;Deguise.tirer();$('.deguise',e).outerHTML=Deguise.dessin(J)},670)},
+ // la tête reste au centre, avec la place d'un chapeau au-dessus
+ style(i){const f=S.joueurs[i].fig,tx=(ATTACHES[f].h[0]/ATTACHES[f].l*100).toFixed(1);return`transform-origin:${tx}% 15%;transform:translateX(-${tx}%) translateY(19%)`},
+ tour(){const i=S.actif,J=S.joueurs[i],l=J.coeurs<=3?['fache']:['souriant','neutre','fache'];Deguise.tirer();sentir(i,l[Math.random()*l.length|0]);panneau();
+  const e=$('.actuel .pitre');if(!e)return;e.classList.add('neuf');const b=e.style.transform;e.animate([{transform:b},{transform:b+' scale(1.09,.93)',offset:.25},{transform:b+' translateY(-5%) scale(.97,1.05)',offset:.55},{transform:b}],{duration:620*VITESSE,easing:'ease-in-out'})},
 };
-const entre2=(a,b)=>a+Math.random()*(b-a);
-Pitre.suivant();
 // ---------- Déguisements du joueur actif ----------
 // Chaque dessin est centré sur son point d'attache : base du chapeau, milieu des yeux (yeux à ±20), bouche, cou.
 const _d='stroke="#23160f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
@@ -2699,8 +2686,8 @@ const DEGUISEMENTS={
 const ATTACHES={f1:{l:311,x:190,h:[200,22],y:51,m:[190,70],c:[190,104]},f2:{l:212,x:126,h:[110,22],y:53,m:[127,73],c:[112,104]},f3:{l:236,x:147,h:[130,24],y:55,m:[147,75],c:[136,106]},f4:{l:212,x:126,h:[110,22],y:53,m:[127,74],c:[110,104]}};
 const Deguise={
  t:'',
- // de zéro à quatre éléments ; la figure change à chaque fois
- tirer(){const n=[0,1,1,2,2,2,3,3,4][Math.random()*9|0],g=Object.keys(DEGUISEMENTS).sort(()=>Math.random()-.5).slice(0,n);this.c=Object.fromEntries(g.map(k=>{const l=Object.keys(DEGUISEMENTS[k]);return[k,l[Math.random()*l.length|0]]}))},
+ // de un à quatre éléments ; la figure change à chaque fois
+ tirer(){const n=[1,1,2,2,2,3,3,4][Math.random()*8|0],g=Object.keys(DEGUISEMENTS).sort(()=>Math.random()-.5).slice(0,n);this.c=Object.fromEntries(g.map(k=>{const l=Object.keys(DEGUISEMENTS[k]);return[k,l[Math.random()*l.length|0]]}))},
  dessin(J){const p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],a=ATTACHES[J.fig],x=TETES[J.fig],H=p?494:460,k=p?1.12:.9,P=p?{chapeau:[x,24],yeux:[x,72],bouche:[x,110],cou:[x,152]}:{chapeau:a.h,yeux:[a.x,a.y],bouche:a.m,cou:a.c};
   return`<svg class="deguise" viewBox="0 0 ${a.l} ${H}">${['cou','bouche','yeux','chapeau'].map(g=>this.c?.[g]?`<g transform="translate(${P[g]}) scale(${k})"><g class="piece2">${DEGUISEMENTS[g][this.c[g]]}</g></g>`:'').join('')}</svg>`},
 };
