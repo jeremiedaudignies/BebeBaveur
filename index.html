@@ -124,7 +124,12 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .eclats{position:absolute;z-index:6;aspect-ratio:1;transform:translate(-50%,-50%);perspective:900px;pointer-events:none}.eclats>div{position:absolute;inset:0}.eclats .carte{filter:none}.flash{position:absolute;inset:-80px;z-index:7;background:radial-gradient(#fff,var(--c));pointer-events:none;animation:flash .42s ease-out both}@keyframes flash{from{opacity:.7}to{opacity:0}}
 .bond.nu{width:520px;left:500px;height:400px;top:calc(calc(var(--vh)*50) - 200px);object-fit:cover;border-radius:26px}
 .actuel .stats{gap:11px}.bourse{margin-left:auto;display:flex;align-items:center;gap:6px;height:42px;padding:0 11px;border-radius:21px;font:700 21px var(--ti);color:#ffe9a8;background:rgba(6,14,34,.65);border:2px solid #8a6a2a;position:relative}.bourse .ic{width:25px;height:25px}.bourse:disabled{opacity:1}.bourse.peut{border-color:#ffe08a;background:linear-gradient(#ffd766,#d8891c);color:#3a1c06;animation:appel 1.4s ease-in-out infinite}
-.feuille.boutique{width:1216px;max-width:100%;gap:22px;overflow:visible}.enseigne{display:grid;place-items:center;position:relative}.enseigne .rouleau{width:460px}.avoir{position:absolute;right:6px;display:flex;align-items:center;gap:8px;font:700 38px var(--ti);color:#ffe9a8}.avoir .ic{width:42px;height:42px}.etal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.etal>div{display:grid;gap:16px}.etal .btn{width:100%;font-size:32px;gap:10px;display:flex;justify-content:center;align-items:center}.etal .btn .ic{width:36px;height:36px}.etal .cher{filter:brightness(.42) saturate(.6)}.etal .cher .btn:disabled{opacity:1}
+.echoppe{position:fixed;inset:0;z-index:60;overflow:hidden;background:#05060f}.echoppe .scD{filter:blur(5px) saturate(.85) brightness(.6)}.echoppe>.rouleau{position:absolute;left:460px;top:66px;width:380px;font-size:32px}
+.store{position:absolute;left:0;right:0;top:0;height:74px;background:repeating-linear-gradient(90deg,#c8293a 0 80px,#fff3da 80px 160px);box-shadow:inset 0 -16px 18px -12px rgba(0,0,0,.4)}.store i{position:absolute;left:0;right:0;top:100%;height:30px;filter:drop-shadow(0 8px 7px rgba(0,0,0,.45));background:radial-gradient(40px 30px at 40px 0,#c8293a 98%,transparent) 0 0/160px 100%,radial-gradient(40px 30px at 40px 0,#fff3da 98%,transparent) 80px 0/160px 100%}
+.vendeuse{position:absolute;left:-18px;bottom:192px;width:380px;height:calc(var(--vh)*62);transform-origin:50% 100%}.vendeuse .neigeC{bottom:0;height:100%}
+.comptoir{position:absolute;left:0;right:0;bottom:0;height:300px;border-top:16px solid #b97a3c;background:linear-gradient(rgba(0,0,0,.45),transparent 26px),repeating-linear-gradient(90deg,#7b4a20 0 158px,#4e2c10 158px 162px);box-shadow:0 -5px 0 #5a3414,0 -16px 24px rgba(0,0,0,.4)}
+.etalB{position:absolute;left:344px;right:26px;bottom:224px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.etalB>div{display:grid;gap:14px}.pres{padding:0;border:0;background:none;display:block;width:100%}.etalB .btn{width:100%;height:62px;padding:0;font-size:32px;gap:10px;display:flex;justify-content:center;align-items:center}.etalB .btn .ic{width:36px;height:36px}.etalB .cher .btn,.etalB .acquis .btn{filter:brightness(.5) saturate(.5)}.etalB .acquis .carte{filter:brightness(.5) saturate(.6)}
+.avoir{position:absolute;right:104px;top:20px;height:58px;padding:0 18px;border-radius:29px;display:flex;align-items:center;gap:9px;font:700 38px var(--ti);color:#ffe9a8;background:rgba(6,14,34,.92);border:3px solid #ffe08a}.avoir .ic{width:40px;height:40px}.echoppe>.rond{position:absolute;right:24px;top:18px}.vole{position:absolute;z-index:22}
 .sac{align-self:end;width:300px;margin-bottom:calc(var(--vh)*5);z-index:2;transform-origin:50% 100%;animation:surgit .45s;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}.sac svg{display:block;width:100%}.compteOr{z-index:4;margin-bottom:calc(var(--vh)*12);display:flex;align-items:center;gap:18px;font:700 130px/1 var(--ti);color:#ffe27a;text-shadow:0 5px 0 #6a3c06,0 0 40px rgba(255,190,60,.8)}.compteOr .ic{width:112px;height:112px}.pieceV{position:absolute;z-index:3;width:62px;height:62px;margin:-31px}.pieceV .ic{width:100%;height:100%;display:block}.pactole{perspective:900px}
 .panA{position:absolute;z-index:4;bottom:18px;height:212px;background:linear-gradient(#1b3260,#101f40);border:2px solid var(--trait);border-radius:18px;padding:16px 18px;display:grid;gap:12px;align-content:center;box-shadow:inset 0 0 26px rgba(120,170,255,.18)}
 .menuA{left:18px;width:436px;grid-template-columns:1fr 1fr;padding:14px}.bj{left:470px;width:386px}.bm{right:18px;width:390px}.menuA .btn{height:84px;font-size:25px;padding:0 10px;justify-content:flex-start;gap:12px}.menuA .btn .ic{width:36px;height:36px}.menuA .btn:disabled{filter:saturate(.2) brightness(.55)}.menuA.pret{border-color:#ffe08a;box-shadow:0 0 26px rgba(255,214,102,.6)}
@@ -411,7 +416,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .scene{position:fixed;inset:0;z-index:70;overflow:hidden;background:#05060f;cursor:pointer}.scD{position:absolute;inset:-20px;background:center/cover;filter:saturate(.9) brightness(.86)}
 .scP{position:absolute;left:0;right:0;top:0;bottom:214px}.ac{position:absolute;bottom:0;height:min(74%,424px);width:190px;display:grid;place-items:end center;transition:filter .2s}.ac.petit{height:min(61.500%,352px)}.ac::after{content:'';position:absolute;bottom:-7px;left:14%;right:14%;height:20px;border-radius:50%;background:rgba(0,0,0,.34);z-index:-1}.co{height:100%;width:100%;position:relative;transform-origin:50% 96%;display:grid;place-items:end center}.co>img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;width:auto;max-width:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 .ac[data-r=papa]{left:64px}.ac[data-r=maman]{left:262px}.ac[data-r=enfant1]{left:452px}.ac[data-r=enfant2]{left:632px}.ac[data-r=neige]{right:120px;width:250px;height:min(56%,320px)}.ac[data-r=monstre]{right:18px;width:430px;height:min(84%,470px)}.ac.inv{visibility:hidden}.ac.muet:not(.bebes){filter:brightness(.7)}
-.neigeC{position:absolute;left:50%;bottom:-4%;height:118%;aspect-ratio:872/776;translate:-50% 0}.neigeC canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}.pinceT{position:absolute;left:61.500%;top:41.200%;width:20.600%}.neigeT{height:138px;width:auto}.monstre .co>img{height:auto;max-height:100%;max-width:430px}.monstre .co{transform-origin:50% 100%}.monstre.petit{height:150px!important;width:210px!important;right:250px!important}.monstre.triste{filter:saturate(.7)}.m-bebe::after,.m-papamouth::after,.m-maman::after{display:none}
+.neigeC{position:absolute;left:50%;bottom:-4%;height:118%;aspect-ratio:872/776;translate:-50% 0}.neigeC canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}.pinceT{position:absolute;left:61.500%;top:41.200%;width:20.600%}.neigeT{height:138px;width:auto}.monstre .co>img{height:auto;max-height:100%;max-width:430px}.monstre .co{transform-origin:50% 100%}.monstre.petit{height:calc(var(--vh)*56.7)}.monstre.petit .co>img{max-width:none;height:100%}.monstre.triste{filter:saturate(.7)}.m-bebe::after,.m-papamouth::after,.m-maman::after{display:none}
 .scene:has(.monstre:not(.inv)) .ac[data-r=neige]{right:430px;height:min(42%,240px);width:190px}.scene:has(.monstre:not(.inv)) .ac[data-r=papa]{left:20px}.scene:has(.monstre:not(.inv)) .ac[data-r=maman]{left:170px}.scene:has(.monstre:not(.inv)) .ac[data-r=enfant1]{left:322px}.scene:has(.monstre:not(.inv)) .ac[data-r=enfant2]{left:464px}
 .emo{position:absolute;left:62%;top:-46px;width:56px;z-index:4;animation:surgit .3s}.emo svg{width:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .ff{position:absolute;left:50px;right:50px;bottom:26px;height:184px;z-index:20;display:grid;grid-template-columns:auto 1fr;gap:22px;padding:15px 34px 15px 18px;border-radius:15px;background:linear-gradient(160deg,#2a4bd0,#14227c 46%,#070c36);border:4px solid #e9edf6;box-shadow:0 0 0 3px #5b6480,inset 0 0 0 3px #7f88a6,0 12px 26px rgba(0,0,0,.55)}.ff[hidden]{display:none}
@@ -439,9 +444,10 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .ac.plante{clip-path:inset(-1200px -400px 6px -400px)}.ac.plante .co{transform-origin:50% 50%}.motte{position:absolute;left:50%;bottom:-6px;width:150px;translate:-50% 0;z-index:3;pointer-events:none}.d-foret .scD{background-position:50% 100%}.detoure{border-radius:0}
 .fuiteQ{background:var(--nuit);border:3px solid var(--trait);border-radius:22px;padding:30px 38px;max-width:760px;text-align:center;display:grid;gap:24px}.fuiteQ p{font-size:30px;line-height:1.35}.fuiteQ b{color:#ffe08a;display:inline-block;margin-top:10px}.fuiteQ .duo{justify-content:center}
 .ffC p{white-space:pre-line}
+.etalB .carte .bs span{font-size:6.6cqw;line-height:1.08}.etalB .carte .ht span{font-size:7.4cqw}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='5.8';
+const VERSION='5.9';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -683,7 +689,7 @@ const compteurs={
  monstres:j=>j.monstres,
 };
 const exp=(S,i)=>3*Object.values(S.trophees).filter(x=>x===i).length+(S.vainqueur===i?3:0)+(S.aides?.includes(i)?1:0); // le vainqueur du boss gagne 3 points
-// or : un monstre rapporte selon sa force ; la boutique vend ce qui est prévu pour le monde du joueur, un achat par tour
+// or : un monstre rapporte selon sa force ; la boutique vend ce qui est prévu pour le monde du joueur, autant d'achats que l'on veut avant de lancer le dé
 const butin=m=>m.or??Math.max(3,Math.min(20,m.coeurs+2*m.poing));
 const prix=(id,ct)=>{const c=ct.cartes[id],e=c.effets[0]||{};return c.prix??(c.cat==='arme'?[0,8,14,24][Math.min(3,e.v||1)]:c.cat==='magie'?6:5)};
 const etal=(S,ct)=>{const m=monde(S.joueurs[S.actif]);return(ct.scenarios[S.scenario].mondes[m].boutique||BOUTIQUES[Math.min(m,BOUTIQUES.length-1)]).filter(id=>ct.cartes[id])};
@@ -693,7 +699,9 @@ const MAGIES=2,durable=(id,ct)=>{const c=ct.cartes[id];return c?.cat==='magie'&&
 const usages=(id,ct)=>durable(id,ct)?Math.max(MAGIES,ct.cartes[id].usages):ct.cartes[id].usages;
 const donnable=(o,ct)=>o.u!==0&&!['piege','passage'].includes(ct.cartes[o.id]?.cat);
 const potion=(o,ct)=>{const e=ct.cartes[o.id]?.effets||[];return o.u!==0&&e.length===1&&e[0].t==='soin'};
-const peutAcheter=S=>S.phase==='jeu'&&S.etape==='de'&&!S.combat&&!S.choix&&!S.achat;
+const peutAcheter=S=>S.phase==='jeu'&&S.etape==='de'&&!S.combat&&!S.choix;
+// les potions se rachètent ; une arme ou une magie déjà possédée n'est plus à vendre
+const enVente=(J,id,ct)=>ct.cartes[id].cat==='bonus'||!J.inv.some(o=>o.id===id);
 const rangEntree=(sc,c)=>{const k=sc.mondes.findIndex(m=>m.entree===c);return k<0?99:k};
 const clesDe=(sc,ct)=>[...new Set(sc.mondes.flatMap(m=>Object.keys(m.cartes||{})).concat((sc.garantis||[]).map(g=>g.carte)))].filter(c=>ct.cartes[c]?.cat==='passage').sort((a,b)=>rangEntree(sc,a)-rangEntree(sc,b));
 // un passage garanti se trouve dans les mondes situés avant son entrée
@@ -879,9 +887,9 @@ function agir(S0,a,ct){
    if(e.t==='bloque'&&V&&V!==J){V.passe+=e.v;ok=true}
    if(e.t==='echange'&&V&&V!==J){[J.case,V.case]=[V.case,J.case];ev('echange',{avec:a.cible});ok=true}}
   if(!ok)return S0;user(J,o);break}
- case'acheter':{if(!peutAcheter(S)||!etal(S,ct).includes(a.id)||(J.or||0)<prix(a.id,ct))return S0;const c=ct.cartes[a.id];J.or-=prix(a.id,ct);S.achat=true;J.inv.push(c.usages?{id:a.id,u:usages(a.id,ct)}:{id:a.id});ev('achat',{id:a.id});break}
+ case'acheter':{if(!peutAcheter(S)||!etal(S,ct).includes(a.id)||!enVente(J,a.id,ct)||(J.or||0)<prix(a.id,ct))return S0;const c=ct.cartes[a.id];J.or-=prix(a.id,ct);J.inv.push(c.usages?{id:a.id,u:usages(a.id,ct)}:{id:a.id});ev('achat',{id:a.id});break}
  case'fermer':S.vu=null;break;
- case'suivant':{if(!libre||S.etape!=='fini')return S0;recharger();S.vu=null;S.achat=false;sc.mondes.forEach((_,m)=>{const l=JAUNES(m);if(l.length&&!l.some(c=>S.sol[c])){garnir(S,m,ct);const c=l.filter(x=>S.sol[x]);if(c.length)ev('repousse',{m,cases:c})}});const repos=j=>{for(const x of j.inv)if(x.cd)x.cd--};repos(J);
+ case'suivant':{if(!libre||S.etape!=='fini')return S0;recharger();S.vu=null;sc.mondes.forEach((_,m)=>{const l=JAUNES(m);if(l.length&&!l.some(c=>S.sol[c])){garnir(S,m,ct);const c=l.filter(x=>S.sol[x]);if(c.length)ev('repousse',{m,cases:c})}});const repos=j=>{for(const x of j.inv)if(x.cd)x.cd--};repos(J);
   for(let k=0;k<60;k++){S.actif=(S.actif+1)%S.joueurs.length;S.tour++;const n=S.joueurs[S.actif];if(!n.passe)break;n.passe--;repos(n);ev('passe')}
   S.etape='de';S.depl=null;ev('tour');break}
  default:return S0}
@@ -1514,7 +1522,7 @@ function dessiner(){if(!S)return;const po=$('#pont');if(po)po.hidden=!S.pont;if(
 const stats=(t,x,plus='',J)=>`<div class="stats"><span>${ct.avance?heros(J,ct).att+10*t.att:'+'+t.att}${poing}</span><span>${ct.avance?heros(J,ct).def:'+'+t.def}${ecu}</span><span>${x}${pvic}</span>${plus}</div>`;
 function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix;
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<button data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('');
- const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
+ const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>enVente(J,id,ct)&&prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
  p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
  <section class="actuel"><div class="tete grande"><div class="pitre" style="${Pitre.style(A)}"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="">${Deguise.dessin(J,humeur(J))}</div></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse,J)}</div><div class="cj" id="cj">${vie(J)}</div>
  <div class="inv">${J.inv.map((o,i)=>{const c=ct.cartes[o.id];return vign(o.id,o.cd?`<i>${o.cd}</i>`:o.u>1||c.cat==='piege'?`<i>${o.u}</i>`:'',(o.u===0?'use ':'')+(c.cat==='piege'?'mal ':'')+([t.arme?.id,t.casque?.id,t.bouclier?.id].includes(o.id)?'eqp':''),`data-a="carte:${A}:${i}"`)}).join('')}</div></section>
@@ -1531,9 +1539,9 @@ actions.menu=()=>{if(!occupe)ouvrir(()=>fenetre(`<div class="col">${S.hist.lengt
 actions.annuler=()=>{ui.modal=null;arene.hidden=true;jouer({t:'annuler'})};
 actions.voir=i=>{if(!occupe)ouvrir(()=>fenetre(`${rouleau(S.joueurs[i].nom)}<div class="inv gr">${Object.keys(TROPHEES).filter(k=>S.trophees[k]===+i).map(k=>`<button class="vign" data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('')}${S.joueurs[i].inv.map((o,k)=>vign(o.id,o.u>1?`<i>${o.u}</i>`:'',o.u===0?'use':'',`data-a="carte:${i}:${k}"`)).join('')}</div>`))};
 actions.trophee=k=>{if(!occupe){Bruit.carte();ouvrir(()=>fenetre(`<div class="gc">${vive(trophee(k))}</div>`,'carteF grandT'))}};
-// --- boutique : avant de lancer le dé, un achat par tour ---
-actions.boutique=()=>{if(occupe||!peutAcheter(S))return;Bruit.carte();ouvrir(()=>{const o=S.joueurs[S.actif].or||0;return peutAcheter(S)?fenetre(`<div class="enseigne">${rouleau('Boutique')}<b class="avoir">${o}${piece}</b></div><div class="etal">${etal(S,ct).map(id=>{const p=prix(id,ct);return`<div class="${p>o?'cher':''}">${carte(id)}<button class="btn grand" data-a="acheter:${id}" ${p>o?'disabled':''} aria-label="Acheter ${h(def(id).nom)}">${p}${piece}</button></div>`}).join('')}</div>`,'boutique'):''})};
-actions.acheter=id=>{ui.modal=null;couche.innerHTML='';jouer({t:'acheter',id})};
+// --- boutique : avant de lancer le dé ---
+actions.boutique=()=>{if(!occupe&&peutAcheter(S))Boutique.ouvrir()};actions.fermerBoutique=()=>{if(!occupe)Boutique.fermer()};
+actions.presenter=id=>{if(!occupe)Boutique.presenter(id)};actions.acheter=id=>{if(!occupe)Boutique.acheter(id)};
 const UTILE=['soin','voir','annonce','envol','voler','bloque','echange'];
 actions.carte=(j,i)=>{if(occupe)return;j=+j;i=+i;Bruit.carte();ouvrir(()=>{const J=S.joueurs[j],o=J.inv[i];if(!o)return'';const c=ct.cartes[o.id],e=c.effets.find(e=>UTILE.includes(e.t));let b='';
   if(e&&j===S.actif&&o.u!==0&&!o.cd&&S.etape==='de'&&!S.combat){
@@ -1891,8 +1899,7 @@ async piege(x) {
   const e=$('.auTour',d),a=centre(e),t=$('.actuel .tete'),b=t?centre(t):a,k=t?Math.min(1,rect(t).width/rect(e).width):.4;e.style.animation='none';d.classList.add('part');await finDe(BB.mouvement(e,[{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px) scale(${k})`,opacity:0}],420,{easing:BB.doux,fill:'forwards'}),420);d.remove();Pitre.tour()},
  // tous les carrés d'un monde visités : ils se retournent un à un et redeviennent jaunes
  async repousse(x){viser(...x.cases);Bruit.charme();await dodo(600);const l=x.cases.map(c=>$(`#vides [data-c="${c}"]`)).filter(Boolean);for(const e of l){e.animate([{transform:'translate(-50%,-50%) rotateY(0)'},{transform:'translate(-50%,-85%) scale(1.5) rotateY(90deg)'}],{duration:190*VITESSE,easing:'ease-in'}).onfinish=()=>{e.src=I('case_pleine');const q=centre(e);Fx.eclat(q.x,q.y,{n:34,c:COUL.or,vit:7,haut:2,s:9});Bruit.carte();e.animate([{transform:'translate(-50%,-85%) scale(1.5) rotateY(-90deg)'},{transform:'translate(-50%,-50%) scale(1.25)',offset:.7},{transform:'translate(-50%,-50%)'}],{duration:380*VITESSE,easing:'ease-out'})};await dodo(170)}await dodo(900)},
- async achat(x){panneau();sentir(x.j,'souriant');for(let i=0;i<4;i++)Bruit.piece(i,i*.07);const d=document.createElement('div');d.className='calque leger';d.innerHTML=`<div class="gc surgit">${vive(carte(x.id))}</div>`;document.body.append(d);await dodo(1900);
-  const e=$('.gc',d),a=centre(e),inv=$('.actuel .inv'),v=[...document.querySelectorAll('.actuel .inv .vign')].pop();if(inv&&v){v.scrollIntoView({block:'nearest'});const R=rect(inv),b=centre(v),y=Math.max(R.top,Math.min(R.top+R.height,b.y));e.style.animation='none';d.classList.add('part');await finDe(BB.mouvement(e,[{transform:'none'},{transform:`translate(${b.x-a.x}px,${y-a.y}px) scale(${rect(v).width/rect(e).width})`}],320,{easing:BB.doux,fill:'forwards'}),320);Bruit.carte();v.animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:200})}d.remove()},
+ async achat(x){if(Boutique.e)await Boutique.vendu(x)},
  // les pièces du monstre tombent une à une dans la bourse
 async or(x) {
   sentir(x.j, 'souriant');
@@ -3170,7 +3177,7 @@ const Neige={
   g.bindBuffer(g.ARRAY_BUFFER,this.bp);g.bufferSubData(g.ARRAY_BUFFER,0,pos);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawElements(g.TRIANGLES,this.n,g.UNSIGNED_SHORT,0)},
  // le portrait de la fenêtre de dialogue recopie la tête animée
  portrait(){const c=document.querySelector('canvas.neigeT');if(!c||!this.textures[this.k])return;const x=c.getContext('2d'),[a,b]=ARTICULATIONS[this.k].nez;x.clearRect(0,0,c.width,c.height);x.drawImage(this.c,a-185,b-190,370,320,0,0,c.width,c.height)},
- tourner(){if(this.go)return;this.go=true;this.pas=0;let av=performance.now();const q=n=>{if(!Histoire.e){this.go=false;return}const d=Math.min(.1,(n-av)/1000);av=n;if(Histoire.enPause)return requestAnimationFrame(q);this.bouche=(this.bouche||0)+((this.vise||0)-(this.bouche||0))*Math.min(1,d*24);this.pas+=(this.marche-this.pas)*Math.min(1,d*9);
+ tourner(){if(this.go)return;this.go=true;this.pas=0;let av=performance.now();const q=n=>{if(!Histoire.e&&!Boutique.e){this.go=false;return}const d=Math.min(.1,(n-av)/1000);av=n;if(Histoire.enPause)return requestAnimationFrame(q);this.bouche=(this.bouche||0)+((this.vise||0)-(this.bouche||0))*Math.min(1,d*24);this.pas+=(this.marche-this.pas)*Math.min(1,d*9);
    if(this.b?.isConnected&&(!this.b.closest('.inv')||document.querySelector('canvas.neigeT'))){this.image(n/1000);this.portrait()}requestAnimationFrame(q)};requestAnimationFrame(q)},
  // la pince à linge du scorpion se décroche et tombe
  pince(){const e=new Image();e.className='pinceT';e.src=I('pince');this.b.append(e);BB.mouvement(e,[{transform:'none'},{transform:'translate(30%,-12%) rotate(40deg)',offset:.25},{transform:'translate(60%,75%) rotate(250deg)',opacity:1,offset:.9},{transform:'translate(66%,72%) rotate(262deg)',opacity:0}],800,{fill:'forwards'}).onfinish=()=>e.remove()},
@@ -3324,7 +3331,7 @@ const Histoire={
  c_bebe(r,v){const i=$(`.tp[data-r="${r}"] img`,this.e),u=this.bebe(r,v);if(i&&u)i.src=u},
  bebe(r,v){const n=this.roles[r]?.[0];return Perso['bebe_'+n+(v?'_'+v:'')]||Perso['bebe_'+n]},
  // --- monstres ---
- async c_monstre(n,k){this.fermer();const a=this.ac('monstre');this.monstre=n;a.className='ac monstre '+(k||'')+' m-'+n;this.srcM=k==='petit'&&Perso[`s_${n}_gentil${n==='maman'?'le':''}`]||sprite(n);$('.co',a).innerHTML=`<img class="${MIROIR.has(n)?'mir':''}" src="${this.srcM}" alt="">`;if(k==='petit'){Bruit.o(700,180,.7,.2);await this.an($('.co',a),[{transform:'scale(3)'},{transform:'none'}],800)}else await this.an($('.co',a),[{transform:'translateX(80%)'},{transform:'none'}],420)},
+ async c_monstre(n,k){this.fermer();const a=this.ac('monstre');this.monstre=n;a.className='ac monstre '+(k||'')+' m-'+n;this.srcM=k==='petit'&&Perso[`s_${n}_gentil${n==='maman'?'le':''}`]||sprite(n);$('.co',a).innerHTML=`<img class="${MIROIR.has(n)?'mir':''}" src="${this.srcM}" alt="">`;if(k==='petit'){Bruit.o(700,180,.7,.2);await this.an($('.co',a),[{transform:'scale(1.06,.9)',opacity:0},{transform:'scale(.98,1.03)',opacity:1,offset:.5},{transform:'none'}],420)}else await this.an($('.co',a),[{transform:'translateX(80%)'},{transform:'none'}],420)},
  async c_tremble(){this.fermer();const m=this.monstre;if(m)Bruit.cri(def(m)?.att,m);secousse(this.e,1.3);await this.an(this.co('monstre'),[{transform:'none'},{transform:'scale(1.12)'},{transform:'none'}],420);await this.p(500)},
  // tous se tournent vers lui ; il se retourne pour voir qui ils regardent
  async c_regardent(r){this.fermer();const x=centre(this.ac(r)).x;for(const q of FAMILLE)if(q!==r){const s=centre(this.ac(q)).x<x?1:-1;this.an(this.co(q),[{transform:'none'},{transform:`rotate(${s*7}deg)`,offset:.3},{transform:`rotate(${s*7}deg)`,offset:.85},{transform:'none'}],1700)}Bruit.o(300,300,.05,.2,'square');await this.p(700);const c=this.co(r);await this.an(c,[{transform:'scaleX(1)'},{transform:'scaleX(-1)',offset:.25},{transform:'scaleX(-1)',offset:.75},{transform:'scaleX(1)'}],1000)},
@@ -3343,6 +3350,40 @@ const Histoire={
 };
 // bruit de sonnette du donjon
 Bruit.prout=function(h=1,t=.45){if(!this.c)return;const c=this.c,z=c.currentTime,o=c.createOscillator(),m=c.createOscillator(),mg=c.createGain(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(118*h,z);o.frequency.linearRampToValueAtTime(150*h,z+t*.3);o.frequency.exponentialRampToValueAtTime(62*h,z+t);m.type='square';m.frequency.setValueAtTime(34,z);m.frequency.linearRampToValueAtTime(15,z+t);mg.gain.value=.34;f.type='lowpass';f.frequency.setValueAtTime(900,z);f.frequency.exponentialRampToValueAtTime(320,z+t);f.Q.value=5;g.gain.setValueAtTime(.0001,z);g.gain.linearRampToValueAtTime(.5,z+.02);g.gain.setValueAtTime(.5,z+t*.75);g.gain.linearRampToValueAtTime(.0001,z+t);m.connect(mg);mg.connect(g.gain);o.connect(f);f.connect(g);g.connect(this.g);o.start(z);m.start(z);o.stop(z+t+.03);m.stop(z+t+.03)};
+// ---------- Boutique : Neige tient l'étal et parle au joueur ----------
+const VENTE={
+ accueil:["Bienvenue {J} ! Tout est frais du jour. Sauf le sabre.","Ah, {J} ! Un client. Je commençais à parler au cactus.","Entre, {J} ! Attention, le sol est mouillé. Le plafond aussi.","Approche, {J} ! Avant un donjon, on fait ses courses. C'est la règle.","Chut, {J}. Ça dort, à côté. Paie sans faire tinter les pièces.","{J} ! Je préviens : je ne reprends rien de baveux."],
+ vendu:["Vendu ! Et avec ça ?","Merci ! Autre chose ?","Excellent choix. Je dis ça à tout le monde, mais là, c'est vrai.","Je te l'emballe ? Ah non, j'ai mangé le papier.","Cling ! J'adore ce bruit. On continue ?"],
+ vide:["Plus assez de pièces ! Toi, tu sais faire plaisir à une lapine.","Ta bourse est toute légère. Tu vas courir plus vite, c'est cadeau."],
+ cher:["Il te manque {n}. Va taper un monstre et reviens me voir.","Il te manque {n}. Je ne prends pas les câlins. Enfin si, mais en plus."],
+ deja:["Tu l'as déjà ! Garde tes pièces, je suis honnête. Presque toujours."],
+ blague:{potion:"Goût carotte. J'ai insisté.",feu:"Pratique aussi pour les marshmallows.",glace:"À conserver au frais. Elle s'en occupe.",poison:"Surtout, ne goûte pas.",foudre:"À ne pas utiliser dans le bain.",terre:"Idéal aussi pour planter des carottes.",carapace:"Modèle tortue. Très solide, pas très pressé.",sabre:"Un pirate l'a oublié ici. Avec sa jambe.",glaive:"Un Romain le cherche partout. Fais vite.",harpon:"Avec une ficelle, il revient. Sans ficelle, bonne chance.",hache1:"Elle coupe tout. Même les carottes, hélas.",hache2:"Elle coupe tout. Même les carottes, hélas."},
+};
+const Boutique={
+ e:null,n:0,dit:{},
+ // une phrase au hasard, jamais deux fois la même de suite
+ tirer(k){const l=VENTE[k];let i;do i=Math.random()*l.length|0;while(l.length>1&&i===this.dit[k]);this.dit[k]=i;return l[i]},
+ async ouvrir(){if(this.e)return;const m=Math.min(monde(S.joueurs[S.actif]),5),d=this.e=document.createElement('div');d.className='echoppe';Bruit.porte?.();
+  d.innerHTML=`<div class="scD" style="background-image:url(${I('decor_'+(['foret','desolation','ocean','entree','cave','tour'][m]))})"></div><div class="vendeuse"></div><div class="comptoir"></div><div class="etalB"></div><div class="store"><i></i></div>${rouleau('Boutique')}<b class="avoir"></b><button class="rond" data-a="fermerBoutique" aria-label="Quitter la boutique">${tr('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="ff"><div class="ffT"><canvas class="neigeT" width="370" height="320"></canvas></div><div class="ffC"><b>Neige</b><p><span></span><span class="reste"></span></p></div></div>`;
+  $('.vendeuse',d).append(Neige.boite());Neige.vise=0;Neige.marche=0;Neige.mettre('nu');this.etal();document.body.append(d);
+  BB.mouvement(d,[{opacity:0},{opacity:1}],220);BB.mouvement($('.vendeuse',d),[{transform:'translateY(80%)'},{transform:'translateY(-5%)',offset:.7},{transform:'none'}],560,{easing:BB.doux});
+  this.parler(VENTE.accueil[m].replace('{J}',S.joueurs[S.actif].nom))},
+ fermer(){if(!this.e)return;this.n++;Neige.vise=0;const d=this.e;this.e=null;d.remove();dessiner()},
+ etal(){const J=S.joueurs[S.actif],o=J.or||0;$('.avoir',this.e).innerHTML=`<span>${o}</span>${piece}`;
+  $('.etalB',this.e).innerHTML=etal(S,ct).map(id=>{const p=prix(id,ct),a=!enVente(J,id,ct);return`<div class="${a?'acquis':p>o?'cher':''}"><button class="pres" data-a="presenter:${id}" aria-label="${h(def(id).nom)}">${carte(id)}</button><button class="btn" data-a="acheter:${id}" aria-label="Acheter ${h(def(id).nom)}">${a?tr('<path d="M4 12l6 6L20 6"/>'):p+piece}</button></div>`}).join('')},
+ presenter(id){const t=texteDe(def(id)).trim().replace(/[.\s]+$/,'');Bruit.carte();this.parler(`${def(id).nom} : ${t}${/[!?]$/.test(t)?'':'.'} ${VENTE.blague[id]||''}`.trim())},
+ acheter(id){const J=S.joueurs[S.actif],p=prix(id,ct),n=p-(J.or||0);if(!enVente(J,id,ct)){Bruit.rate();return this.parler(this.tirer('deja'))}
+  if(n>0){Bruit.rate();return this.parler(this.tirer('cher').replace('{n}',n+(n>1?' pièces':' pièce')))}jouer({t:'acheter',id})},
+ // la carte file dans la bourse du joueur, Neige remercie, l'étal reste ouvert
+ async vendu(x){const d=this.e,J=S.joueurs[x.j],c=$(`[data-a="presenter:${x.id}"] .carte`,d),b=$('.avoir',d),f=document.createElement('div'),r=rect(c);f.className='vole';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;f.innerHTML=carte(x.id);d.append(f);
+  for(let i=0;i<4;i++)Bruit.piece(i,i*.07);const A=centre(f),B=centre(b);BB.mouvement($('.vendeuse',d),[{transform:'none'},{transform:'translateY(-7%)'},{transform:'none'}],300);
+  await finDe(BB.mouvement(f,[{transform:'none'},{transform:'translateY(-26px) scale(1.12)',offset:.35},{transform:`translate(${B.x-A.x}px,${B.y-A.y}px) scale(.12)`}],620,{easing:BB.doux,fill:'forwards'}),620);f.remove();this.etal();BB.mouvement(b,[{transform:'scale(1.25)'},{transform:'none'}],200);Bruit.carte();
+  const reste=etal(S,ct).some(id=>enVente(J,id,ct)&&prix(id,ct)<=(J.or||0));this.parler(this.tirer(reste?'vendu':'vide'))},
+ // même voix et même rythme que dans l'histoire ; une nouvelle phrase coupe la précédente
+ async parler(t){const n=++this.n,w=$('.ff',this.e),p=$('p',w),[A,Z]=p.children,T=Histoire.rythme(t);A.textContent='';Z.textContent=t;p.style.fontSize='';for(let z=parseFloat(getComputedStyle(p).fontSize);z>18&&p.offsetTop-w.clientTop+p.offsetHeight>w.clientHeight-10;z-=1)p.style.fontSize=z-1+'px';
+  const t0=performance.now();let i=0,k=0;while(i<t.length){await new Promise(r=>setTimeout(r,16));if(n!==this.n||!this.e)return;const e=performance.now()-t0;let m=i;while(m<t.length&&T[m]<=e)m++;if(m===i)continue;const c=t.slice(i,m);i=m;A.textContent=t.slice(0,i);Z.textContent=t.slice(i);
+   const u=[...c].reverse().find(l=>/[\p{L}\d]/u.test(l));Neige.vise={a:1,o:.8,i:.55,m:.05,'-':0}[u?Levres.forme(u):'-'];if(u&&k++%2===0){const V=VOIXH.neige,f=V[0]*(1+((u.codePointAt(0)*7)%9-4)*.022);Bruit.o(f,f*.97,.055,V[2],V[1])}}Neige.vise=0},
+};
 // ---------- Fin de partie : générique, décompte des points, podium ----------
 const ROLES={bebe:['Le Bébé Baveur','A refusé de porter un bavoir pendant tout le tournage'],papamouth:['Le Papamouth','A mangé toute la raclette avant la scène finale'],maman:['La Mamamouth',"Quelqu'un n'avait pas rangé sa chambre"],chien:['Le Chien à 3 têtes','Trois cachets, mais une seule gamelle'],robot:['Le Robot détraqué','A oublié son texte. Et son bras.'],loup:['Le Loup enragé','Dort toujours avec une veilleuse'],mammouth:['Le Mammouth','Quatre heures de brushing chaque matin'],egouts:['Le Monstre des égouts',"N'a pas pris de douche, pour être plus vrai"],pieuvre:['La Pieuvre géante','Huit bras, et toujours personne pour la vaisselle'],requin:['Le Grand Requin','Végétarien depuis lundi'],fantome:['Le Fantôme','Personne ne l\'a vu sur le tournage'],araignee:["L'Araignée",'A tissé elle-même son costume']};
 const MERITES=[['monstres',n=>['Terreur des monstres',`${n} monstre${n>1?'s':''} au tapis`]],['ko',n=>["Médaille d'or de la chute",`${n} K.O., tous très artistiques`]],['pieges',n=>['Aimant à pièges',`${n} piège${n>1?'s':''} sur la figure`]],['pas',n=>['Baskets les plus usées',`${n} cases avalées`]]];
