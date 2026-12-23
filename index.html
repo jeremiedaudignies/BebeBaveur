@@ -472,22 +472,22 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .objE{display:flex;gap:14px;align-items:center;text-align:left;padding:10px;border-radius:16px;background:rgba(6,14,34,.55);border:3px solid #3a5088;color:#fff}.objE img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex:none}.objE b{display:block;font-size:20px;line-height:1.15;margin-bottom:4px}.objE span{display:flex;align-items:center;gap:7px;font-size:17px;line-height:1.3;color:#d5e2fb}.objE .ic{width:20px;height:20px}.objE.on{border-color:#ffe08a;background:linear-gradient(rgba(255,208,74,.24),rgba(255,208,74,.1));box-shadow:0 0 16px rgba(255,192,46,.45)}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='6.4';
+const VERSION='6.5';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
 const CARTES={
- dague:C('La petite Dague','arme',"+1 point d'attaque",[{t:'attaque',v:1}]),
- hachette:C('Hachette','arme',"+1 point d'attaque",[{t:'attaque',v:1}]),
- sabre:C('Sabre du pirate','arme',"+1 point d'attaque",[{t:'attaque',v:1}]),
- epee_bois:C('Épée de bois','arme',"+1 point d'attaque",[{t:'attaque',v:1}]),
- pistolet:C('Le Pistolet','arme',"+1 point d'attaque",[{t:'attaque',v:1,feu:true}]),
- fusil:C('Le Fusil baïonnette','arme',"+2 points d'attaque",[{t:'attaque',v:2,feu:true}]),
- glaive:C('Glaive romain','arme',"+2 points d'attaque",[{t:'attaque',v:2}]),
- hache1:C('Grande Hache','arme',"+2 points d'attaque",[{t:'attaque',v:2}]),
- hache2:C('Grande Hache','arme',"+2 points d'attaque",[{t:'attaque',v:2}]),
- harpon:C('Le Harpon','arme',"Attaque +1, +3 si ennemi sensible",[{t:'attaque',v:1,contre:'harpon',vs:3}]),
- epee_leg:C('Épée Légendaire','arme',"+3 points d'attaque",[{t:'attaque',v:3}],{leg:true}),
+ dague:C('La petite Dague','arme',"+1 point d'attaque",[{t:'attaque',type:'percant',v:1}]),
+ hachette:C('Hachette','arme',"+1 point d'attaque",[{t:'attaque',type:'tranchant',v:1}]),
+ sabre:C('Sabre du pirate','arme',"+1 point d'attaque",[{t:'attaque',type:'tranchant',v:1}]),
+ epee_bois:C('Épée de bois','arme',"+1 point d'attaque",[{t:'attaque',type:'ecrasant',v:1}]),
+ pistolet:C('Le Pistolet','arme',"+1 point d'attaque",[{t:'attaque',v:1,type:'armes_feu',feu:true}]),
+ fusil:C('Le Fusil baïonnette','arme',"+2 points d'attaque",[{t:'attaque',v:2,type:'armes_feu',feu:true}]),
+ glaive:C('Glaive romain','arme',"+2 points d'attaque",[{t:'attaque',type:'percant',v:2}]),
+ hache1:C('Grande Hache','arme',"+2 points d'attaque",[{t:'attaque',type:'ecrasant',v:2}]),
+ hache2:C('Grande Hache','arme',"+2 points d'attaque",[{t:'attaque',type:'tranchant',v:2}]),
+ harpon:C('Le Harpon','arme',"Attaque +1, +3 si ennemi sensible",[{t:'attaque',type:'percant',v:1,contre:'harpon',vs:3}]),
+ epee_leg:C('Épée Légendaire','arme',"+3 points d'attaque",[{t:'attaque',type:'tranchant',v:3}],{leg:true}),
  casque_cuir:C('Casque en cuir','casque',"Te protège +1 contre les attaques (sauf magie)",[{t:'defense',v:1}]),
  casque_bronze:C('Casque de bronze','casque',"Te protège +2 contre les attaques (sauf magie)",[{t:'defense',v:2}]),
  casque_leg:C('Casque Légendaire','casque',"Te protège +2 contre toutes les attaques",[{t:'defense',v:2},{t:'protege',contre:'tout'}],{leg:true}),
@@ -597,6 +597,16 @@ const MONSTRES={
  bebe:MO('Le Bébé Baveur',16,3,['nourriture','eau'],[],{mega:true,cible:70,musique:'combat_bebe',degats:{nourriture:5},att:'bave'}),
  bebe_ultime:MO('Le Bébé Baveur Ultime',18,3,['eau','foudre'],['terre','tornade'],{mega:true,cible:70,musique:'combat_ultime',att:'bave',voix:['bebe',.72]}),
 };
+// armes : chaque monstre craint un type et en pare un autre (T tranchant, P perçant, E écrasant, F à feu).
+// Le type craint ajoute 2 points d'attaque, le type paré en retire 1. Le Fantôme ignore toutes les armes, le Robot les balles.
+const EFFICACE=2,PARE=1,TYPES_ARME={T:'tranchant',P:'percant',E:'ecrasant',F:'armes_feu'};
+const CRAINT_PARE={loup:'PE',araignee:'EP',slime:'TE',gobelin:'TP',rat_geant:'PF',ours_geant:'PT',sanglier:'PE',lapin_tueur:'TF',guepe_geante:'EF',fourmi_geante:'ET',papillon_geant:'TF',plante_carnivore:'TP',arbre_vivant:'TP',fee_malefique:'PE',
+ monstre_feu:'EF',mammouth:'FE',sphinx:'ET',cactus_vivant:'FP',scorpion:'ET',serpent:'TF',cactus:'TP',momie:'TF',
+ requin:'PE',pieuvre:'TE',crabe:'ET',sirene:'FP',kraken:'TF',piranha:'EF',homme_poisson:'PF',leviathan:'PT',
+ chien:'PE',orc:'FT',troll:'FE',gargouille:'ET',armure_vivante:'ET',
+ robot:'E',egouts:'TE',squelette:'EP',vampire:'PF',cavalier_sans_tete:'TP',zombie:'TP',centaure:'FT',minotaure:'PE',maman:'PE',papamouth:'TE',
+ cheval_glace:'EP',cheval_feu:'PF',diablotin:'TF',oeil_geant:'PE',demon:'TF',faucheuse:'FP',griffon:'FE',cerbere:'TE',coffre_mimique:'EP',dragon_feu:'PF',dragon_glace:'ET',basilic:'TP',bebe:'EF',bebe_ultime:'PT'};
+for(const k in CRAINT_PARE)Object.assign(MONSTRES[k],{craint:TYPES_ARME[CRAINT_PARE[k][0]],pare:TYPES_ARME[CRAINT_PARE[k][1]]});
 // la Fée : son portrait est dans le pack de la famille, sans lui elle n'apparaît pas. FEE = sa chance à chaque coffre
 const CARTE_FEE=C('La Fée','bonus','Rend toute la vie à tous les joueurs',[{t:'soin_tous'}],{immediat:true}),FEE=.01;
 // étal de chaque monde : une potion, deux magies, une arme
@@ -618,13 +628,14 @@ const DECORS={foret:'Forêt',desolation:'Désert',ocean:'Océan',entree:'Entrée
 const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos:'Carte bonus',tresor_neg:'Carte malus',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale'}};
 const MUSIQUES=Object.assign({},...Object.values(SITUATIONS));
 const SCENARIOS={
- s1:{type:'scenario',nom:'Le Bébé Baveur',boss:'bebe',ultime:'bebe_ultime',chances:CHANCES,garantis:[{carte:'radeau',max:10}],mondes:[
-  {nom:'Forêt enchantée',mini:1,tirage:2,decor:'foret',musique:'foret',entree:'',cartes:{dague:1,hachette:1,sabre:1,epee_bois:1,harpon:1,casque_cuir:1,emeraude:1,potion:1,lumiere:1,chocobor:1,piege_poison:1,voleur:1,loup:1,araignee:1,slime:1,gobelin:1,rat_geant:1,ours_geant:1,sanglier:1,lapin_tueur:1,guepe_geante:1,fourmi_geante:1,papillon_geant:1,plante_carnivore:1,arbre_vivant:1,fee_malefique:1}},
-  {nom:'Désert de la Désolation',mini:1,tirage:2,decor:'desolation',musique:'desolation',entree:'',cartes:{glaive:1,hache1:1,hache2:1,fusil:1,pistolet:1,liam:1,nourriture:1,terre:1,tornade:1,foulard:1,saphir:1,potion:1,repos:1,piege_poison:1,voleur:1,jambe:1,monstre_feu:1,mammouth:1,sphinx:1,cactus_vivant:1,scorpion:1,serpent:1,cactus:1,momie:1}},
-  {nom:'Océan',mini:1,tirage:2,decor:'ocean',musique:'ocean',entree:'radeau',cartes:{cle1:1,emeraude:1,rubis:1,chapeau_pirate:1,glace:2,eau:1,miroir:1,monstre_vert:1,potion:1,piege_poison:1,requin:1,pieuvre:1,crabe:1,sirene:1,kraken:1,piranha:1,homme_poisson:1,leviathan:1}},
-  {nom:'Entrée du donjon',mini:2,tirage:2,decor:'entree',musique:'entree',entree:'cle1',cartes:{cle2:1,casque_bronze:1,bouclier_dragon:1,poison:2,feu:2,foudre:1,terre:1,carapace:1,charme:1,raclette:1,chaines:1,saphir:1,potion:1,repos:1,piege_poison:1,voleur:1,fantome:1,chien:1,orc:1,troll:1,gargouille:1,armure_vivante:1}},
-  {nom:"La cave de l'épouvante",mini:2,tirage:2,avec:['papamouth','maman'],decor:'cave',musique:'cave',entree:'cle2',cartes:{cle3:1,epee_leg:1,casque_leg:1,bracelet_feu:2,bracelet_neige:2,bracelet_or:1,couronne:1,phoenix:1,foudre:1,carapace:1,rubis:1,potion:1,robot:1,egouts:1,squelette:1,vampire:1,cavalier_sans_tete:1,zombie:1,centaure:1,minotaure:1,maman:1,papamouth:1}},
-  {nom:'La tour infernale',mini:2,tirage:2,decor:'tour',musique:'tour',entree:'cle3',cartes:{bouclier_leg:1,cape_leg:1,bracelet_or:1,cape_noire:1,eau:1,tornade:1,fontaine:1,potion:1,cheval_glace:1,cheval_feu:1,diablotin:1,oeil_geant:1,demon:1,faucheuse:1,griffon:1,cerbere:1,coffre_mimique:1,dragon_feu:1,dragon_glace:1,basilic:1}},
+ s1:{type:'scenario',nom:'Le Bébé Baveur',boss:'bebe',ultime:'bebe_ultime',chances:CHANCES,garantis:[],// mini : nombre exact de monstres à chaque remplissage ; le Bébé Baveur s'ajoute à ceux de la tour
+  mondes:[
+  {nom:'Forêt enchantée',mini:1,decor:'foret',musique:'foret',entree:'',cartes:{dague:1,hachette:1,sabre:1,epee_bois:1,harpon:1,casque_cuir:1,emeraude:1,potion:1,lumiere:1,chocobor:1,piege_poison:1,voleur:1,loup:1,araignee:1,slime:1,gobelin:1,rat_geant:1,ours_geant:1,sanglier:1,lapin_tueur:1,guepe_geante:1,fourmi_geante:1,papillon_geant:1,plante_carnivore:1,arbre_vivant:1,fee_malefique:1}},
+  {nom:'Désert de la Désolation',mini:1,decor:'desolation',musique:'desolation',entree:'',cartes:{radeau:1,glaive:1,hache1:1,hache2:1,fusil:1,pistolet:1,liam:1,nourriture:1,terre:1,tornade:1,foulard:1,saphir:1,potion:1,repos:1,piege_poison:1,voleur:1,jambe:1,monstre_feu:1,mammouth:1,sphinx:1,cactus_vivant:1,scorpion:1,serpent:1,cactus:1,momie:1}},
+  {nom:'Océan',mini:1,decor:'ocean',musique:'ocean',entree:'radeau',cartes:{cle1:1,emeraude:1,rubis:1,chapeau_pirate:1,glace:2,eau:1,miroir:1,monstre_vert:1,potion:1,piege_poison:1,requin:1,pieuvre:1,crabe:1,sirene:1,kraken:1,piranha:1,homme_poisson:1,leviathan:1}},
+  {nom:'Entrée du donjon',mini:2,decor:'entree',musique:'entree',entree:'cle1',cartes:{cle2:1,casque_bronze:1,bouclier_dragon:1,poison:2,feu:2,foudre:1,terre:1,carapace:1,charme:1,raclette:1,chaines:1,saphir:1,potion:1,repos:1,piege_poison:1,voleur:1,fantome:1,chien:1,orc:1,troll:1,gargouille:1,armure_vivante:1}},
+  {nom:"La cave de l'épouvante",mini:2,avec:['papamouth','maman'],decor:'cave',musique:'cave',entree:'cle2',cartes:{cle3:1,epee_leg:1,casque_leg:1,bracelet_feu:2,bracelet_neige:2,bracelet_or:1,couronne:1,phoenix:1,foudre:1,carapace:1,rubis:1,potion:1,robot:1,egouts:1,squelette:1,vampire:1,cavalier_sans_tete:1,zombie:1,centaure:1,minotaure:1,maman:1,papamouth:1}},
+  {nom:'La tour infernale',mini:2,decor:'tour',musique:'tour',entree:'cle3',cartes:{bouclier_leg:1,cape_leg:1,bracelet_or:1,cape_noire:1,eau:1,tornade:1,fontaine:1,potion:1,cheval_glace:1,cheval_feu:1,diablotin:1,oeil_geant:1,demon:1,faucheuse:1,griffon:1,cerbere:1,coffre_mimique:1,dragon_feu:1,dragon_glace:1,basilic:1}},
  ]},
 };
 
@@ -688,7 +699,9 @@ const JAUNES=m=>Object.keys(CASES).filter(c=>CASES[c][2]==='j'&&CASES[c][3]===m)
 function objetAuHasard(S,m,ct,ch,main){
  const C=ct.cartes,w=ct.scenarios[S.scenario].mondes[m],p=S.pioches[m],pris=new Set([...main,...Object.values(S.sol),...S.joueurs.flatMap(j=>j.inv.map(o=>o.id))]),ici=Object.keys(w.cartes||{}).filter(id=>C[id]),
   // d'abord ce que personne n'a encore
-  neuf=l=>{const n=l.filter(id=>!pris.has(id));return n.length?n:l},cat=(...k)=>neuf(ici.filter(id=>k.includes(C[id].cat)&&!C[id].leg&&id!=='chocobor')),cle=p.find(id=>C[id]?.cat==='passage');
+  neuf=l=>{const n=l.filter(id=>!pris.has(id));return n.length?n:l},trie=(l,k)=>neuf(l.filter(id=>k.includes(C[id].cat)&&!C[id].leg&&id!=='chocobor')),
+  // un monde sans équipement ou sans magie à lui prend ceux des autres
+  tout=[...new Set(ct.scenarios[S.scenario].mondes.flatMap(x=>Object.keys(x.cartes||{})))].filter(id=>C[id]),cat=(...k)=>{const l=trie(ici,k);return l.length?l:trie(tout,k)},cle=p.find(id=>C[id]?.cat==='passage');
  const L={potion:['potion'],equipement:cat('arme','casque','bouclier','bijou'),magie:cat('magie'),fee:C.fee?['fee']:[],cle:cle?[cle]:[],voleur:['voleur'],chocobor:['chocobor'].filter(id=>!pris.has(id)),legendaire:Object.keys(C).filter(id=>C[id].leg&&!pris.has(id)),autre:cat('bonus','rubis','allie','accessoire','piege').filter(id=>id!=='potion'&&id!=='voleur')};
  const F=Object.keys(L).filter(k=>ch[k]>0&&(L[k]=L[k].filter(id=>C[id])).length);let r=Math.random()*F.reduce((n,k)=>n+ch[k],0),f=F[F.length-1];for(const k of F)if((r-=ch[k])<0){f=k;break}
  const id=L[f][hasard(L[f].length)];if(f==='cle')p.splice(p.indexOf(id),1);return id}
@@ -697,12 +710,14 @@ function garnir(S,m,ct){
   // les monstres pas encore rencontrés passent d'abord ; un gros monstre vaincu ne revient pas
   bete=[...tous.filter(x=>!S.battus?.[x]),...tous.filter(x=>S.battus?.[x])];
  const libres=melange(JAUNES(m).filter(c=>!S.sol[c])),voulus=[...new Set([...melange(w.avec||[]).filter(x=>bete.includes(x)),...bete.filter(x=>S.blesses?.[x]),...bete])].slice(0,Math.min(w.mini||0,libres.length));
+ // partie commencée avant la 6.5 : une clé introuvable est remise dans son monde
+ if(ct.scenarios[S.scenario].chances)for(const id of Object.keys(w.cartes||{}))if(ct.cartes[id]?.cat==='passage'&&S.passages[id]==null&&!Object.values(S.pioches).some(q=>q.includes(id))&&!Object.values(S.sol).includes(id))p.push(id);
  // une clé encore cachée est posée au plus tard au 2e remplissage du monde
  S.poses=S.poses||{};S.poses[m]=(S.poses[m]||0)+1;if(S.poses[m]>=2){const c=p.findIndex(id=>ct.cartes[id]?.cat==='passage');if(c>=0&&libres.length>voulus.length)voulus.push(p[c])}
  const main=voulus.map(id=>{const k=p.indexOf(id);if(k>=0)p.splice(k,1);return id}),ch=ct.scenarios[S.scenario].chances;
  if(!ch)while(main.length<libres.length&&p.length)main.push(p.pop());
- // la pioche dit seulement où sont les monstres ; tout autre coffre suit les chances
- else while(main.length<libres.length){let k=p.length-1;while(k>=0&&ct.cartes[p[k]]?.cat==='passage')k--;const id=k>=0?p.splice(k,1)[0]:null;main.push(id&&ct.monstres[id]?id:objetAuHasard(S,m,ct,ch,main))}
+ // les monstres prévus sont placés ; tout autre coffre suit les chances
+ else while(main.length<libres.length)main.push(objetAuHasard(S,m,ct,ch,main));
  // jamais deux fois de suite la même disposition : ni la même carte sur le même carré, ni les monstres aux mêmes places
  S.avant=S.avant||{};const av=S.avant[m]||{},betes=o=>Object.keys(o).filter(c=>ct.monstres[o[c]]).sort().join();let pose,k=0;
  do{const l=melange(libres);pose={};main.forEach((id,i)=>pose[l[i]]=id)}while(++k<200&&(libres.some(c=>pose[c]&&pose[c]===av[c])||betes(pose)&&betes(pose)===betes(av)));
@@ -725,7 +740,7 @@ const valeurEq=c=>c.effets.reduce((n,e)=>n+(e.t==='attaque'||e.t==='defense'?e.v
 const porte=(j,cat,ct)=>{let b=null,v=-1;for(const o of j.inv){const c=ct.cartes[o.id];if(c?.cat!==cat)continue;if(j.eq?.[cat]===o.id)return o;const x=valeurEq(c);if(x>v){b=o;v=x}}return b};
 const portes=(j,ct)=>{const P=PORTES.map(c=>porte(j,c,ct));return j.inv.filter(o=>!PORTES.includes(ct.cartes[o.id]?.cat)||P.includes(o))};
 // combats joués d'avance : l'équipement ne change pas, il est lu une seule fois
-const figer=(j,m,ct)=>{const e=m.elem?.e;return j.fige={m,a:atouts(j,ct),arme:armeContre(j,m,ct),pr:e?protegeDe(j,e,ct):false,br:bracelet(j,m,ct)}};
+const figer=(j,m,ct)=>{const e=m.elem?.e;return j.fige={m,a:atouts(j,ct),arme:{id:null,v:atouts(j,ct).arme?.v||0},pr:e?protegeDe(j,e,ct):false,br:bracelet(j,m,ct)}};
 function atouts(j,ct){ // arme + alliés, casque + bouclier
  if(j.fige?.a)return j.fige.a;
  const best=(cat,t)=>{let b=null;for(const o of portes(j,ct)){const c=ct.cartes[o.id];if(c&&c.cat===cat)for(const e of c.effets)if(e.t===t&&(!b||e.v>b.v))b={id:o.id,v:e.v}}return b};
@@ -737,7 +752,8 @@ function armeContre(j,m,ct){
  if(j.fige?.m===m&&j.fige.arme)return j.fige.arme;
  const o=porte(j,'arme',ct),e=o&&ct.cartes[o.id].effets.find(x=>x.t==='attaque');if(!e)return{id:null,v:0};
  // l'arme en main compte seule, même si elle ne fait rien à ce monstre : au joueur d'en changer
- return e.feu&&m.resist.includes('armes_feu')?{id:o.id,v:0,e:'resiste'}:e.contre&&m.sens.includes(e.contre)?{id:o.id,v:e.vs,e:'faible'}:{id:o.id,v:e.v};
+ return e.feu&&m.resist.includes('armes_feu')?{id:o.id,v:0,e:'resiste',q:'armes_feu'}:e.contre&&m.sens.includes(e.contre)?{id:o.id,v:e.vs,e:'faible',q:e.contre}
+  :e.type&&e.type===m.craint?{id:o.id,v:e.v+EFFICACE,e:'faible',q:e.type}:e.type&&e.type===m.pare?{id:o.id,v:Math.max(0,e.v-PARE),e:'resiste',q:e.type}:{id:o.id,v:e.v};
 }
 const protegeDe=(j,e,ct)=>j.fige?.m?.elem?.e===e&&'pr'in j.fige?j.fige.pr:portes(j,ct).some(o=>(ct.cartes[o.id]?.effets||[]).some(x=>x.t==='protege'&&(x.contre==='tout'||x.contre===e)));
 // élément de l'attaque d'un monstre, et bracelet qui en divise les dégâts par 2 (arrondi à l'entier supérieur)
@@ -766,7 +782,7 @@ function forceMonstre(m,j,S,ct,id){
  const B=S.blesses?.[id];
  let pv=m.coeurs,poing=m.poing,renf=false;
  if(m.cible){ // force ajustée pour viser la probabilité voulue avec l'équipement et les cœurs du joueur, au plus près de la carte
-  const t=atouts(j,ct),a=armeContre(j,m,ct).v+t.allie,el=m.elem&&!protegeDe(j,m.elem.e,ct)?m.elem.v:0,P=(h,k)=>chance(h,k,a,t.def,el,j.coeurs,m.physique,!!bracelet(j,m,ct))*100;let b=null;
+  const t=atouts(j,ct),a=t.att,el=m.elem&&!protegeDe(j,m.elem.e,ct)?m.elem.v:0,P=(h,k)=>chance(h,k,a,t.def,el,j.coeurs,m.physique,!!bracelet(j,m,ct))*100;let b=null;
   if(B){ // déjà blessé : il garde ses cœurs restants et ne frappe jamais plus fort qu'avant ; les chances ne descendent pas sous la cible
    let h=B.pv,k=B.poing;while(k>0&&P(h,k)<m.cible)k--;while(h>1&&P(h,k)<m.cible)h--;b={h,k}}
   else for(let k=0;k<=9;k++)for(let h=1;h<=30;h++){const e=Math.abs(P(h,k)-m.cible);
@@ -785,7 +801,7 @@ const compteurs={
  legendaires:(j,ct)=>new Set(parCat(j,ct,c=>c.leg).map(o=>o.id)).size,
  monstres:j=>j.monstres,
 };
-const exp=(S,i)=>3*Object.values(S.trophees).filter(x=>x===i).length+(S.vainqueur===i?3:0)+(S.aides?.includes(i)?1:0); // le vainqueur du boss gagne 3 points
+const exp=(S,i)=>3*Object.values(S.trophees).filter(x=>x===i).length+(S.vainqueur===i?3:0)+(S.vainqueurU===i?6:0)+(S.aides?.includes(i)?1:0); // le vainqueur du boss gagne 3 points
 // or : un monstre rapporte selon sa force ; la boutique vend ce qui est prévu pour le monde du joueur, autant d'achats que l'on veut avant de lancer le dé
 const butin=m=>m.or??Math.max(3,Math.min(20,m.coeurs+2*m.poing));
 const prix=(id,ct)=>{const c=ct.cartes[id],e=c.effets[0]||{};return c.prix??(c.cat==='arme'?[0,8,14,24][Math.min(3,e.v||1)]:c.cat==='magie'?6:5)};
@@ -869,14 +885,14 @@ function agir(S0,a,ct){
  const defi=()=>{S.combat=null;combattre(sc.ultime);if(S.combat.atb){delete S.combat.appel;S.combat.atb=Avance.force(sc.ultime,[S.actif,...S.joueurs.map((_,i)=>i).filter(i=>i!==S.actif)],S,ct)}};
  const finCombat=gagne=>{const cb=S.combat;S.combat=null;for(const j of S.joueurs)delete j.eq;recharger();S.etape='fini';
   S.blesses=S.blesses||{};if(!gagne){S.blesses[cb.id]=cb.atb?{pv:Math.max(1,Math.ceil(cb.max*cb.atb.pv/cb.atb.max)),max:cb.max,poing:cb.poing,a:{pv:cb.atb.pv,n:cb.atb.equipe?.length||1,E:{max:cb.atb.max,att:cb.atb.att}}}:{pv:cb.pv,max:cb.max,poing:cb.poing};if(S.phase==='espace'){S.actif=(S.actif+1)%S.joueurs.length;relever();defi();return}if(cb.id!==sc.boss)remettre(cb.id,cb.m);return}
-  if(S.phase==='espace'){relever();ev('victoire',{id:cb.id,boss:true,ultime:true});S.phase='fin';ev('fin');return}
+  if(S.phase==='espace'){relever();S.vainqueurU=S.actif;ev('victoire',{id:cb.id,boss:true,ultime:true});S.phase='fin';ev('fin');return}
   delete S.blesses[cb.id];(S.battus=S.battus||{})[cb.id]=1;
   // coéquipiers venus en renfort : ceux qui sont tombés se relèvent, chacun touche la moitié du butin
   const aides=(cb.atb?.equipe||[]).filter(i=>i!==S.actif);for(const i of cb.atb?.equipe||[])if(!(S.joueurs[i].coeurs>0))S.joueurs[i].coeurs=3;
   const x0=xpDe(J);J.monstres++;ev('victoire',{id:cb.id,boss:cb.id===sc.boss});if(cb.id===sc.boss)S.aides=aides;if(cb.id!==sc.boss){const v=butin(ct.monstres[cb.id]);J.or=(J.or||0)+v;J.xp=x0+v;ev('or',{v,total:J.or,xp:cb.atb?x0:null});if(cb.atb&&niveauDe(J.xp)>niveauDe(x0))J.coeurs=Math.min(VIE,J.coeurs+2);
    if(aides.length)ev('renfort',{l:aides.map(i=>{const K=S.joueurs[i],w=Math.ceil(v/2),y=xpDe(K);K.or=(K.or||0)+w;K.xp=y+w;if(niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v:w,xp:y}})})}if(cb.id===sc.boss){S.vainqueur=S.actif;trophees();if(sc.ultime&&ct.monstres[sc.ultime]){S.phase='espace';relever();S.espace={coque:COQUE,pilote:S.actif,balise:0,casse:0};ev('espace')}else{S.phase='fin';ev('fin')}return}
   // récompense : une carte bonus du monde (ni piège, ni clé)
-  const p=S.pioches[cb.m],k=p.findIndex(id=>ct.cartes[id]&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true)};
+  const p=S.pioches[cb.m],deja=id=>(ct.cartes[id].leg||id==='chocobor')&&(S.joueurs.some(j=>j.inv.some(o=>o.id===id))||Object.values(S.sol).includes(id)),k=p.findIndex(id=>ct.cartes[id]&&!deja(id)&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true)};
  const combattre=id=>{recharger();const f=forceMonstre(ct.monstres[id],J,S,ct,id);
   S.combat={id,m:M(),pv:f.pv,max:f.max,poing:f.poing,renf:f.renf,tour:'attaque',sort:null,charme:false,carapace:false};if(ct.avance){S.combat.atb=Avance.force(id,[S.actif],S,ct);if(ct.monstres[id].mega&&S.joueurs.length>1)S.combat.appel=true}else J.coeurs=Math.ceil(J.coeurs);ev('combat',{id})};
  const toucher=(cb,deg)=>{cb.pv=Math.max(0,cb.pv-deg);return cb.pv};
@@ -931,7 +947,7 @@ function agir(S0,a,ct){
  case'equipe':{const cb=S.combat;if(!cb?.appel)return S0;delete cb.appel;const eq=[S.actif,...(a.eq||[]).filter(i=>i!==S.actif&&S.joueurs[i])];if(eq.length>1)cb.atb=Avance.force(cb.id,eq,S,ct);ev('equipe',{eq});break}
  case'atb':{const cb=S.combat,x=cb?.atb,j=a.j??S.actif,eq=x?.equipe||[S.actif];if(!x||cb.appel||!eq.includes(j)||x.ko?.[j])return S0;
   const K=S.joueurs[j],o=a.i!=null?K.inv[a.i]:null,m=ct.monstres[cb.id],e=o&&ct.cartes[o.id].effets[0],d={k:a.k,id:o?.id,j};x.garde=x.garde||{};x.garde[j]=false;
-  if(a.k==='attaque'){Object.assign(d,Avance.attaque(K,m,ct));const q=!m.physique&&armeContre(K,m,ct),k=j+'|'+q?.id;x.vuA=x.vuA||{};if(q.e&&!x.vuA[k]){x.vuA[k]=1;d.revele=[{t:q.e,e:q.e==='faible'?ct.cartes[q.id].effets.find(y=>y.contre).contre:'armes_feu',id:q.id}]}}
+  if(a.k==='attaque'){Object.assign(d,Avance.attaque(K,m,ct));const q=!m.physique&&armeContre(K,m,ct),k=j+'|'+q?.id;x.vuA=x.vuA||{};if(q.e&&!x.vuA[k]){x.vuA[k]=1;d.revele=[{t:q.e,e:q.q,id:q.id}]}}
   else if(a.k==='defense')x.garde[j]=true;
   else if(a.k==='don'){const R=S.joueurs[a.a];if(!o||!R||a.a===j||!eq.includes(a.a)||!donnable(o,ct)||x.ko?.[a.a]&&!potion(o,ct))return S0;d.a=a.a;
    // une potion est bue tout de suite par celui qui la reçoit ; le reste change de sac
@@ -977,8 +993,7 @@ function agir(S0,a,ct){
    const rv=[];
    if(s){const q=ct.cartes[s.id].effets.find(x=>x.e)?.e;rv.push(ef==='nul'?{t:'resiste',e:q,id:s.id}:ef?{t:'faible',e:m.tueParMagie?'magie':q,v:ef==='tue'?0:ef,id:s.id}:{t:'rien',id:s.id})}
    if(ef!=='tue'&&ef!=='nul'){
-    const w=J.inv.flatMap(x=>(ct.cartes[x.id]?.effets||[]).filter(y=>y.t==='attaque').map(y=>({id:x.id,...y}))),c=w.find(y=>y.id===ar.id&&y.contre&&m.sens.includes(y.contre)&&y.vs===ar.v),fe=w.find(y=>y.id===ar.id&&y.feu&&m.resist.includes('armes_feu'));
-    if(m.physique){if(ar.id)rv.push({t:'resiste',e:'armes',id:ar.id})}else if(c)rv.push({t:'faible',e:c.contre,v:c.vs-c.v,id:c.id});else if(fe)rv.push({t:'resiste',e:'armes_feu',id:fe.id})}
+    if(m.physique){if(ar.id)rv.push({t:'resiste',e:'armes',id:ar.id})}else if(ar.e)rv.push({t:ar.e,e:ar.q,id:ar.id})}
    if(s)user(J,s);
    cb.sort=null;ev('attaque',{revele:rv,d,deg,pv:toucher(cb,deg),arme:ar.id,sort:s?s.id:null,id:cb.id});
    if(cb.pv<=0)finCombat(true);else if(!cb.charme)cb.tour='riposte';
@@ -1166,7 +1181,7 @@ const Fx={
  l:[],marche:false,
  init(){this.e=document.getElementById('fx');this.c=this.e.getContext('2d');const t=()=>{cadrer();this.r=Math.min(1.5,ECH*(devicePixelRatio||1));this.e.width=LARG*this.r;this.e.height=HAUT*this.r};t();addEventListener('resize',()=>{t();if(typeof S!=='undefined'&&S&&$('#carteP')&&!occupe)suivre()})},
  p(o){if(this.l.length<2600)this.l.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,f:.985,t:0,v:60,s:5,c:'#fff',q:0},o));if(!this.marche){this.marche=true;this.av=performance.now();requestAnimationFrame(t=>this.pas(t))}},
- pas(t){const k=Math.min(3,(t-this.av)/16.7);this.av=t;const c=this.c;c.setTransform(this.r,0,0,this.r,0,0);c.clearRect(0,0,LARG,HAUT);
+ pas(t){const k=Math.min(3,(t-this.av)/16.7);this.av=t;const c=this.c=this.c||this.e.getContext('2d');if(!c){this.marche=false;this.l=[];return}c.setTransform(this.r,0,0,this.r,0,0);c.clearRect(0,0,LARG,HAUT);
   const l=[];for(const p of this.l){if(p.q>0){p.q-=k;if(p.repos){c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle=p.c;c.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}l.push(p);continue}
    p.t+=k;if(p.t>p.v)continue;p.vy+=p.g*k;const f=Math.pow(p.f,k);p.vx*=f;p.vy*=f;p.x+=p.vx*k;p.y+=p.vy*k;const a=1-p.t/p.v;c.globalAlpha=Math.min(1,a*1.6);c.globalCompositeOperation=p.lum?'lighter':'source-over';c.fillStyle=p.c;
    const s=p.s*(p.repos?.4+a*.6:a*.8+.2);if(p.repos)c.fillRect(p.x-s/2,p.y-s/2,s,s);else{c.beginPath();c.arc(p.x,p.y,s/2,0,7);c.fill()}l.push(p)}
@@ -1513,7 +1528,7 @@ const tr=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColo
 const IC={epee:tr('<path d="M20 4h-5L6 13l5 5 9-9zM4 15l5 5M7 17l-4 4"/>'),fuir:tr('<path d="M11 4H4v16h7M9 12h12M16 7l5 5-5 5"/>'),don:tr('<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.500S10.500 3 12 9c1.500-6 5-5.500 5-3.500S15 9 12 9"/>'),photo:tr('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),retour:tr('<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>'),menu:tr('<path d="M4 7h16M4 12h16M4 17h16"/>'),fermer:tr('<path d="M6 6l12 12M18 6 6 18"/>'),note:tr('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),plus:tr('<path d="M12 5v14M5 12h14"/>'),corbeille:tr('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>')};
 const coeurs=(n,m)=>`<div class="coeurs">${Array.from({length:m},(_,i)=>i<n?coeurP:coeurV).join('')}</div>`;
 // --- cartes ---
-const NOMS={nourriture:'nourriture empoisonnée',raclette:'fromage à raclette',harpon:'harpon',poison:'poison',feu:'feu',glace:'glace',foudre:'foudre',eau:'eau',terre:'terre',tornade:'tornade',charme:'charme',magie:'toute magie',armes:'armes',armes_feu:'armes à feu'};
+const NOMS={nourriture:'nourriture empoisonnée',raclette:'fromage à raclette',harpon:'harpon',poison:'poison',feu:'feu',glace:'glace',foudre:'foudre',eau:'eau',terre:'terre',tornade:'tornade',charme:'charme',magie:'toute magie',armes:'armes',tranchant:'armes tranchantes',percant:'armes perçantes',ecrasant:'armes écrasantes',armes_feu:'armes à feu'};
 const gabarit=(ill,cad,t,b,cl='')=>`<div class="carte ${cl}"><img class="ill" src="${ill}" alt=""><img class="cad" src="${cad}" alt=""><div class="ht"><span>${h(t)}</span></div><div class="bs">${b}</div></div>`;
 function carte(id,o){const c=o||def(id);if(!c)return'';return c.type==='monstre'?gabarit(image(id,c),cadre(id,c),c.nom,`<b class="force">${c.av?`${c.av.pv} ${coeurP} &nbsp;${c.av.att} ${poing}`:`${c.coeurs} ${coeurP} &nbsp;+${c.poing} ${poing}`}</b>`):gabarit(image(id,c),cadre(id,c),c.nom,`<span>${h(texteDe(c))}</span>`,c.leg?'leg':'')}
 // combat avancé : un point d'attaque vaut 10, un point de défense vaut 8, un sort multiplie la magie
@@ -2243,7 +2258,7 @@ async victoire(x) {
     '<img src="' +
     (x.boss ? image(x.id) : I('t_monstres')) +
     '" alt="">' +
-    rouleau(x.ultime ? 'Le Bébé Ultime est vaincu\u00a0!' : x.boss ? '+ 3 points de victoire\u00a0!' : '+ 1 point de chasseur\u00a0!');
+    rouleau(x.ultime ? '+ 6 points de victoire\u00a0!' : x.boss ? '+ 3 points de victoire\u00a0!' : '+ 1 point de chasseur\u00a0!');
   arene.append(g);
   arene
     .querySelectorAll('.moi:not(.aTerre) .osc')
@@ -2996,12 +3011,15 @@ const Equip={
  utile:J=>J.inv.some(o=>PORTES.includes(def(o.id)?.cat)),
  // ce que fait l'objet, sans dire s'il convient au monstre présent : au joueur de le découvrir
  attributs(id){const c=def(id),A=ct.avance,L=[];for(const e of c.effets){
-   if(e.t==='attaque'){L.push([poing,`Attaque +${A?e.v*10:e.v}`]);if(e.contre)L.push([etoile,`Attaque +${A?e.vs*10:e.vs} si l'ennemi le craint`]);if(e.feu)L.push([this.feu,'Arme à feu'])}
+   if(e.t==='attaque'){L.push([poing,`Attaque +${A?e.v*10:e.v}`]);if(e.contre)L.push([etoile,`Attaque +${A?e.vs*10:e.vs} si l'ennemi le craint`]);if(e.type)L.push([this[e.type],{tranchant:'Tranchant',percant:'Perçant',ecrasant:'Écrasant',armes_feu:'À feu'}[e.type]])}
    else if(e.t==='defense')L.push([ecu,`Défense +${A?e.v*8:e.v}`]);
    else if(e.t==='protege')L.push([ecu,c.cat==='bijou'?(e.contre==='tout'?'Dégâts magiques ÷ 2':`Dégâts de ${NOMS[e.contre]} ÷ 2`):'Protège de la magie']);
    else if(e.t==='annonce')L.push([etoile,'Sans effet en combat'])}
   if(c.leg)L.push([etoile,'Légendaire']);return L},
- feu:svg('<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z" fill="#ff7a18" stroke="#6a1c06" stroke-width="1.500"/>'),
+ tranchant:svg('<path d="M5 20 17 4q5 7-3 13-4 3-9 3z" fill="#dfe8f5" stroke="#23324f" stroke-width="1.600" stroke-linejoin="round"/>'),
+ percant:svg('<path d="M3 21 12 12M21 3l-3 10-7-7z" fill="#dfe8f5" stroke="#dfe8f5" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/>'),
+ ecrasant:svg('<path d="M10 11 3 20" stroke="#c98a45" stroke-width="3.500" stroke-linecap="round"/><path d="m8 5 5-3 9 8-4 5z" fill="#aab6cc" stroke="#23324f" stroke-width="1.600" stroke-linejoin="round"/>'),
+ armes_feu:svg('<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z" fill="#ff7a18" stroke="#6a1c06" stroke-width="1.500"/>'),
  vue(){const j=Equip.qui(),J=S.joueurs[j];if(!S.combat||!J)return'';const t=atouts(J,ct),H=ct.avance?heros(J,ct):null;
   return`<div class="voile equipV"><button class="fondV" data-a="fermer" aria-label="Fermer"></button><div class="feuille equipF"><header><h2>Équipement de ${h(J.nom)}</h2><div class="bilan"><span>${poing}Attaque <b>${H?H.att+10*t.att:'+'+t.att}</b></span><span>${ecu}Défense <b>${H?H.def:'+'+t.def}</b></span></div><button class="rond" data-a="fermer" aria-label="Fermer">${IC.fermer}</button></header><div class="colE">${PORTES.map(cat=>{const P=porte(J,cat,ct),L=[...new Map(J.inv.filter(o=>def(o.id)?.cat===cat).map(o=>[o.id,o])).keys()].sort((a,b)=>valeurEq(def(b))-valeurEq(def(a)));
    return`<section><h3>${Equip.NOMS[cat][0]}</h3>${L.map(id=>`<button class="objE ${P?.id===id?'on':''}" data-a="equiper:${cat}:${id}" aria-pressed="${P?.id===id}"><img src="${image(id)}" alt=""><div><b>${h(def(id).nom)}</b>${Equip.attributs(id).map(([i,x])=>`<span>${i}${x}</span>`).join('')}</div></button>`).join('')||`<p>${Equip.NOMS[cat][1]}</p>`}</section>`}).join('')}</div></div></div>`},
@@ -3863,7 +3881,7 @@ const Espace={
   await jouer({t:'heurt'});this.placer();this.coque();const cs=S.espace.casse>n;if(cs)Bruit.ko();else Bruit.elan(480);this.relais(cs?'casse':'choc')},
  async poser(){this.phase='pose';this.lacher();Bruit.fanfare();this.fin=performance.now();this.de={...this.v};await dodo(1500);Bruit.pose();await dodo(200);jouer({t:'alunir'})},
  // --- dessin ---
- image(n){const c=this.c.getContext('2d'),dt=Math.min(.1,Math.max(0,(n-this.av)/1000));this.av=n;if(this.H!==HAUT)this.taille();const v=this.v;
+ image(n){const c=this.c.getContext('2d'),dt=Math.min(.1,Math.max(0,(n-this.av)/1000));this.av=n;if(!c)return;if(this.H!==HAUT)this.taille();const v=this.v;
   const arret=couche.firstChild;if(arret&&this.phase==='vol')this.geler();
   if(this.phase==='vol'){this.reste+=dt;while(this.reste>=1/120&&this.phase==='vol'){this.reste-=1/120;if(!this.pas(1/120))break}
    if(this.tenu('boost')&&n-(this.db||0)>95){this.db=n;Bruit.b(260,110,.17,.3,'lowpass');Bruit.b(1500,500,.12,.06)}}
@@ -3999,7 +4017,7 @@ const Fin={
  // un titre par joueur : le meilleur dans une catégorie encore libre
  merites(){const pris=new Set();return S.joueurs.map(j=>{const l=MERITES.map(([k,f])=>({k,f,n:j[k]||0,m:Math.max(1,...S.joueurs.map(x=>x[k]||0))})).filter(x=>x.n).sort((a,b)=>pris.has(a.k)-pris.has(b.k)||b.n/b.m-a.n/a.m)[0];if(!l)return['Figuration de luxe','Très bonne tenue en arrière-plan'];pris.add(l.k);return l.f(l.n)})},
  async generique(){this.vite=false;arene.hidden=true;couche.innerHTML='';document.body.className='jeu';Musique.couper();Musique.jouer(Musique.url('fin')?'fin':'victoire');if(!Musique.src)Bruit.fanfare();
-  const m=this.merites(),v=S.joueurs[S.vainqueur]||S.joueurs[0],role=k=>`<div class="role"><img src="${sprite(k)}" alt=""><div><b>${ROLES[k][0]}</b><p>${ROLES[k][1]}</p></div></div>`;
+  const m=this.merites(),v=S.joueurs[S.vainqueurU??S.vainqueur]||S.joueurs[0],role=k=>`<div class="role"><img src="${sprite(k)}" alt=""><div><b>${ROLES[k][0]}</b><p>${ROLES[k][1]}</p></div></div>`;
   app.innerHTML=`<main class="finale" data-a="passerFin"><div class="ciel"></div><div class="fen"><div class="defile"><img class="logoF" src="${I('logo')}" alt="Le Bébé Baveur"><h2>Une super-production<br>pleine de courage et de bave</h2>
    <h3>Avec, par ordre de bravoure</h3>${S.joueurs.map((j,i)=>`<div class="role">${this.tete(i,'souriant')}<div><b>${h(j.nom)}</b><p>${m[i][0]}<br>${m[i][1]}</p></div></div>`).join('')}
    <h3>Et dans leurs propres rôles</h3>${[...(S.espace?['bebe_ultime']:[]),'bebe','papamouth','maman',...melange(Object.keys(ROLES).filter(k=>!['bebe_ultime','bebe','papamouth','maman'].includes(k))).slice(0,4)].map(role).join('')}
@@ -4013,7 +4031,7 @@ const Fin={
    e.animate(sens>0?[{transform:`translateX(${-w}px)`},{transform:`translateX(${LARG}px)`}]:[{transform:`translateX(${LARG}px)`},{transform:`translateX(${-w}px)`}],{duration:6500*VITESSE,fill:'both'});for(let k=0;k<20&&actif();k++){await this.attendre(325);if($('.bb')){const c=centre($('.bb'),.6,.9);Fx.eclat(c.x,c.y,{n:7,c:COUL.bave,vit:4,haut:3,g:.35,s:9,lum:false})}}sens=-sens}},
  // --- décompte : chaque trophée rapporte 3 points, le vainqueur du boss aussi ---
  async comptage(){this.vite=false;const gains=[...Object.keys(TROPHEES).filter(k=>S.trophees[k]!=null).map(k=>({j:S.trophees[k],img:I('t_'+k),nom:TROPHEES[k].nom}))];if(S.vainqueur!=null)gains.push({j:S.vainqueur,img:image('bebe'),nom:'Vainqueur du Bébé Baveur',boss:true});for(const j of S.aides||[])gains.push({j,img:image('bebe'),nom:'Coup de main contre le Bébé Baveur',boss:true,v:1});
-  await nuitF();app.innerHTML=`<main class="finale compte" data-a="passerFin"><div class="ciel"></div><div class="gain"></div><div class="cols">${S.joueurs.map((j,i)=>`<div class="colJ">${this.tete(i,'neutre')}<b>${h(j.nom)}</b><em>0</em><div class="lots"></div></div>`).join('')}</div></main>`;const cols=[...document.querySelectorAll('.colJ')],n=S.joueurs.map(()=>0);await this.attendre(700);
+  if(S.vainqueurU!=null)gains.push({j:S.vainqueurU,img:image('bebe_ultime'),nom:'Vainqueur du Bébé Baveur Ultime',boss:true,v:6});await nuitF();app.innerHTML=`<main class="finale compte" data-a="passerFin"><div class="ciel"></div><div class="gain"></div><div class="cols">${S.joueurs.map((j,i)=>`<div class="colJ">${this.tete(i,'neutre')}<b>${h(j.nom)}</b><em>0</em><div class="lots"></div></div>`).join('')}</div></main>`;const cols=[...document.querySelectorAll('.colJ')],n=S.joueurs.map(()=>0);await this.attendre(700);
   for(const g of gains){const z=$('.gain'),c=cols[g.j];z.innerHTML=`<img class="${g.boss?'boss':''}" src="${g.img}" alt=""><div><b>${h(g.nom)}</b><span>+${g.v||3}</span></div>`;Bruit.carte();await this.attendre(1500);
    const im=z.querySelector('img'),a=centre(im),l=document.createElement('img');l.src=g.img;if(g.boss)l.className='boss';$('.lots',c).append(l);const b=centre(l);if(!this.vite)l.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(3)`},{transform:'none'}],{duration:520*VITESSE,easing:'ease-in'});z.innerHTML='';await this.attendre(500);
    const t=$('.tf',c);t.src=Visages.tete(S.joueurs[g.j],'souriant')||t.src;for(let k=0;k<(g.v||3);k++){$('em',c).textContent=++n[g.j];$('em',c).animate([{transform:'scale(1.7)'},{transform:'none'}],{duration:200});if(!this.vite)Bruit.o(700+k*180,700+k*180,.12,.2,'square');await this.attendre(170)}const q=centre($('em',c));Fx.eclat(q.x,q.y,{n:36,c:COUL.or,vit:7});await this.attendre(500)}
