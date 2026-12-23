@@ -486,9 +486,11 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 
 .remp{min-height:38px;padding:4px 13px;font-size:16px}.banqueF{align-content:start;width:1000px}.actuelB,.ligneB{display:flex;align-items:center;gap:14px}.actuelB{background:rgba(109,134,184,.16);border-radius:14px;padding:10px 14px}.actuelB>div,.ligneB>div{flex:1;min-width:0}.actuelB b,.ligneB b{display:block;font:700 19px 'Fira Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.actuelB span,.ligneB span{color:#cdd9f2;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.rechB{display:flex;gap:12px}.rechB .champ{flex:1;font-size:19px}.resB{display:grid;gap:0;align-content:start;height:min(400px,calc(var(--vh)*46));overflow:auto;-webkit-overflow-scrolling:touch}.resB>p,.cleB p{font-size:19px;color:#cdd9f2;padding:8px 4px}.ligneB{padding:8px 6px;border-bottom:1px solid rgba(109,134,184,.35)}.ligneB .btn{min-height:42px;padding:4px 18px}.ligneB .rond.on{background:var(--or);color:var(--encre)}.lienB,.cleB a{justify-self:start;color:#9fc4ff;font-size:17px;text-decoration:underline;padding:6px 4px}.cleB{display:grid;gap:12px}.errB{color:#ffb0a0!important;font-weight:600}
 .sonsT .tien{white-space:nowrap}
+
+.varM{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.varM span{display:inline-flex;align-items:center;gap:7px;background:rgba(109,134,184,.25);border-radius:10px;padding:4px 4px 4px 11px;font-size:16px;color:#fff}.varM span b{color:#ffe08a}.varM span button{width:32px;height:32px;display:grid;place-items:center;color:#cdd9f2}.varM span .ic{width:16px;height:16px}.varM .champ{width:auto;flex:0 1 170px;min-height:40px;font-size:16px}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.5';
+const VERSION='7.6';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -620,10 +622,10 @@ const MONSTRES={
  bebe:MO('Le Bébé Baveur',16,3,['nourriture','eau'],[],{mega:true,cible:70,musique:'combat_bebe',degats:{nourriture:5},att:'bave'}),
  bebe_ultime:MO('Le Bébé Baveur Ultime',18,3,['eau','foudre'],['terre','tornade'],{mega:true,cible:70,musique:'combat_ultime',att:'bave',salve:'tetines',voix:['bebe',.72]}),
  // les robots de la base lunaire : toute l'équipe les affronte ; equipe = chances de victoire visées
- cheval_robot:MO('Le Cheval robot',14,2,['foudre','terre'],['armes_feu','glace','poison'],{mega:true,cible:85,equipe:85,musique:'combat_chevaux',att:'charge',salve:'galop',voix:['cheval_feu',1.25]}),
- papamouth_robot:MO('Le Papamouth robot',16,3,['eau','foudre'],['armes_feu','feu','poison'],{mega:true,cible:85,equipe:85,musique:'combat_papamouth',att:'tir',salve:'rayon',voix:['papamouth',.8]}),
- mamamouth_robot:MO('La Mamamouth robot',16,3,['charme','eau'],['armes_feu','feu','poison'],{mega:true,cible:80,equipe:80,musique:'combat_maman',att:'tir',salve:'rayon',voix:['maman',.85]}),
- dragon_robot:MO('Le Dragon robot',17,3,['glace','foudre'],['armes_feu','feu','poison'],{mega:true,cible:80,equipe:80,att:'feu',elem:{e:'feu',v:1},salve:'flammes',voix:['dragon_feu',.85]}),
+ cheval_robot:MO('Le Cheval robot',14,2,['foudre','terre'],['armes_feu','glace','poison'],{mega:true,cible:85,equipe:85,musique:'combat_robots',secours:'combat_chevaux',att:'charge',salve:'galop',voix:['cheval_feu',1.25]}),
+ papamouth_robot:MO('Le Papamouth robot',16,3,['eau','foudre'],['armes_feu','feu','poison'],{mega:true,cible:85,equipe:85,musique:'combat_robots',secours:'combat_papamouth',att:'tir',salve:'rayon',voix:['papamouth',.8]}),
+ mamamouth_robot:MO('La Mamamouth robot',16,3,['charme','eau'],['armes_feu','feu','poison'],{mega:true,cible:80,equipe:80,musique:'combat_robots',secours:'combat_maman',att:'tir',salve:'rayon',voix:['maman',.85]}),
+ dragon_robot:MO('Le Dragon robot',17,3,['glace','foudre'],['armes_feu','feu','poison'],{mega:true,cible:80,equipe:80,musique:'combat_robots',att:'feu',elem:{e:'feu',v:1},salve:'flammes',voix:['dragon_feu',.85]}),
  oeil_robotique:MO("L'Œil robotique",18,3,['tornade','terre'],['armes_feu','foudre','poison'],{mega:true,cible:75,equipe:75,musique:'combat_oeil',att:'foudre',salve:'yeux',voix:['oeil_geant',.7]}),
 };
 // armes : chaque monstre craint un type et en pare un autre (T tranchant, P perçant, E écrasant, F à feu).
@@ -655,7 +657,7 @@ const TROPHEES={
 const CHANCES={potion:40,equipement:10,magie:10,fee:10,cle:10,voleur:10,chocobor:2,legendaire:2,autre:6};
 const DECORS={foret:'Forêt',desolation:'Désert',ocean:'Océan',entree:'Entrée du donjon',cave:'Cave',tour:'Tour'};
 
-const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos_court:'Carte bonus',tresor_neg_court:'Carte malus',tresor_pos:'Équipement légendaire (version longue)',tresor_neg:'Carte malus (version longue, en secours)',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
+const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_robots:'Robots de la Lune',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos_court:'Carte bonus',tresor_neg_court:'Carte malus',tresor_pos:'Équipement légendaire (version longue)',tresor_neg:'Carte malus (version longue, en secours)',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
 const MUSIQUES=Object.assign({},...Object.values(SITUATIONS));
 const SCENARIOS={
  s1:{type:'scenario',nom:'Le Bébé Baveur',boss:'bebe',ultime:'bebe_ultime',chances:CHANCES,garantis:[],
@@ -1095,33 +1097,41 @@ const numHistoire=n=>{const a=n.match(/alternative[_ -]?([1-3])/i),b=n.match(/^h
 // ---------- Musiques : tes fichiers, attribués aux situations du jeu ----------
 const Musique={
  fichiers:{},sons:{},cours:null,
- url(k){return this.fichiers[k==='_scene'?this.scene:this.sons[k]]},
- async charger(){this.sons=mem.get('sons')||{};if(!mem.get('sonsMaman')){if(this.sons.combat&&!this.sons.combat_maman)this.sons.combat_maman=this.sons.combat;mem.set('sonsMaman',1);mem.set('sons',this.sons)}const t=await Coffre.tout('sons');Object.values(this.fichiers).forEach(u=>URL.revokeObjectURL(u));this.fichiers={};for(const n of Object.keys(t).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})))this.fichiers[n]=URL.createObjectURL(new Blob([t[n].data],{type:t[n].type}));this.cours=null;this.src=null;if(this.pret)this.fondre(this.m[0],0,.2)},
+ // plusieurs musiques par situation : l'une est tirée au sort, jamais deux fois de suite la même ; à la fin d'un morceau, on passe à un autre
+ var:{},gains:{},liste(k){return[].concat(this.sons[k]||[]).filter(n=>this.fichiers[n])},
+ tirer(k){const L=this.liste(k),R=L.length>1?L.filter(n=>n!==this.var[k]):L;return this.var[k]=R[Math.random()*R.length|0]},
+ url(k){if(k==='_scene')return this.fichiers[this.scene];const L=this.liste(k);return this.fichiers[L.includes(this.var[k])?this.var[k]:L[0]]},
+ gain(u){for(const n in this.fichiers)if(this.fichiers[n]===u)return this.gains[n]||1;return 1},
+ ajouter(k,n){const L=[].concat(this.sons[k]||[]);if(!L.includes(n))this.sons[k]=[...L,n]},
+ suivante(){const k=this.cours;if(!k||!this.src)return;this.tirer(k);const u=this.url(k),v0=this.m[0];if(!u||u===this.src){v0.a.currentTime=0;v0.a.play().catch(()=>{});return}this.src=u;this.fondre(v0,0,.1);this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.saut=undefined;v.a.onloadedmetadata=null;v.k=this.gain(u);v.a.src=u;v.a.loop=false;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1,.8)}},
+ async charger(){this.sons=mem.get('sons')||{};this.gains=mem.get('gains')||{};if(!mem.get('sonsMaman')){if(this.sons.combat&&!this.sons.combat_maman)this.sons.combat_maman=this.sons.combat;mem.set('sonsMaman',1);mem.set('sons',this.sons)}const t=await Coffre.tout('sons');Object.values(this.fichiers).forEach(u=>URL.revokeObjectURL(u));this.fichiers={};for(const n of Object.keys(t).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})))this.fichiers[n]=URL.createObjectURL(new Blob([t[n].data],{type:t[n].type}));this.cours=null;this.src=null;if(this.pret)this.fondre(this.m[0],0,.2)},
  // un fichier qui porte le nom d'un bruitage remplace ce bruitage ; les autres sont des musiques. Un pack .zip en contient plusieurs.
- async importer(l){let nb=0,vis=false;const L=[];for(const f of l)if(/\.zip$/i.test(f.name)){const c=await dezip(f),F=new Set(c.map(x=>famille(x.name.replace(/\.[^.]+$/,''))));for(const k of Object.keys(await Coffre.tout('bruits')))if(F.has(famille(k)))await Coffre.oter('bruits',k);L.push(...c)}else L.push(f);
-  this.recu=null;for(const f of L){const n=f.name.replace(/\.[^.]+$/,'');if(/^histoire/i.test(n)&&/\.txt$/i.test(f.name)){const k=numHistoire(n);await Coffre.poser('histoire','texte'+(k>1?k:''),await f.text());this.numH=k;this.recu=this.recu?'Histoires installées':'Histoire installée';await Histoire.charger();continue}const V=n.match(FICHIER_VISAGE);if(V&&/\.(webp|png)$/i.test(f.name)){await Visages.installer(V[1],mimique(V[2]),await f.arrayBuffer());vis=true;continue}if(n==='levres'&&/\.json$/i.test(f.name)){await Coffre.poser('histoire','levres',await f.text());vis=true;continue}if(/^([sc]|bebe|obj)_[a-z0-9_]+$/.test(n)&&/\.(webp|png)$/i.test(f.name)){await Coffre.poser('histoire','img:'+n,await f.arrayBuffer());await Histoire.charger();continue}if(/^peinture/i.test(n)&&/\.(jpe?g|png)$/i.test(f.name)){await Coffre.poser('histoire','peinture',await f.arrayBuffer());await Histoire.charger();continue}if(!/\.(mp3|m4a|wav)$/i.test(f.name)&&!/^audio/.test(f.type))continue;if(BRUITAGES.has(famille(n))&&f.size<450000){await Coffre.poser('bruits',n,await f.arrayBuffer());nb++;continue}await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});for(const k of this.deviner(n))if(!this.sons[k])this.sons[k]=n}mem.set('sons',this.sons);if(vis){await Histoire.charger();await Visages.adopter()}if(nb)await Bruit.perso();await this.charger();return nb},
+ async importer(l){let nb=0,nm=0,note={},vis=false;const venus=[];const L=[];for(const f of l)if(/\.zip$/i.test(f.name)){const c=await dezip(f),F=new Set(c.map(x=>famille(x.name.replace(/\.[^.]+$/,''))));for(const k of Object.keys(await Coffre.tout('bruits')))if(F.has(famille(k)))await Coffre.oter('bruits',k);L.push(...c)}else L.push(f);
+  this.recu=null;for(const f of L){const n=f.name.replace(/\.[^.]+$/,'');if(/^histoire/i.test(n)&&/\.txt$/i.test(f.name)){const k=numHistoire(n);await Coffre.poser('histoire','texte'+(k>1?k:''),await f.text());this.numH=k;this.recu=this.recu?'Histoires installées':'Histoire installée';await Histoire.charger();continue}const V=n.match(FICHIER_VISAGE);if(V&&/\.(webp|png)$/i.test(f.name)){await Visages.installer(V[1],mimique(V[2]),await f.arrayBuffer());vis=true;continue}if(n==='musiques'&&/\.json$/i.test(f.name)){try{note=JSON.parse(await f.text())}catch(e){}continue}if(n==='levres'&&/\.json$/i.test(f.name)){await Coffre.poser('histoire','levres',await f.text());vis=true;continue}if(/^([sc]|bebe|obj)_[a-z0-9_]+$/.test(n)&&/\.(webp|png)$/i.test(f.name)){await Coffre.poser('histoire','img:'+n,await f.arrayBuffer());await Histoire.charger();continue}if(/^peinture/i.test(n)&&/\.(jpe?g|png)$/i.test(f.name)){await Coffre.poser('histoire','peinture',await f.arrayBuffer());await Histoire.charger();continue}if(!/\.(mp3|m4a|wav)$/i.test(f.name)&&!/^audio/.test(f.type))continue;if(BRUITAGES.has(famille(n))&&f.size<450000){await Coffre.poser('bruits',n,await f.arrayBuffer());nb++;continue}await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});nm++;venus.push(n)}
+  for(const n of venus){const x=note[n];if(x){x.ou.forEach(k=>this.ajouter(k,n));this.gains[n]=x.gain||1}else for(const k of this.deviner(n))if(!this.sons[k]||/\d$/.test(n)&&!/ambiance/i.test(n))this.ajouter(k,n)}mem.set('gains',this.gains);mem.set('sons',this.sons);if(nm)this.recu=[this.recu,nm+' musique'+(nm>1?'s':'')+' installée'+(nm>1?'s':'')].filter(Boolean).join(', ');if(vis){await Histoire.charger();await Visages.adopter()}if(nb)await Bruit.perso();await this.charger();return nb},
  // première attribution d'après le nom du fichier ; tout reste modifiable
- deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/generique/,'generique'],[/(bonus|positi).*court/,'tresor_pos_court'],[/(malus|negati).*court/,'tresor_neg_court'],[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
- attribuer(k,n){if(n)this.sons[k]=n;else delete this.sons[k];mem.set('sons',this.sons);this.cours=null},
- async oter(n){await Coffre.oter('sons',n);for(const k in this.sons)if(this.sons[k]===n)delete this.sons[k];mem.set('sons',this.sons);this.couper();await this.charger()},
+ deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/generique/,'generique'],[/(bonus|positi).*court/,'tresor_pos_court'],[/(malus|negati).*court/,'tresor_neg_court'],[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/boss.*lun|robots/,'combat_robots'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat ?\d/,'combat'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire|victory/,'victoire'],[/accueil/,'accueil'],[/desert|desolation/,'desolation'],[/ocean/,'ocean'],[/foret/,'foret'],[/mamamouth/,'combat_maman'],[/papamouth/,'combat_papamouth'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
+ attribuer(k,n){this.ajouter(k,n);mem.set('sons',this.sons);this.cours=null},
+ enlever(k,n){const L=[].concat(this.sons[k]||[]).filter(x=>x!==n);if(L.length)this.sons[k]=L;else delete this.sons[k];mem.set('sons',this.sons);this.couper();this.cours=null},
+ async oter(n){await Coffre.oter('sons',n);for(const k in this.sons){const L=[].concat(this.sons[k]).filter(x=>x!==n);if(L.length)this.sons[k]=L;else delete this.sons[k]}mem.set('sons',this.sons);this.couper();await this.charger()},
  // Safari n'autorise le son qu'après un toucher : les lecteurs sont débloqués à ce moment-là.
  // Deux lecteurs par famille, pour fondre l'un dans l'autre ; le volume passe par WebAudio (Safari iPad ignore audio.volume).
  FONDU:2,vol:{mus:70,eff:100},
  debloquer(){if(this.pret)return;this.pret=true;Object.assign(this.vol,mem.get('volumes')||{});try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}Bruit.init();const c=Bruit.c,muet='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   const voie=f=>{const v={a:new Audio(muet),x:0,de:0,vers:0,t0:0,d:0,f};if(c){v.g=c.createGain();v.g.gain.value=0;c.createMediaElementSource(v.a).connect(v.g);v.g.connect(f==='mus'?this.gMus:Bruit.eff)}v.a.play().catch(()=>{});return v};
   if(c){this.gMus=c.createGain();this.gMus.connect(c.destination)}
-  this.m=[voie('mus'),voie('mus')];this.j=[voie('eff'),voie('eff')];for(const v of this.m)v.a.loop=true;
+  this.m=[voie('mus'),voie('mus')];this.j=[voie('eff'),voie('eff')];for(const v of this.m){v.a.loop=true;v.a.addEventListener('ended',()=>{if(v===this.m[0]&&!this.enJingle)this.suivante()})}
   for(const v of this.j){v.a.addEventListener('timeupdate',()=>{if(this.enJingle&&v===this.j[0]&&v.a.duration&&v.a.duration-v.a.currentTime<=v.f0)this.couper()});v.a.addEventListener('ended',()=>{if(this.enJingle&&v===this.j[0])this.couper()})}
   this.volumes()},
  volumes(k,n){if(k){this.vol[k]=n;mem.set('volumes',this.vol)}if(this.gMus){this.gMus.gain.value=this.vol.mus/100;Bruit.eff.gain.value=this.vol.eff/100}},
  niveau(v){const k=v.d?Math.min(1,(performance.now()-v.t0)/1000/v.d):1;return v.de+(v.vers-v.de)*k},
- fondre(v,vers,d=this.FONDU){v.de=this.niveau(v);v.vers=vers;v.t0=performance.now();v.d=d;clearTimeout(v.fin);
+ fondre(v,vers,d=this.FONDU){vers*=v.k||1;v.de=this.niveau(v);v.vers=vers;v.t0=performance.now();v.d=d;clearTimeout(v.fin);
   if(v.g){const c=Bruit.c.currentTime,p=v.g.gain;p.cancelScheduledValues(c);p.setValueAtTime(v.de,c);p.linearRampToValueAtTime(vers,c+d)}
   if(!vers)v.fin=setTimeout(()=>v.a.pause(),d*1000+40)},
  // la musique d'un monde reprend là où elle s'était arrêtée ; les autres repartent du début
  pos:{},
- jouer(k){if(!this.pret||k===this.cours)return;const d=SITUATIONS.Mondes[k]&&SITUATIONS.Mondes[this.cours]?3:this.FONDU;if(this.src&&SITUATIONS.Mondes[this.cours])this.pos[this.src]=this.m[0].saut??this.m[0].a.currentTime;this.cours=k;const u=this.url(k)||null;if(u===this.src)return;this.src=u;this.fondre(this.m[0],0,d);if(!u)return;this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.saut=SITUATIONS.Mondes[k]&&this.pos[u]||undefined;v.a.onloadedmetadata=()=>{if(v.saut)v.a.currentTime=v.saut;v.saut=undefined};v.a.src=u;v.a.loop=true;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1,d)}},
- jingle(k){const u=this.url(k);if(!this.pret||!u)return false;this.enJingle=k;const vif=/_court$/.test(k);this.fondre(this.m[0],0,vif?.3:this.FONDU);this.fondre(this.j[0],0);this.j.reverse();const v=this.j[0];clearTimeout(v.fin);v.f0=this.FONDU;v.a.onloadedmetadata=()=>{v.f0=Math.min(this.FONDU,(v.a.duration||8)/4);this.fondre(v,1,vif?.02:v.f0)};v.a.src=u;v.a.play().catch(()=>{if(this.j[0]===v)this.couper()});return true},
+ jouer(k){if(!this.pret||k===this.cours)return;const d=SITUATIONS.Mondes[k]&&SITUATIONS.Mondes[this.cours]?3:this.FONDU;if(this.src&&SITUATIONS.Mondes[this.cours])this.pos[this.src]=this.m[0].saut??this.m[0].a.currentTime;this.cours=k;if(k&&k!=='_scene'&&(!SITUATIONS.Mondes[k]||!this.var[k]))this.tirer(k);const u=this.url(k)||null;if(u===this.src)return;this.src=u;this.fondre(this.m[0],0,d);if(!u)return;this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.saut=SITUATIONS.Mondes[k]&&this.pos[u]||undefined;v.a.onloadedmetadata=()=>{if(v.saut)v.a.currentTime=v.saut;v.saut=undefined};v.k=this.gain(u);v.a.src=u;v.a.loop=this.liste(k).length<2;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1,d)}},
+ jingle(k,n,de=0){if(n)this.var[k]=n;else this.tirer(k);const u=this.url(k);if(!this.pret||!u)return false;this.enJingle=k;const vif=de>0||/_court$/.test(k);this.fondre(this.m[0],0,vif?.3:this.FONDU);this.fondre(this.j[0],0);this.j.reverse();const v=this.j[0];clearTimeout(v.fin);v.f0=this.FONDU;v.k=this.gain(u);v.a.onloadedmetadata=()=>{if(de&&v.a.duration>de+.8)v.a.currentTime=de;v.f0=Math.min(this.FONDU,(v.a.duration||8)/4);this.fondre(v,1,vif?.02:v.f0)};v.a.src=u;v.a.play().catch(()=>{if(this.j[0]===v)this.couper()});return true},
  couper(){if(!this.pret)return;if(this.enJingle){this.enJingle=null;this.fondre(this.j[0],0,Math.max(.05,Math.min(this.j[0].f0||this.FONDU,(this.j[0].a.duration-this.j[0].a.currentTime)||this.FONDU)))}if(this.src){this.m[0].a.play().catch(()=>{});this.fondre(this.m[0],1)}},
  // idem pour la musique en cours
  async instantMus(s){const v=this.m[0],u=this.src,t=performance.now();while(this.src===u&&this.m[0]===v&&v.a.currentTime<s&&performance.now()-t<(s+2)*1000)await new Promise(r=>setTimeout(r,16))},
@@ -1713,7 +1723,7 @@ const vider=()=>{const e=$('#vides');if(e&&!surLune())e.innerHTML=Object.keys(CA
 const suivrePas=(i,k)=>{const j=S.joueurs[i],c=j.case;j.case=k;try{viser(k)}finally{j.case=c}};
 const suivre=()=>viser(S.joueurs[S.actif].case,...(S.etape==='aller'&&S.depl?Object.keys(S.depl.options):[]));
 // une seule musique par combat, du coffre jusqu'à la victoire : celle du monstre, sinon « Combat »
-const musCombat=m=>m?.musique&&Musique.url(m.musique)?m.musique:m?.musique==='combat_ultime'&&Musique.url('combat_bebe')?'combat_bebe':'combat';
+const musCombat=m=>m?.musique&&Musique.url(m.musique)?m.musique:m?.secours&&Musique.url(m.secours)?m.secours:m?.musique==='combat_ultime'&&Musique.url('combat_bebe')?'combat_bebe':'combat';
 // le dernier combat a lieu sur la Lune, tous les autres dans le monde où se trouve le joueur
 const decorCombat=()=>I('decor_'+(S.phase!=='jeu'?'lune':ct.scenarios[S.scenario].mondes[S.combat?.m??0].decor));
 const ambiance=()=>{if(!S)return;if(surLune())return Musique.jouer(S.combat?musCombat(ct.monstres[S.combat.id]):['lune','espace','tour'].find(k=>Musique.url(k)));S.zone=Math.max(S.zone||0,...S.joueurs.map(monde));const m=ct.scenarios[S.scenario].mondes[monde(S.joueurs[S.actif])]; // la musique suit le joueur actif
@@ -1759,9 +1769,10 @@ const parametres=()=>fenetre(`<header><h2>Paramètres</h2><label class="inter"><
 const rafraichir=()=>{const y=$('.param')?.scrollTop||0;ouvrir(parametres);if($('.param'))$('.param').scrollTop=y};
 actions.sons=()=>{debloquer();ouvrir(parametres)};
 actions.fermerSons=()=>{Musique.couper();actions.fermer();if(!$('.jeuM'))Musique.jouer('accueil')};
-actions.ecouter=k=>{if(Musique.enJingle===k)Musique.couper();else Musique.jingle(k)};
+actions.ecouter=(k,i=0)=>{const n=Musique.liste(k)[i];if(Musique.enJingle===k&&Musique.var[k]===n)Musique.couper();else Musique.jingle(k,n)};
+actions.moinsMus=(k,i)=>{Musique.enlever(k,Musique.liste(k)[i]);rafraichir()};
 actions.oterSon=async i=>{await Musique.oter(Object.keys(Musique.fichiers)[i]);rafraichir()};
-document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'avance'in t.dataset){ct.avance=t.checked;mem.set('avance',ct.avance);if(S)panneau();return}if(t.dataset&&'histoire'in t.dataset){Histoire.actif=t.checked;mem.set('histoire',t.checked);return}if(t.dataset?.son){Musique.attribuer(t.dataset.son,t.value);rafraichir()}else if(t.dataset&&'import'in t.dataset&&t.files.length){try{const n=await Musique.importer([...t.files]);const l=[Musique.recu,n?n+' bruitage'+(n>1?'s':'')+' installé'+(n>1?'s':''):''].filter(Boolean);if(l.length)avertir(l.join(', '))}catch(x){avertir("Stockage de l'iPad plein")}rafraichir()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'avance'in t.dataset){ct.avance=t.checked;mem.set('avance',ct.avance);if(S)panneau();return}if(t.dataset&&'histoire'in t.dataset){Histoire.actif=t.checked;mem.set('histoire',t.checked);return}if(t.dataset?.son){if(t.value)Musique.attribuer(t.dataset.son,t.value);rafraichir()}else if(t.dataset&&'import'in t.dataset&&t.files.length){try{const n=await Musique.importer([...t.files]);const l=[Musique.recu,n?n+' bruitage'+(n>1?'s':'')+' installé'+(n>1?'s':''):''].filter(Boolean);if(l.length)avertir(l.join(', '))}catch(x){avertir("Stockage de l'iPad plein")}rafraichir()}});
 
 // ---------- Arène de combat ----------
 function areneOuvre(){const cb=S.combat,J=S.joueurs[S.actif],mi=MIROIR.has(cle(cb.id,def(cb.id)))&&!def(cb.id).image;
@@ -2105,7 +2116,7 @@ async piege(x) {
  async objet(x){const e=def(x.id).effets[0]?.t;if(arene.hidden){Bruit.carte();if(e==='annonce')Bruit.trophee();if(e==='bloque')Bruit.garde();if(e==='envol')Bruit.envol();await montrer(`<div class="gc surgit">${carte(x.id)}</div>`,'leger',1150);if(e==='bloque'&&x.cible!=null){sentir(x.cible,'fache');const c=centre(pionDe(x.cible));Fx.explosion(c.x,c.y,'spectre')}}},
  async echange(x){viser(S.joueurs[x.j].case,S.joueurs[x.avec].case);await dodo(500);Bruit.charme();for(const j of[x.j,x.avec]){const c=centre(pionDe(j));Fx.explosion(c.x,c.y,'spectre')}await dodo(250);for(const j of[x.j,x.avec])pionDe(j).classList.add('marche');placer();await dodo(500);for(const j of[x.j,x.avec])pionDe(j).classList.remove('marche')},
  async passe(x){if(S.joueurs[x.j]&&x.j!==S.actif)sentir(x.j,'fache');Bruit.garde();placer();const p=pionDe(x.j);p.animate([{filter:'none'},{filter:'grayscale(1) brightness(.6)'},{filter:'none'}],{duration:900});pop(p,'Zzz','bien');await dodo(900)},
- async tour(){sentir(S.actif);Deguise.c=null;placer();suivre();panneau();ambiance();Bruit.clic();const j=S.joueurs[S.actif];if(S.joueurs.length<2)return Pitre.tour();
+ async tour(){if(Musique.enJingle==='victoire')Musique.couper();sentir(S.actif);Deguise.c=null;placer();suivre();panneau();ambiance();Bruit.clic();const j=S.joueurs[S.actif];if(S.joueurs.length<2)return Pitre.tour();
   const d=document.createElement('div');d.className='calque leger auTourC';d.innerHTML=`<div class="auTour"><img src="${Visages.fig(j,'souriant')}" alt="">${rouleau(j.nom,'geant')}</div>`;document.body.append(d);await dodo(1450);
   const e=$('.auTour',d),a=centre(e),t=$('.actuel .tete'),b=t?centre(t):a,k=t?Math.min(1,rect(t).width/rect(e).width):.4;e.style.animation='none';d.classList.add('part');await finDe(BB.mouvement(e,[{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px) scale(${k})`,opacity:0}],420,{easing:BB.doux,fill:'forwards'}),420);d.remove();Pitre.tour()},
  // tous les carrés d'un monde visités : ils se retournent un à un et redeviennent jaunes
@@ -2476,9 +2487,13 @@ async function coffre(j, id, neg) {
     t0 = performance.now();
   const cleSon = !m && /^cle/.test(id) && Musique.jingle('cle');
   let son = m ? BB.piste(m) : cleSon ? Musique.j?.[0]?.a : null;
-  const court = !m && !cleSon && !ct.cartes[id]?.leg && Musique.jingle(neg ? 'tresor_neg_court' : 'tresor_pos_court');
-  if (!m && !son && !cleSon && (court || Musique.jingle(neg ? 'tresor_neg' : 'tresor_pos')))
-    son = Musique.j?.[0]?.a;
+  // Coffre ordinaire : toujours rapide. Sans son court installé, le son long démarre juste avant son éclat.
+  const court = !m && !cleSon && !ct.cartes[id]?.leg,
+    genre = neg ? 'tresor_neg' : 'tresor_pos';
+  if (court) {
+    if (Musique.jingle(genre + '_court')) son = Musique.j?.[0]?.a;
+    else if (!Musique.jingle(genre, null, BADABAM - BADABAM_COURT)) Bruit.coffre();
+  } else if (!m && !son && !cleSon && Musique.jingle(genre)) son = Musique.j?.[0]?.a;
   // L'exception de la clé avec jingle dédié reste distincte des cartes bonus et malus.
   const T = cleSon ? 1.1 : court ? BADABAM_COURT : BADABAM;
   const d = document.createElement('div');
@@ -2512,7 +2527,7 @@ async function coffre(j, id, neg) {
     crie = false;
   const temps = [1050, 2750, 4430, 5830, 6940, 7720, 8280];
   await BB.repere(t0, T, cleSon ? null : son, (ms) => {
-    if (!son && !sonne && ms >= T * 1000 - 960) {
+    if (!son && !court && !sonne && ms >= T * 1000 - 960) {
       sonne = true;
       Bruit.coffre();
     }
@@ -4196,8 +4211,8 @@ const Sons={
  onglets:()=>['Musiques',...Object.keys(BRUITS),'À améliorer'],
  versions:id=>Object.keys(Bruit.ech).filter(x=>famille(x)===id).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})),
  ligne(s){const V=s.mus||s.voix?[]:this.versions(s.id),c=this.coches().has(s.id),lu=(a,t='')=>`<button class="rond pt" data-a="${a}" aria-label="Écouter ${h(s.nom)} ${t}">${t||LIRE}</button>`;
-  const ec=s.mus?`<button class="rond pt" data-a="ecouter:${s.k}" aria-label="Écouter ${h(s.nom)}" ${Musique.url(s.k)?'':'disabled'}>${LIRE}</button>`:s.voix?lu('essaiVoix:'+s.k):V.length>1?V.map((v,i)=>lu('essai:'+v,i+1)).join(''):lu('essai:'+(V[0]||s.id));
-  const f=s.mus?`<select class="champ" data-son="${s.k}" aria-label="Fichier pour ${h(s.nom)}"><option value="">${/^(tresor|monstre|cle|porte|victoire|ko|trophee|fin$)/.test(s.k)?'Son du jeu':'Aucun'}</option>${Object.keys(Musique.fichiers).map(x=>`<option ${Musique.sons[s.k]===x?'selected':''}>${h(x)}</option>`).join('')}</select>`:s.voix?'':`<code>${s.id}.mp3</code>`;
+  const M=s.mus?Musique.liste(s.k):[],ec=s.mus?(M.length>1?M.map((n,i)=>lu(`ecouter:${s.k}:${i}`,i+1)).join(''):`<button class="rond pt" data-a="ecouter:${s.k}:0" aria-label="Écouter ${h(s.nom)}" ${M.length?'':'disabled'}>${LIRE}</button>`):s.voix?lu('essaiVoix:'+s.k):V.length>1?V.map((v,i)=>lu('essai:'+v,i+1)).join(''):lu('essai:'+(V[0]||s.id));
+  const f=s.mus?`<div class="varM">${M.map((n,i)=>`<span>${M.length>1?`<b>${i+1}</b>`:''}${h(n)}<button data-a="moinsMus:${s.k}:${i}" aria-label="Enlever ${h(n)}">${IC.fermer}</button></span>`).join('')}<select class="champ" data-son="${s.k}" aria-label="Ajouter une musique pour ${h(s.nom)}"><option value="">${M.length?'Ajouter…':/^(tresor|monstre|cle|porte|victoire|ko|trophee|fin$)/.test(s.k)?'Son du jeu':'Aucune'}</option>${Object.keys(Musique.fichiers).filter(x=>!M.includes(x)).map(x=>`<option value="${h(x)}">${h(x)}</option>`).join('')}</select></div>`:s.voix?'':`<code>${s.id}.mp3</code>`;
   const o=s.mus?'':Banque.sons[s.id]?'<b class="tien">Ton choix</b>':Bruit.siens.has(s.id)?'<b class="tien">Le tien</b>':V.length?'Jeu':MONSTRES[s.id.replace('cri_','')]?.voix?'Emprunté':s.voix||s.id!=='cri_bain'?'Fabriqué':'Manquant';
   return`<tr><td class="ec"><div>${ec}</div></td><th scope="row">${h(s.nom)}</th><td>${h(s.quand)}</td><td${s.mus?' colspan="3"':''}>${f}</td>${s.mus?'':`<td>${o}</td><td>${s.voix?'':`<button class="btn remp" data-a="remplacer:${s.id}" aria-label="Remplacer ${h(s.nom)}">Remplacer</button>`}</td>`}<td class="am"><label><input type="checkbox" data-refaire="${s.id}" ${c?'checked':''} aria-label="À améliorer : ${h(s.nom)}"><i>${tr('<path d="M4 12l6 6L20 6"/>')}</i></label></td></tr>`},
  tableau(){const o=this.onglet,L=this.liste(o),n=this.coches().size;return`<nav class="onglets">${this.onglets().map(x=>`<button data-a="ongletSon:${x}" class="${x===o?'on':''}">${x}${x==='À améliorer'&&n?` <b>${n}</b>`:''}</button>`).join('')}</nav><table class="sonsT"><thead><tr><th>Écouter</th><th>Son</th><th>Quand</th><th${o==='Musiques'?' colspan="3"':''}>Fichier</th>${o==='Musiques'?'':'<th>Origine</th><th></th>'}<th class="am">À améliorer</th></tr></thead><tbody>${L.map(s=>this.ligne(s)).join('')||'<tr><td colspan="7" class="rien">Aucun son coché</td></tr>'}</tbody></table>${o==='Musiques'&&Object.keys(Musique.fichiers).length?`<div class="fichiers">${Object.keys(Musique.fichiers).map((f,i)=>`<span>${h(f)}<button data-a="oterSon:${i}" aria-label="Retirer ${h(f)}">${IC.corbeille}</button></span>`).join('')}</div>`:''}`},
