@@ -441,7 +441,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .ffC p{white-space:pre-line}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='5.7';
+const VERSION='5.8';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -464,15 +464,15 @@ const CARTES={
  bouclier_leg:C('Le Bouclier Légendaire','bouclier',"+2 points de défense",[{t:'defense',v:2}],{leg:true}),
  cape_leg:C('Cape Légendaire','accessoire',"Tu peux te déplacer où tu le souhaites !",[],{leg:true}),
  liam:C('Un nouvel allié : Liam','allie',"+1 point d'attaque",[{t:'allie',v:1}]),
- poison:C('Sort de Poison','magie',SENS,[{t:'sort',e:'poison',v:2}],{usages:1}),
- feu:C('Sort de Feu','magie',SENS,[{t:'sort',e:'feu',v:2}],{usages:1}),
- glace:C('Sort de Glace','magie',SENS,[{t:'sort',e:'glace',v:2}],{usages:1}),
- foudre:C('Sort de Foudre','magie',SENS,[{t:'sort',e:'foudre',v:2}],{usages:1}),
- eau:C("Sort d'Eau",'magie',SENS,[{t:'sort',e:'eau',v:2}],{usages:1}),
- terre:C('Sort de Terre','magie',SENS,[{t:'sort',e:'terre',v:2}],{usages:1}),
- carapace:C('Sort de Carapace','magie',"Défense +1 : attaque de magie",[{t:'carapace'}],{usages:1}),
+ poison:C('Sort de Poison','magie',SENS,[{t:'sort',e:'poison',v:2}],{usages:2}),
+ feu:C('Sort de Feu','magie',SENS,[{t:'sort',e:'feu',v:2}],{usages:2}),
+ glace:C('Sort de Glace','magie',SENS,[{t:'sort',e:'glace',v:2}],{usages:2}),
+ foudre:C('Sort de Foudre','magie',SENS,[{t:'sort',e:'foudre',v:2}],{usages:2}),
+ eau:C("Sort d'Eau",'magie',SENS,[{t:'sort',e:'eau',v:2}],{usages:2}),
+ terre:C('Sort de Terre','magie',SENS,[{t:'sort',e:'terre',v:2}],{usages:2}),
+ carapace:C('Sort de Carapace','magie',"Défense +1 : attaque de magie",[{t:'carapace'}],{usages:2}),
  phoenix:C('Sort du Phoenix','magie',"Tu peux ressusciter 1 fois",[{t:'phoenix'}],{usages:1}),
- charme:C('Sous le charme','magie',"Ton ennemi ne t'attaque plus",[{t:'charme'}],{usages:1}),
+ charme:C('Sous le charme','magie',"Ton ennemi ne t'attaque plus",[{t:'charme'}],{usages:2}),
  bracelet_feu:C('Bracelet Feu','bijou',"Divise par 2 les dégâts de feu",[{t:'protege',contre:'feu'}]),
  bracelet_neige:C('Bracelet Neige','bijou',"Divise par 2 les dégâts de glace",[{t:'protege',contre:'glace'}]),
  bracelet_or:C('Bracelet Or','bijou',"Divise par 2 les dégâts de toutes les magies",[{t:'protege',contre:'tout'}]),
@@ -688,6 +688,9 @@ const butin=m=>m.or??Math.max(3,Math.min(20,m.coeurs+2*m.poing));
 const prix=(id,ct)=>{const c=ct.cartes[id],e=c.effets[0]||{};return c.prix??(c.cat==='arme'?[0,8,14,24][Math.min(3,e.v||1)]:c.cat==='magie'?6:5)};
 const etal=(S,ct)=>{const m=monde(S.joueurs[S.actif]);return(ct.scenarios[S.scenario].mondes[m].boutique||BOUTIQUES[Math.min(m,BOUTIQUES.length-1)]).filter(id=>ct.cartes[id])};
 // ce qu'un joueur peut passer à un coéquipier pendant un combat
+// une magie trouvée est gardée pour toujours et sert deux fois par combat ; seul le Phoenix reste à usage unique
+const MAGIES=2,durable=(id,ct)=>{const c=ct.cartes[id];return c?.cat==='magie'&&!!c.usages&&!c.effets.some(e=>e.t==='phoenix')};
+const usages=(id,ct)=>durable(id,ct)?Math.max(MAGIES,ct.cartes[id].usages):ct.cartes[id].usages;
 const donnable=(o,ct)=>o.u!==0&&!['piege','passage'].includes(ct.cartes[o.id]?.cat);
 const potion=(o,ct)=>{const e=ct.cartes[o.id]?.effets||[];return o.u!==0&&e.length===1&&e[0].t==='soin'};
 const peutAcheter=S=>S.phase==='jeu'&&S.etape==='de'&&!S.combat&&!S.choix&&!S.achat;
@@ -738,7 +741,8 @@ function agir(S0,a,ct){
  const sc=ct.scenarios[S.scenario],J=S.joueurs[S.actif],ev=(t,d)=>S.evts.push({n:++S.evN,t,j:S.actif,...d});
  const pont=()=>{if(!S.pont&&(S.zone===5||S.joueurs.some(j=>monde(j)===5))){S.pont=true;ev('pont')}};pont();
  const M=()=>monde(J),perdre=(j,o)=>j.inv.splice(j.inv.indexOf(o),1);
- const volables=j=>j.inv.filter(o=>o.u!==0&&ct.cartes[o.id]?.cat!=='piege');
+ const volables=j=>j.inv.filter(o=>o.u!==0&&ct.cartes[o.id]?.cat!=='piege'&&!durable(o.id,ct));
+ const recharger=()=>{for(const j of S.joueurs)for(const o of j.inv)if(durable(o.id,ct))o.u=usages(o.id,ct)};
  const remettre=(id,m)=>S.pioches[m].splice(hasard(S.pioches[m].length+1),0,id);
  const user=(j,o)=>{if(o.u==null)return;o.u--;if(o.u<=0&&!['magie','bijou'].includes(ct.cartes[o.id].cat))perdre(j,o)};
  const soigner=v=>{const c=J.coeurs;J.coeurs=Math.min(VIE,c+v);ev('soin',{v:J.coeurs-c,coeurs:J.coeurs})};
@@ -754,7 +758,7 @@ function agir(S0,a,ct){
     if(qui!=null&&n[qui]<t.mini)qui=null;
     if(mx>=t.mini&&(qui==null||n[qui]<mx))qui=n[S.actif]===mx?S.actif:n.indexOf(mx)}
    S.trophees[k]=qui;if(qui!=null&&qui!==av)ev('trophee',{k,j:qui})}};
- const finCombat=gagne=>{const cb=S.combat;S.combat=null;S.etape='fini';
+ const finCombat=gagne=>{const cb=S.combat;S.combat=null;recharger();S.etape='fini';
   S.blesses=S.blesses||{};if(!gagne){S.blesses[cb.id]=cb.atb?{pv:Math.max(1,Math.ceil(cb.max*cb.atb.pv/cb.atb.max)),max:cb.max,poing:cb.poing,a:{pv:cb.atb.pv,n:cb.atb.equipe?.length||1,E:{max:cb.atb.max,att:cb.atb.att}}}:{pv:cb.pv,max:cb.max,poing:cb.poing};if(cb.id!==sc.boss)remettre(cb.id,cb.m);return}
   delete S.blesses[cb.id];
   // coéquipiers venus en renfort : ceux qui sont tombés se relèvent, chacun touche la moitié du butin
@@ -763,7 +767,7 @@ function agir(S0,a,ct){
    if(aides.length)ev('renfort',{l:aides.map(i=>{const K=S.joueurs[i],w=Math.ceil(v/2),y=xpDe(K);K.or=(K.or||0)+w;K.xp=y+w;if(niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v:w,xp:y}})})}if(cb.id===sc.boss){S.vainqueur=S.actif;trophees();S.phase='fin';ev('fin');return}
   // récompense : une carte bonus du monde (ni piège, ni clé)
   const p=S.pioches[cb.m],k=p.findIndex(id=>ct.cartes[id]&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true)};
- const combattre=id=>{const f=forceMonstre(ct.monstres[id],J,S,ct,id);
+ const combattre=id=>{recharger();const f=forceMonstre(ct.monstres[id],J,S,ct,id);
   S.combat={id,m:M(),pv:f.pv,max:f.max,poing:f.poing,renf:f.renf,tour:'attaque',sort:null,charme:false,carapace:false};if(ct.avance){S.combat.atb=Avance.force(id,[S.actif],S,ct);if(ct.monstres[id].mega&&S.joueurs.length>1)S.combat.appel=true}else J.coeurs=Math.ceil(J.coeurs);ev('combat',{id})};
  const toucher=(cb,deg)=>{cb.pv=Math.max(0,cb.pv-deg);return cb.pv};
  const subir=id=>{for(const e of ct.cartes[id].effets){
@@ -775,7 +779,7 @@ function agir(S0,a,ct){
   ev('tresor',{id,butin});
   if(c.cat==='passage'){S.passages[id]=S.actif;return}
   if(c.immediat){for(const e of c.effets){if(e.t==='soin')soigner(soinDe(e.v,J,ct));if(e.t==='soin_tous'){const l=S.joueurs.map((j,i)=>({j:i,v:VIE-j.coeurs}));for(const j of S.joueurs)j.coeurs=VIE;ev('fee',{l})}}return}
-  J.inv.push(c.usages?{id,u:c.usages}:{id})};
+  J.inv.push(c.usages?{id,u:usages(id,ct)}:{id})};
  const reveler=id=>ct.monstres[id]?combattre(id):recevoir(id);
  const tirer=force=>{const p=S.pioches[M()],pose=S.sol[J.case];let id=null;delete S.sol[J.case];
   (sc.garantis||[]).forEach((g,k)=>{if(id||S.passages[g.carte]!=null||!avantEntree(sc,g.carte,M()))return;
@@ -875,9 +879,9 @@ function agir(S0,a,ct){
    if(e.t==='bloque'&&V&&V!==J){V.passe+=e.v;ok=true}
    if(e.t==='echange'&&V&&V!==J){[J.case,V.case]=[V.case,J.case];ev('echange',{avec:a.cible});ok=true}}
   if(!ok)return S0;user(J,o);break}
- case'acheter':{if(!peutAcheter(S)||!etal(S,ct).includes(a.id)||(J.or||0)<prix(a.id,ct))return S0;const c=ct.cartes[a.id];J.or-=prix(a.id,ct);S.achat=true;J.inv.push(c.usages?{id:a.id,u:c.usages}:{id:a.id});ev('achat',{id:a.id});break}
+ case'acheter':{if(!peutAcheter(S)||!etal(S,ct).includes(a.id)||(J.or||0)<prix(a.id,ct))return S0;const c=ct.cartes[a.id];J.or-=prix(a.id,ct);S.achat=true;J.inv.push(c.usages?{id:a.id,u:usages(a.id,ct)}:{id:a.id});ev('achat',{id:a.id});break}
  case'fermer':S.vu=null;break;
- case'suivant':{if(!libre||S.etape!=='fini')return S0;S.vu=null;S.achat=false;sc.mondes.forEach((_,m)=>{const l=JAUNES(m);if(l.length&&!l.some(c=>S.sol[c])){garnir(S,m,ct);const c=l.filter(x=>S.sol[x]);if(c.length)ev('repousse',{m,cases:c})}});const repos=j=>{for(const x of j.inv)if(x.cd)x.cd--};repos(J);
+ case'suivant':{if(!libre||S.etape!=='fini')return S0;recharger();S.vu=null;S.achat=false;sc.mondes.forEach((_,m)=>{const l=JAUNES(m);if(l.length&&!l.some(c=>S.sol[c])){garnir(S,m,ct);const c=l.filter(x=>S.sol[x]);if(c.length)ev('repousse',{m,cases:c})}});const repos=j=>{for(const x of j.inv)if(x.cd)x.cd--};repos(J);
   for(let k=0;k<60;k++){S.actif=(S.actif+1)%S.joueurs.length;S.tour++;const n=S.joueurs[S.actif];if(!n.passe)break;n.passe--;repos(n);ev('passe')}
   S.etape='de';S.depl=null;ev('tour');break}
  default:return S0}
@@ -1563,8 +1567,8 @@ function areneMaj(){const cb=S.combat;if(!cb)return;if(cb.atb)return atbMaj();co
  $('#deA').innerHTML=att?`<button class="deB" data-a="de" aria-label="Attaquer">${cube(true)}<span>Attaque !</span></button><button class="btn clair fuirB" data-a="fuir">${IC.fuir}Fuir</button>`:cube(true);
  $('#sorts').innerHTML=!att?'':J.inv.map((o,i)=>{if(o.u===0)return'';const c=ct.cartes[o.id],s=effetSort(o.id,m,ct);
   if(aEffet(o,'tue',ct))return vign(o.id,'','',`data-a="jeter:${i}"`);
-  if(s!==null)return vign(o.id,'',cb.sort===i?'on':'',`data-a="sort:${i}"`);
-  if(aEffet(o,'charme',ct)&&!cb.charme||aEffet(o,'carapace',ct)&&!cb.carapace)return vign(o.id,'','',`data-a="magie:${i}"`);
+  if(s!==null)return vign(o.id,o.u>1?`<i>${o.u}</i>`:'',cb.sort===i?'on':'',`data-a="sort:${i}"`);
+  if(aEffet(o,'charme',ct)&&!cb.charme||aEffet(o,'carapace',ct)&&!cb.carapace)return vign(o.id,o.u>1?`<i>${o.u}</i>`:'','',`data-a="magie:${i}"`);
   return c.effets.length===1&&c.effets[0].t==='soin'&&J.coeurs<VIE?vign(o.id,`<i>+${c.effets[0].v}</i>`,'',`data-a="boire:${i}"`):''}).join('')}
 actions.de=()=>jouer({t:'de'});actions.sort=i=>{Bruit.clic();jouer({t:'sort',i:+i})};actions.jeter=i=>jouer({t:'jeter',i:+i});actions.magie=i=>jouer({t:'magie',i:+i});actions.boire=i=>jouer({t:'utiliser',i:+i});
 // --- effets de scène ---
@@ -2617,7 +2621,7 @@ function atbMenu(){const m=$('.menuA'),b=B;if(!m||!b)return;b.file=b.file.filter
  const J=S.joueurs[b.sel??S.actif],pret=b.sel!=null&&!!S.combat&&!S.combat.appel&&!occupe;m.classList.toggle('pret',pret);document.querySelectorAll('.heroA').forEach(e=>e.classList.toggle('choisit',b.n>1&&pret&&+e.dataset.j===b.sel));
  const nom=b.n>1&&pret?`<div class="nomA">${h(J.nom)}</div>`:'';
  if(b.don!=null&&pret){m.innerHTML=`${nom}<div class="listeA">${copains(b.sel,J.inv[b.don]).map(k=>`<button class="vign nomme${b.j[k].ko?' aBas':''}" data-a="atbDon:${b.don}:${k}" aria-label="${h(S.joueurs[k].nom)}"><img class="copain" src="${Visages.tete(S.joueurs[k])||I('tete_'+S.joueurs[k].fig)}" alt=""><u>${h(S.joueurs[k].nom)}</u></button>`).join('')}</div><button class="rond" data-a="atbListe:don" aria-label="Retour">${IC.retour}</button>`;return}
- if(b.liste&&pret){const g={};J.inv.forEach((o,i)=>{if(LISTES[b.liste](o))(g[o.id]=g[o.id]||{i,n:0}).n++});
+ if(b.liste&&pret){const g={};J.inv.forEach((o,i)=>{if(LISTES[b.liste](o))(g[o.id]=g[o.id]||{i,n:0}).n+=b.liste==='magie'&&o.u>1?o.u:1});
   m.innerHTML=`${nom}<div class="listeA">${Object.entries(g).sort((p,q)=>b.liste==='don'?(RANG[def(p[0]).cat]??3)-(RANG[def(q[0]).cat]??3):0).map(([id,x])=>vign(id,`<u>${h(def(id).nom.replace(/^Sort (de |du |d')/,''))}</u>${x.n>1?`<i>${x.n}</i>`:''}`,'nomme',`data-a="${b.liste==='don'?'atbDon':'atb:'+b.liste}:${x.i}"`)).join('')}</div><button class="rond" data-a="atbListe:" aria-label="Retour">${IC.retour}</button>`;return}
  m.innerHTML=nom+[['attaque','Attaque',poing],['defense','Défense',ecu],['magie','Magie',etoile],['objet','Objet',`<img src="${I('c_potion')}" alt="">`],...(b.n>1?[['don','Donner',IC.don]]:[]),['fuir','Fuir',IC.fuir]].map(([k,t,i])=>`<button class="btn" data-a="${k==='fuir'?k:(LISTES[k]?'atbListe':'atb')+':'+k}" ${pret&&(!LISTES[k]||J.inv.some(LISTES[k]))?'':'disabled'}>${i}${t}</button>`).join('')}
 function atbMaj(){const x=S.combat.atb;for(const i of B.eq){armer(i);B.j[i].pv=Math.max(0,pvDe(S.joueurs[i],ct));heroA(i).classList.toggle('garde',!!x.garde?.[i])}
