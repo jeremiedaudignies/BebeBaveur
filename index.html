@@ -479,7 +479,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .postS{position:absolute;right:70px;bottom:-14px;display:flex;align-items:flex-start;flex-direction:row-reverse;gap:16px}.postS img{height:300px}.postS p{opacity:0;margin-top:26px;background:#fff;color:#1a2340;font:700 32px 'Fira Sans',sans-serif;padding:18px 26px;border-radius:26px;white-space:nowrap}.postS p.on{opacity:1}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.1';
+const VERSION='7.2';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -646,7 +646,7 @@ const TROPHEES={
 const CHANCES={potion:40,equipement:10,magie:10,fee:10,cle:10,voleur:10,chocobor:2,legendaire:2,autre:6};
 const DECORS={foret:'Forêt',desolation:'Désert',ocean:'Océan',entree:'Entrée du donjon',cave:'Cave',tour:'Tour'};
 
-const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos:'Carte bonus',tresor_neg:'Carte malus',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
+const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos_court:'Carte bonus',tresor_neg_court:'Carte malus',tresor_pos:'Équipement légendaire (version longue)',tresor_neg:'Carte malus (version longue, en secours)',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
 const MUSIQUES=Object.assign({},...Object.values(SITUATIONS));
 const SCENARIOS={
  s1:{type:'scenario',nom:'Le Bébé Baveur',boss:'bebe',ultime:'bebe_ultime',chances:CHANCES,garantis:[],
@@ -1090,7 +1090,7 @@ const Musique={
  async importer(l){let nb=0,vis=false;const L=[];for(const f of l)if(/\.zip$/i.test(f.name)){const c=await dezip(f),F=new Set(c.map(x=>famille(x.name.replace(/\.[^.]+$/,''))));for(const k of Object.keys(await Coffre.tout('bruits')))if(F.has(famille(k)))await Coffre.oter('bruits',k);L.push(...c)}else L.push(f);
   this.recu=null;for(const f of L){const n=f.name.replace(/\.[^.]+$/,'');if(/^histoire/i.test(n)&&/\.txt$/i.test(f.name)){const k=numHistoire(n);await Coffre.poser('histoire','texte'+(k>1?k:''),await f.text());this.numH=k;this.recu=this.recu?'Histoires installées':'Histoire installée';await Histoire.charger();continue}const V=n.match(FICHIER_VISAGE);if(V&&/\.(webp|png)$/i.test(f.name)){await Visages.installer(V[1],mimique(V[2]),await f.arrayBuffer());vis=true;continue}if(n==='levres'&&/\.json$/i.test(f.name)){await Coffre.poser('histoire','levres',await f.text());vis=true;continue}if(/^([sc]|bebe|obj)_[a-z0-9_]+$/.test(n)&&/\.(webp|png)$/i.test(f.name)){await Coffre.poser('histoire','img:'+n,await f.arrayBuffer());await Histoire.charger();continue}if(/^peinture/i.test(n)&&/\.(jpe?g|png)$/i.test(f.name)){await Coffre.poser('histoire','peinture',await f.arrayBuffer());await Histoire.charger();continue}if(!/\.(mp3|m4a|wav)$/i.test(f.name)&&!/^audio/.test(f.type))continue;if(BRUITAGES.has(famille(n))&&f.size<450000){await Coffre.poser('bruits',n,await f.arrayBuffer());nb++;continue}await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});for(const k of this.deviner(n))if(!this.sons[k])this.sons[k]=n}mem.set('sons',this.sons);if(vis){await Histoire.charger();await Visages.adopter()}if(nb)await Bruit.perso();await this.charger();return nb},
  // première attribution d'après le nom du fichier ; tout reste modifiable
- deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/generique/,'generique'],[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
+ deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/generique/,'generique'],[/(bonus|positi).*court/,'tresor_pos_court'],[/(malus|negati).*court/,'tresor_neg_court'],[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
  attribuer(k,n){if(n)this.sons[k]=n;else delete this.sons[k];mem.set('sons',this.sons);this.cours=null},
  async oter(n){await Coffre.oter('sons',n);for(const k in this.sons)if(this.sons[k]===n)delete this.sons[k];mem.set('sons',this.sons);this.couper();await this.charger()},
  // Safari n'autorise le son qu'après un toucher : les lecteurs sont débloqués à ce moment-là.
@@ -1110,7 +1110,7 @@ const Musique={
  // la musique d'un monde reprend là où elle s'était arrêtée ; les autres repartent du début
  pos:{},
  jouer(k){if(!this.pret||k===this.cours)return;const d=SITUATIONS.Mondes[k]&&SITUATIONS.Mondes[this.cours]?3:this.FONDU;if(this.src&&SITUATIONS.Mondes[this.cours])this.pos[this.src]=this.m[0].saut??this.m[0].a.currentTime;this.cours=k;const u=this.url(k)||null;if(u===this.src)return;this.src=u;this.fondre(this.m[0],0,d);if(!u)return;this.m.reverse();const v=this.m[0];clearTimeout(v.fin);v.saut=SITUATIONS.Mondes[k]&&this.pos[u]||undefined;v.a.onloadedmetadata=()=>{if(v.saut)v.a.currentTime=v.saut;v.saut=undefined};v.a.src=u;v.a.loop=true;if(!this.enJingle){v.a.play().catch(()=>{});this.fondre(v,1,d)}},
- jingle(k){const u=this.url(k);if(!this.pret||!u)return false;this.enJingle=k;this.fondre(this.m[0],0);this.fondre(this.j[0],0);this.j.reverse();const v=this.j[0];clearTimeout(v.fin);v.f0=this.FONDU;v.a.onloadedmetadata=()=>{v.f0=Math.min(this.FONDU,(v.a.duration||8)/4);this.fondre(v,1,v.f0)};v.a.src=u;v.a.play().catch(()=>{if(this.j[0]===v)this.couper()});return true},
+ jingle(k){const u=this.url(k);if(!this.pret||!u)return false;this.enJingle=k;const vif=/_court$/.test(k);this.fondre(this.m[0],0,vif?.3:this.FONDU);this.fondre(this.j[0],0);this.j.reverse();const v=this.j[0];clearTimeout(v.fin);v.f0=this.FONDU;v.a.onloadedmetadata=()=>{v.f0=Math.min(this.FONDU,(v.a.duration||8)/4);this.fondre(v,1,vif?.02:v.f0)};v.a.src=u;v.a.play().catch(()=>{if(this.j[0]===v)this.couper()});return true},
  couper(){if(!this.pret)return;if(this.enJingle){this.enJingle=null;this.fondre(this.j[0],0,Math.max(.05,Math.min(this.j[0].f0||this.FONDU,(this.j[0].a.duration-this.j[0].a.currentTime)||this.FONDU)))}if(this.src){this.m[0].a.play().catch(()=>{});this.fondre(this.m[0],1)}},
  // idem pour la musique en cours
  async instantMus(s){const v=this.m[0],u=this.src,t=performance.now();while(this.src===u&&this.m[0]===v&&v.a.currentTime<s&&performance.now()-t<(s+2)*1000)await new Promise(r=>setTimeout(r,16))},
@@ -2047,7 +2047,7 @@ const majCoeurs=(c)=>{const e=S.combat||!arene.hidden?$('#cmoi'):$('#cj');if(e)e
 const fermerArene=async()=>{if(arene.hidden)return;await finDe(arene.animate([{clipPath:'circle(75% at 50% 45%)'},{clipPath:'circle(0% at 50% 45%)'}],{duration:420*VITESSE,easing:BB.doux,fill:'forwards'}),420);arene.hidden=true;arene.getAnimations().forEach(a=>a.cancel());suivre()};
 const Anim={
  async debut(){brume(decouvert(S));panneau();placer();suivre();Bruit.porte();await montrer(rouleau(ct.scenarios[S.scenario].nom,'geant'),'leger',1300);Pitre.tour()},
- async lancer(x){S.dernier=x.d;const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
+ async lancer(x){S.dernier=x.d;Anim.images=Object.keys(S.depl?.options||{}).filter(c=>S.sol?.[c]).flatMap(c=>BB.prevoir(S.sol[c]));const t=$('#table');t.className='on';await rouler(t,x.d,false);if(x.moins){const p=document.createElement('div');p.className='malus';p.textContent=`-${x.moins}`;t.append(p);Bruit.rate();await dodo(700)}await dodo(180);t.className='';t.innerHTML=''},
  // un joueur atteint le dernier monde : le pont se construit
  async pont(){viser('b4','p4');await dodo(700);const e=$('#pont');if(!e)return;e.hidden=false;Bruit.charme();const a=BB.mouvement(e,[{clipPath:'inset(66% 57% 23% 42%)'},{clipPath:'inset(66% 48% 23% 42%)'}],1300,{easing:'ease-in-out'});
   for(const[x,y]of[[856,1420],[882,1360],[910,1346],[942,1360],[966,1420]]){await dodo(230);const r=rect($('#carteP')),k=r.width/1932;Fx.eclat(r.left+x*k,r.top+y*k,{n:14,c:COUL.or,vit:5,haut:3,s:9});Bruit.pose()}await finDe(a,400);await dodo(1100)},
@@ -2356,7 +2356,8 @@ async victoire(x) {
  async trophee(x){sentir(x.j,'souriant');jingle('trophee','trophee');setTimeout(()=>Fx.eclat(LARG/2,HAUT*.45,{n:140,c:COUL.or,vit:18,s:12,v:80,haut:5}),180);await montrer(`<div class="rayons"></div><div class="trophA"><img src="${Visages.fig(S.joueurs[x.j],'souriant')}" alt=""><div class="gc">${vive(trophee(x.k))}</div></div>`,'tresor',5500)},
  async fin(){arene.hidden=true;await Histoire.jouer('bebe_ultime_gagne');await Histoire.jouer('final');await(S.vainqueurU!=null?Fin.epilogue():Fin.generique());await Fin.comptage();const n=Histoire.actif&&Histoire.terminer(S.histoire||1);if(n)avertir(`Histoire ${n} débloquée`)},
 };
-const BADABAM = 9;
+const BADABAM = 9,
+  BADABAM_COURT = 0.65; // coffres ordinaires ; monstres et équipements légendaires gardent la version longue
 const BB = {
   sortir: 'cubic-bezier(.16,.80,.24,1)',
   lancer: 'cubic-bezier(.55,0,.82,.4)',
@@ -2458,10 +2459,11 @@ async function coffre(j, id, neg) {
     t0 = performance.now();
   const cleSon = !m && /^cle/.test(id) && Musique.jingle('cle');
   let son = m ? BB.piste(m) : cleSon ? Musique.j?.[0]?.a : null;
-  if (!m && !son && !cleSon && Musique.jingle(neg ? 'tresor_neg' : 'tresor_pos'))
+  const court = !m && !cleSon && !ct.cartes[id]?.leg && Musique.jingle(neg ? 'tresor_neg_court' : 'tresor_pos_court');
+  if (!m && !son && !cleSon && (court || Musique.jingle(neg ? 'tresor_neg' : 'tresor_pos')))
     son = Musique.j?.[0]?.a;
   // L'exception de la clé avec jingle dédié reste distincte des cartes bonus et malus.
-  const T = cleSon ? 1.1 : BADABAM;
+  const T = cleSon ? 1.1 : court ? BADABAM_COURT : BADABAM;
   const d = document.createElement('div');
   d.className = 'calque tresor bbCoffre';
   d.style.setProperty('--t', T + 's');
@@ -2502,7 +2504,7 @@ async function coffre(j, id, neg) {
       crie = true;
       Bruit.cri(m.att, cle(id, m), true);
     }
-    if (cleSon || i >= temps.length || ms < temps[i]) return;
+    if (cleSon || court || i >= temps.length || ms < temps[i]) return;
     while (i < temps.length && ms >= temps[i]) i++;
     if (ms >= 8610) return;
     const a = 1 + i * 0.58;
