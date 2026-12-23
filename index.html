@@ -477,9 +477,11 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .debout3{width:1180px;height:330px;display:flex;align-items:flex-end}.debout3.droite{justify-content:flex-end}.debout3 img{max-width:310px;max-height:330px;width:auto;height:auto;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 0 14px rgba(120,170,255,.45))}.debout3 .tf{width:240px;height:290px;object-fit:cover}
 .jadis{position:absolute;left:0;right:0;top:40%;text-align:center;font:500 46px/1.450 'Fira Sans',sans-serif;color:#4fb6e8}.logoS{position:absolute;left:50%;top:46%;height:420px}.fusS{position:absolute;left:0;top:70px;display:flex;flex-direction:row-reverse;align-items:center;gap:70px;opacity:.95;pointer-events:none;transform:translate(-600px,0)}.fusS.retour{flex-direction:row-reverse}.fusS img{height:110px}.fusS .fu3{width:92px;height:108px;transform:rotate(80deg);position:relative}.fusS.retour .fu3{transform:rotate(-80deg)}
 .postS{position:absolute;right:70px;bottom:-14px;display:flex;align-items:flex-start;flex-direction:row-reverse;gap:16px}.postS img{height:300px}.postS p{opacity:0;margin-top:26px;background:#fff;color:#1a2340;font:700 32px 'Fira Sans',sans-serif;padding:18px 26px;border-radius:26px;white-space:nowrap}.postS p.on{opacity:1}
+
+.portrait.costume{box-sizing:border-box}.cadreC{position:absolute;inset:0;container-type:size;clip-path:path('M-70 -60H388V206H318A159 205.500 0 0 1 0 206H-70Z')}.portrait.sans .cadreC{clip-path:inset(0 round 20px)}.cadreC .pitre img{position:static;height:100%;display:block;max-width:none}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.2';
+const VERSION='7.3';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1661,6 +1663,8 @@ const humeur=j=>humeurs[S.joueurs.indexOf(j)]||(j.coeurs<=3?'fache':'neutre');
 const montrerHumeurs=()=>document.querySelectorAll('[data-v]').forEach(e=>{const j=S.joueurs[e.dataset.v],u=Visages.fig(j,humeur(j));if(e.getAttribute('src')!==u){e.src=u;const d=e.closest('.pitre')&&e.parentNode.querySelector('.deguise');if(d){e.parentNode.classList.remove('neuf');d.outerHTML=Deguise.dessin(j,humeur(j))}}});
 const sentir=(i,h)=>{if(h)humeurs[i]=h;else delete humeurs[i];montrerHumeurs()};
 const portrait=(i,h)=>`<img class="portrait ${Visages.tete(S.joueurs[i],h)?'':'sans'}" data-p="${i}" src="${Visages.tete(S.joueurs[i],h)||I('tete_'+S.joueurs[i].fig)}" alt="">`;
+// devant un coffre, le joueur actif garde le déguisement de son tour
+const portraitD=(i,h)=>i!==S.actif||!Deguise.c?portrait(i,h):`<div class="portrait costume ${Visages.tete(S.joueurs[i],h)?'':'sans'}"><div class="cadreC"><div class="pitre" style="${Pitre.style(i,h)}"><img src="${Visages.fig(S.joueurs[i],h)}" alt="">${Deguise.dessin(S.joueurs[i],h)}</div></div></div>`;
 // ce qu'un objet vient de révéler : faiblesse, résistance, protection
 const TITRES={faible:'Faiblesse',resiste:'Résistance',protege:'Protection',rien:'Aucun effet',brule:'Attaque magique'};
 const reveler=l=>{for(const x of l||[]){const d=document.createElement('div');d.className='revele '+x.t;d.innerHTML=`${x.id?`<img src="${image(x.id)}" alt="">`:''}<div><b>${TITRES[x.t]}</b>${x.e?`<span>${NOMS[x.e]}${x.v?` +${x.v}`:''}${x.moitie?' : dégâts ÷ 2':''}</span>`:''}</div>`;document.querySelectorAll('.revele').forEach(e=>e.style.setProperty('--rang',(+e.style.getPropertyValue('--rang')||0)+1));arene.append(d);if(x.t==='faible')Bruit.trophee();else if(x.t==='rien')Bruit.rate();else Bruit.garde();setTimeout(()=>d.remove(),3000*VITESSE)}return l?.length?dodo(1300):null};
@@ -2471,7 +2475,7 @@ async function coffre(j, id, neg) {
     '<div class="rayons"></div><div class="halo"></div><div class="coffre">' +
     COFFRE +
     '</div>' +
-    portrait(j, 'neutre');
+    portraitD(j, 'neutre');
   document.body.append(d);
   const f = $('.coffre', d),
     c = centre(f, 0.5, 0.5);
@@ -2549,7 +2553,7 @@ async function montrerPrise(x, neg) {
   d.classList.add('ouvre');
   d.insertAdjacentHTML('beforeend', '<div class="gc jaillit">' + vive(carte(x.id)) + '</div>');
   sentir(x.j, humeur);
-  $('.portrait', d).outerHTML = portrait(x.j, humeur);
+  $('.portrait', d).outerHTML = portraitD(x.j, humeur);
   const c = centre($('.coffre', d), 0.5, 0.18);
   Fx.eclat(c.x, c.y, {
     n: neg ? 24 : 42,
@@ -2561,7 +2565,7 @@ async function montrerPrise(x, neg) {
     lum: false
   });
   BB.halo(c, neg ? '#a6f03c' : '#ffe27a', 300, 420, true);
-  await dodo(neg && S.choix ? 2500 : 6000);
+  await dodo(neg && S.choix ? 2500 : ct.cartes[x.id]?.leg ? 6000 : 4000);
   d.classList.add('sortie');
   await dodo(230);
   d.remove();
@@ -2575,7 +2579,7 @@ async function surprise(id) {
   d.classList.add('ouvre', 'horreur');
   d.insertAdjacentHTML('beforeend', '<div class="gc jaillit">' + vive(carteM(id)) + '</div>');
   sentir(j, 'fache');
-  $('.portrait', d).outerHTML = portrait(j, 'fache');
+  $('.portrait', d).outerHTML = portraitD(j, 'fache');
   Bruit.combat();
   Fx.eclat(LARG / 2, HAUT * 0.68, { n: 36, c, vit: 10, haut: 5, s: 10, lum: false });
   await dodo(4000);
@@ -3154,7 +3158,7 @@ const Pitre={
  HAUTEURS:{hautdeforme:92,fete:122,toque:104,couronne:79,sombrero:81,helice:82,noel:82,cowboy:76,viking:86,melon:82,lapin:122,antennes:101,pirate:70,fleurs:40},
  // demi-largeur des chapeaux
  LARGEURS:{hautdeforme:76,fete:50,toque:74,couronne:71,sombrero:118,helice:94,noel:100,cowboy:98,viking:98,melon:72,lapin:62,antennes:62,pirate:86,fleurs:66},
- style(i){const J=S.joueurs[i],a=ATTACHES[J.fig],p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],H=p?FIG_H:460,x=p?TETES[J.fig]:a.h[0],c=Deguise.c?.chapeau,R=p?Deguise.reperes(J,humeur(J)):null,k=p?R.kC:.9,bas=p?(Deguise.c?.cou?216:190):100,l=Math.max(p?156:122,c?2*this.LARGEURS[c]*k+2*Math.abs((p?R.chapeau[0]:x)-x)+6:0),haut=Math.min(p?3:-2,c?(p?R.chapeau[1]:a.h[1])-this.HAUTEURS[c]*k-4:99),m=(haut+bas)/2;
+ style(i,hu){const J=S.joueurs[i],a=ATTACHES[J.fig],p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],H=p?FIG_H:460,x=p?TETES[J.fig]:a.h[0],c=Deguise.c?.chapeau,R=p?Deguise.reperes(J,hu||humeur(J)):null,k=p?R.kC:.9,bas=p?(Deguise.c?.cou?216:190):100,l=Math.max(p?156:122,c?2*this.LARGEURS[c]*k+2*Math.abs((p?R.chapeau[0]:x)-x)+6:0),haut=Math.min(p?3:-2,c?(p?R.chapeau[1]:a.h[1])-this.HAUTEURS[c]*k-4:99),m=(haut+bas)/2;
   return`--p:min(${(100*H/l).toFixed(1)}cqw,${(100*H/(bas-haut)).toFixed(1)}cqh);height:var(--p);left:calc(50cqw - var(--p)*${(x/H).toFixed(4)});top:calc(50cqh - var(--p)*${(m/H).toFixed(4)});transform-origin:${(x/a.l*100).toFixed(1)}% ${(m/H*100).toFixed(1)}%`},
  tour(){const i=S.actif,J=S.joueurs[i],l=J.coeurs<=3?['fache']:['souriant','neutre','fache'];Deguise.tirer();sentir(i,l[Math.random()*l.length|0]);panneau();
   const e=$('.actuel .pitre');if(!e)return;e.classList.add('neuf');e.animate([{transform:'none'},{transform:'scale(1.05,.95)',offset:.25},{transform:'scale(.97,1.03)',offset:.55},{transform:'none'}],{duration:620*VITESSE,easing:'ease-in-out'})},
