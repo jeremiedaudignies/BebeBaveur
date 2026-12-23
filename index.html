@@ -402,8 +402,8 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .aTerre .osc{transform-origin:50% 50%}
 .neuf .tourneH{animation:helice .22s linear 6}.neuf .ressort{animation:ressort2 .4s ease-in-out 4 alternate}.neuf .langueT{animation:langue2 .3s ease-in-out 4 alternate}
 
-/* combat en équipe : cinq commandes */
-.equipe .menuA{grid-template-columns:repeat(6,1fr)}.equipe .menuA>.btn{grid-column:span 2;font-size:20px;gap:6px;padding:0 8px;justify-content:center}.equipe .menuA>.btn:nth-of-type(-n+2){grid-column:span 3;font-size:25px}.equipe .menuA>.btn .ic,.equipe .menuA>.btn img{width:32px;height:32px}
+/* commandes du combat avancé : deux grandes et trois petites seul, six égales en équipe */
+.menuA{grid-template-columns:repeat(6,1fr)}.menuA>.btn{grid-column:span 2;font-size:20px;gap:6px;padding:0 8px;justify-content:center}.atb:not(.equipe) .menuA>.btn:nth-of-type(-n+2){grid-column:span 3;font-size:25px}.menuA>.btn .ic,.menuA>.btn img{width:32px;height:32px}
 .donne{width:104px;border-radius:14px;box-shadow:0 0 26px #ffd04a}.copain{object-fit:contain!important;background:#24487f}
 .menuA .vign.aBas img{filter:grayscale(1) brightness(.7)}
 .role.fait{grid-template-columns:120px 1fr;min-height:120px}.role.fait .tf{width:100px;height:120px}.role.fait p{font-size:29px;color:#fff}.role.fait.seul{grid-template-columns:1fr;text-align:center}
@@ -427,9 +427,10 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .volute{position:absolute;right:330px;top:34%;width:220px;z-index:9}.zzz{position:absolute;left:70%;top:-10px;font:700 40px var(--ti);color:#fff;text-shadow:0 3px 0 #14264a}.vagueB{position:absolute;left:0;bottom:120px;width:860px;height:64%;z-index:13}.vagueB svg{width:100%;height:100%}.duoB{display:flex;height:100%;align-items:end;justify-content:center;gap:14px}.tp{position:relative;height:min(100%,250px);aspect-ratio:160/220}.tp svg{height:100%;width:100%;overflow:visible}.tp img{position:absolute;left:50%;bottom:50%;height:58%;transform:translateX(-50%);max-width:none}.monstre.bebes{height:250px}.coeurH{position:absolute;z-index:14}.coeurH .ic{width:44px;height:44px}
 /* séance photo à huit mimiques */
 .photo-j{grid-template-columns:560px 236px}.prises{grid-template-columns:1fr 1fr;gap:10px}.prises button{width:110px;height:96px;padding:0;overflow:hidden}.prises img{height:88px}.photo-j h2 small{display:block;font:600 21px/1.25 var(--tx);color:#c9d6f2;margin-top:2px}.photo-j.fini{grid-template-columns:auto}
+.fuirB{margin-top:12px;font-size:24px;gap:10px;display:flex;align-items:center;padding:8px 22px}.occupe .fuirB{pointer-events:none}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='4.9';
+const VERSION='5.0';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -693,7 +694,7 @@ function accessibles(S,j,n,ct){
  const sc=ct.scenarios[S.scenario],r={},passe=b=>ouvert(S,sc,CASES[b][3]);
  if(j.inv.some(o=>o.id==='cape_leg')||n===Infinity){const f=[[j.case]];while(f.length){const p=f.shift();for(const b of voisins(S,p[p.length-1]))if(b!==j.case&&!r[b]&&passe(b)){r[b]=p.concat(b).slice(1);f.push(p.concat(b))}}return r}
  const court=j.inv.some(o=>o.id==='chocobor');
- const va=p=>{const c=p[p.length-1],k=p.length-1;if(k&&(k===n||court||c==='A')&&!(r[c]&&r[c].length<=k))r[c]=p.slice(1);if(k===n||c==='A')return;
+ const va=p=>{const c=p[p.length-1],k=p.length-1;if(k&&(k===n||court||c==='A')&&!(r[c]&&r[c].length<=k))r[c]=p.slice(1);if(k===n||k&&c==='A')return; // on peut repartir de l'arrivée après avoir fui le boss
   for(const b of voisins(S,c)){if(p.includes(b))continue;if(passe(b))va(p.concat(b));else if(k&&!r[c])r[c]=p.slice(1)}};
  if(n>0)va([j.case]);return r;
 }
@@ -817,6 +818,18 @@ function agir(S0,a,ct){
   // toute l'équipe est à terre : chacun repart de la case Départ, seul celui qui a lancé le combat perd une carte
   if(V.length===1){J.coeurs=1;blesser(VIE);for(const i of eq)if(i!==S.actif){const L=S.joueurs[i],de=L.case;L.coeurs=VIE;L.ko=(L.ko||0)+1;L.case='D';ev('ko',{j:i,id:null,de,vers:'D'})}finCombat(false)}
   break}
+ // fuite : le monstre frappe une dernière fois ; debout, le fuyard perd une carte au hasard mais garde sa case ; à terre, c'est un K.O. ordinaire. En équipe, tout le monde se replie.
+ case'fuir':{const cb=S.combat,x=cb?.atb,j=x?a.j??S.actif:S.actif,eq=x?.equipe||[S.actif],K=S.joueurs[j];if(!cb||cb.appel||!eq.includes(j)||x?.ko?.[j]||!x&&cb.tour!=='attaque')return S0;
+  const m=ct.monstres[cb.id],lieu=M();let tombe=false;ev('fuir',{j,id:cb.id});
+  const chute=(i,carte)=>{const L=S.joueurs[i],o=carte?carteAuHasard(L):null,de=L.case;if(o)remettre(o.id,lieu);L.coeurs=VIE;L.ko=(L.ko||0)+1;L.case='D';ev('ko',{j:i,id:o?o.id:null,de,vers:'D'})};
+  if(!(x||cb).charme){
+   if(x){const v=Avance.coup(K,x,m,ct,{carapace:x.carapace}),mx=heros(K,ct).max,pv=Math.max(0,pvDe(K,ct)-v);ev('atbE',{v,pv,garde:false,id:cb.id,revele:[],j});K.coeurs=pv*VIE/mx}
+   else{const d=1+hasard(3),deg=degatsSubis(d,cb,J,m,ct);K.coeurs=Math.max(0,K.coeurs-deg);ev('riposte',{revele:[],d,deg,coeurs:K.coeurs,id:cb.id})}
+   if(!(K.coeurs>0)){const ph=K.inv.find(o=>aEffet(o,'phoenix',ct));if(ph){user(K,ph);K.coeurs=VIE;ev('phoenix',{id:ph.id,j})}else{tombe=true;chute(j,true)}}}
+  if(!tombe){const o=carteAuHasard(K);if(o)remettre(o.id,lieu);ev('evasion',{j,id:o?o.id:null})}
+  // un coéquipier déjà à terre est laissé sur place : retour au Départ, sans perdre de carte
+  for(const i of eq)if(i!==j&&x?.ko?.[i])chute(i,false);
+  finCombat(false);break}
  case'de':{const cb=S.combat;if(!cb||cb.atb)return S0;const m=ct.monstres[cb.id],d=a.v||1+hasard(3);
   if(cb.tour==='attaque'){
    const s=cb.sort!=null?J.inv[cb.sort]:null,ef=s&&s.u!==0?effetSort(s.id,m,ct):null,ar=armeContre(J,m,ct);
@@ -1342,7 +1355,7 @@ const etoile=svg('<path d="m12 2 2.900 6.500 7.100.7-5.400 4.700 1.600 7L12 17.2
 const piece=svg('<circle cx="12" cy="12" r="10" fill="#ffc02e" stroke="#6a3c06" stroke-width="1.600"/><circle cx="12" cy="12" r="7" fill="#ffd95e" stroke="#c07a10" stroke-width="1.300"/><path d="m12 7 1.500 3.300 3.600.4-2.700 2.400.8 3.500L12 14.800l-3.200 1.800.8-3.500-2.700-2.400 3.600-.4z" fill="#c07a10"/><path d="M5.500 9.500A7.500 7.500 0 0 1 10 5" stroke="#fff6cf" stroke-width="1.600" fill="none" stroke-linecap="round"/>','0 0 24 24','piece');
 const pvic='<em class="pvic">PV</em>'; // points de victoire
 const tr=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const IC={don:tr('<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.500S10.500 3 12 9c1.500-6 5-5.500 5-3.500S15 9 12 9"/>'),photo:tr('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),retour:tr('<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>'),menu:tr('<path d="M4 7h16M4 12h16M4 17h16"/>'),fermer:tr('<path d="M6 6l12 12M18 6 6 18"/>'),note:tr('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),plus:tr('<path d="M12 5v14M5 12h14"/>'),corbeille:tr('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>')};
+const IC={fuir:tr('<path d="M11 4H4v16h7M9 12h12M16 7l5 5-5 5"/>'),don:tr('<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.500S10.500 3 12 9c1.500-6 5-5.500 5-3.500S15 9 12 9"/>'),photo:tr('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),retour:tr('<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>'),menu:tr('<path d="M4 7h16M4 12h16M4 17h16"/>'),fermer:tr('<path d="M6 6l12 12M18 6 6 18"/>'),note:tr('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),plus:tr('<path d="M12 5v14M5 12h14"/>'),corbeille:tr('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>')};
 const coeurs=(n,m)=>`<div class="coeurs">${Array.from({length:m},(_,i)=>i<n?coeurP:coeurV).join('')}</div>`;
 // --- cartes ---
 const NOMS={nourriture:'nourriture empoisonnée',raclette:'fromage à raclette',harpon:'harpon',poison:'poison',feu:'feu',glace:'glace',foudre:'foudre',eau:'eau',terre:'terre',charme:'charme',magie:'toute magie',armes:'armes',armes_feu:'armes à feu'};
@@ -1525,7 +1538,7 @@ function areneMaj(){const cb=S.combat;if(!cb)return;if(cb.atb)return atbMaj();co
  $('#bd').innerHTML=`<b>${h(m.nom)}</b><div id="clui">${coeurs(cb.pv,cb.max)}</div><div class="stats"><span>+${cb.poing}${poing}</span></div>`;
  const ar=$('#arme');ar.hidden=!a.id;if(a.id){const k=cle(a.id,def(a.id));ar.src=sprite(a.id);ar.className='arme'+(FUSIL.has(k)?' inv':POINTE.has(k)?' tour':'')}
  $('#lui').classList.toggle('charme',cb.charme);
- $('#deA').innerHTML=att?`<button class="deB" data-a="de" aria-label="Attaquer">${cube(true)}<span>Attaque !</span></button>`:cube(true);
+ $('#deA').innerHTML=att?`<button class="deB" data-a="de" aria-label="Attaquer">${cube(true)}<span>Attaque !</span></button><button class="btn clair fuirB" data-a="fuir">${IC.fuir}Fuir</button>`:cube(true);
  $('#sorts').innerHTML=!att?'':J.inv.map((o,i)=>{if(o.u===0)return'';const c=ct.cartes[o.id],s=effetSort(o.id,m,ct);
   if(aEffet(o,'tue',ct))return vign(o.id,'','',`data-a="jeter:${i}"`);
   if(s!==null)return vign(o.id,'',cb.sort===i?'on':'',`data-a="sort:${i}"`);
@@ -1810,6 +1823,12 @@ const Anim={
  // un joueur atteint le dernier monde : le pont se construit
  async pont(){viser('b4','p4');await dodo(700);const e=$('#pont');if(!e)return;e.hidden=false;Bruit.charme();const a=BB.mouvement(e,[{clipPath:'inset(66% 57% 23% 42%)'},{clipPath:'inset(66% 48% 23% 42%)'}],1300,{easing:'ease-in-out'});
   for(const[x,y]of[[856,1420],[882,1360],[910,1346],[942,1360],[966,1420]]){await dodo(230);const r=rect($('#carteP')),k=r.width/1932;Fx.eclat(r.left+x*k,r.top+y*k,{n:14,c:COUL.or,vit:5,haut:3,s:9});Bruit.pose()}await finDe(a,400);await dodo(1100)},
+ // le héros tourne les talons… puis détale hors de l'arène et laisse une carte derrière lui
+ async fuir(x){if($('#sorts'))$('#sorts').innerHTML='';if(S.combat?.atb||B&&arene.classList.contains('atb')){incarner(x.j);heroA(x.j).classList.remove('garde','choisit')}else{$('.deB')?.remove();$('.fuirB')?.remove();if(!$('#deA .de3d'))$('#deA').innerHTML=cube(true)}
+  visageCombat('peur');Bruit.o(700,1100,.12,.2,'square');await finDe(BB.mouvement(osc('#moi'),[{transform:'none'},{transform:'translateY(-7%)',offset:.4},{transform:'none'}],320),320);await dodo(200)},
+ async evasion(x){if(!arene.hidden){if(arene.classList.contains('atb'))incarner(x.j);visageCombat('peur');const o=osc('#moi');$('#arme')&&($('#arme').hidden=true);for(let i=0;i<5;i++)setTimeout(()=>Bruit.pas(i),i*110*VITESSE);
+   await finDe(BB.mouvement(o,[{transform:'none'},{transform:'none',offset:.1},{transform:'scaleX(-1)',offset:.1},{transform:'translate(-60%,-7%) scaleX(-1)',offset:.35},{transform:'translate(-130%,0) scaleX(-1)',offset:.58},{transform:'translate(-210%,-7%) scaleX(-1)',offset:.8},{transform:'translate(-300%,0) scaleX(-1)'}],620,{fill:'forwards'}),620);await fermerArene();if(x.j===S.actif)majCoeurs(S.joueurs[x.j].coeurs);await dodo(150)}
+  if(x.id){sentir(x.j,'fache');Bruit.carte();await montrer(`<div class="gc vole">${carte(x.id)}</div>`,'piegeA',2600)}},
  async bloque(){sentir(S.actif,'fache');Bruit.rate();pionDe(S.actif).animate([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260,iterations:2});await dodo(600)},
  async aller(x,av){$('#cases').innerHTML='';const p=pionDe(x.j),c=$('.corps',p);p.style.zIndex=9000;let i=0,ici=av.joueurs[x.j].case,av0=CASES[ici];c.animate([{transform:'none'},{transform:'scale(1.08,.9)'},{transform:'none'}],{duration:220*VITESSE,easing:BB.doux});await dodo(220);p.classList.add('marche');const n=x.chemin.length,t=n>8?260:510;
   for(const k of x.chemin){suivrePas(x.j,k);const[a,b]=CASES[k];if(PONT[ici]===k){const h=[910,1366];glisser(p,av0,h,t,'ease-out');Bruit.pas(i);await dodo(t);glisser(p,h,CASES[k],t,'ease-in')}else glisser(p,av0,CASES[k],t,'linear');av0=CASES[k];ici=k;c.animate([{transform:'none',easing:BB.sortir},{transform:'translateY(-42%) scale(1.04,1.05)',offset:.48,easing:BB.lancer},{transform:'scale(1.09,.9)',offset:.9,easing:BB.poser},{transform:'none'}],{duration:t*VITESSE});await dodo(t);Bruit.pas(i++);
@@ -2572,7 +2591,7 @@ function atbMenu(){const m=$('.menuA'),b=B;if(!m||!b)return;b.file=b.file.filter
  if(b.don!=null&&pret){m.innerHTML=`${nom}<div class="listeA">${copains(b.sel,J.inv[b.don]).map(k=>`<button class="vign nomme${b.j[k].ko?' aBas':''}" data-a="atbDon:${b.don}:${k}" aria-label="${h(S.joueurs[k].nom)}"><img class="copain" src="${Visages.tete(S.joueurs[k])||I('tete_'+S.joueurs[k].fig)}" alt=""><u>${h(S.joueurs[k].nom)}</u></button>`).join('')}</div><button class="rond" data-a="atbListe:don" aria-label="Retour">${IC.retour}</button>`;return}
  if(b.liste&&pret){const g={};J.inv.forEach((o,i)=>{if(LISTES[b.liste](o))(g[o.id]=g[o.id]||{i,n:0}).n++});
   m.innerHTML=`${nom}<div class="listeA">${Object.entries(g).sort((p,q)=>b.liste==='don'?(RANG[def(p[0]).cat]??3)-(RANG[def(q[0]).cat]??3):0).map(([id,x])=>vign(id,`<u>${h(def(id).nom.replace(/^Sort (de |du |d')/,''))}</u>${x.n>1?`<i>${x.n}</i>`:''}`,'nomme',`data-a="${b.liste==='don'?'atbDon':'atb:'+b.liste}:${x.i}"`)).join('')}</div><button class="rond" data-a="atbListe:" aria-label="Retour">${IC.retour}</button>`;return}
- m.innerHTML=nom+[['attaque','Attaque',poing],['defense','Défense',ecu],['magie','Magie',etoile],['objet','Objet',`<img src="${I('c_potion')}" alt="">`],...(b.n>1?[['don','Donner',IC.don]]:[])].map(([k,t,i])=>`<button class="btn" data-a="${LISTES[k]?'atbListe':'atb'}:${k}" ${pret&&(!LISTES[k]||J.inv.some(LISTES[k]))?'':'disabled'}>${i}${t}</button>`).join('')}
+ m.innerHTML=nom+[['attaque','Attaque',poing],['defense','Défense',ecu],['magie','Magie',etoile],['objet','Objet',`<img src="${I('c_potion')}" alt="">`],...(b.n>1?[['don','Donner',IC.don]]:[]),['fuir','Fuir',IC.fuir]].map(([k,t,i])=>`<button class="btn" data-a="${k==='fuir'?k:(LISTES[k]?'atbListe':'atb')+':'+k}" ${pret&&(!LISTES[k]||J.inv.some(LISTES[k]))?'':'disabled'}>${i}${t}</button>`).join('')}
 function atbMaj(){const x=S.combat.atb;for(const i of B.eq){armer(i);B.j[i].pv=Math.max(0,pvDe(S.joueurs[i],ct));heroA(i).classList.toggle('garde',!!x.garde?.[i])}
  B.pvE=x.pv;$('#lui').classList.toggle('charme',!!x.charme);atbJauges();setTimeout(atbMenu)}
 actions.atbSel=i=>{if(!B||occupe||!B.file.includes(+i))return;Bruit.clic();B.sel=+i;B.liste=null;B.don=null;atbMenu();atbJauges()};
@@ -2581,6 +2600,7 @@ actions.atbListe=k=>{if(!B||occupe||B.sel==null)return;Bruit.clic();B.liste=k||n
 actions.atbDon=(i,a)=>{if(!B||occupe||B.sel==null||!(B.j[B.sel].th>=1)||!S.combat)return;const C=copains(B.sel,S.joueurs[B.sel].inv[i]);if(a==null&&C.length>1){Bruit.clic();B.don=+i;return atbMenu()}
  const j=B.sel;B.liste=B.don=null;jouer({t:'atb',j,k:'don',i:+i,a:a!=null?+a:C[0]});atbMenu()};
 actions.atb=(k,i)=>{if(!B||occupe||B.sel==null||!(B.j[B.sel].th>=1)||!S.combat)return;B.liste=null;jouer({t:'atb',j:B.sel,k,i:i!=null?+i:null});atbMenu()};
+actions.fuir=()=>{if(occupe||!S.combat||S.combat.appel)return;if(!S.combat.atb)return jouer({t:'fuir'});if(!B||B.sel==null||!(B.j[B.sel].th>=1))return;const j=B.sel;B.liste=B.don=null;jouer({t:'fuir',j});atbMenu()};
 // --- méga monstre : demander l'aide des coéquipiers ---
 function appelVue(){const a=ui.appel,id=S.combat.id;if(!a||a.id!==id||a.tour!==S.tour)ui.appel={id,tour:S.tour,r:null};const r=ui.appel.r,o=S.actif,duo=(n,y)=>`<div class="duo"><button class="btn grand" data-a="${n}:1${y}">Oui</button><button class="btn grand clair" data-a="${n}:0${y}">Non</button></div>`;
  return`<div class="voile appelV"><div class="appelF">${!r?`<div class="appelQ"><img src="${Visages.fig(S.joueurs[o],'fache')}" alt=""><div><p>Il te faudra toute l'équipe pour le vaincre.<br>Souhaites-tu demander l'aide de tes coéquipiers&nbsp;?</p>${duo('appel','')}</div></div>`
