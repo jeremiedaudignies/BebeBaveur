@@ -440,7 +440,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .fuiteQ{background:var(--nuit);border:3px solid var(--trait);border-radius:22px;padding:30px 38px;max-width:760px;text-align:center;display:grid;gap:24px}.fuiteQ p{font-size:30px;line-height:1.35}.fuiteQ b{color:#ffe08a;display:inline-block;margin-top:10px}.fuiteQ .duo{justify-content:center}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='5.3';
+const VERSION='5.4';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1441,7 +1441,10 @@ actions.maj = async () => {
 const debloquer=()=>{Musique.debloquer();Bruit.reveil();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){Bruit.reveil();if(Musique.pret)try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}});
 actions.reprendre=async()=>{debloquer();majPartie();if(S){Visages.donner(S.joueurs);await Visages.habiller(S.joueurs)}if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase==='jeu'&&!S.combat)Pitre.tour();if(S.phase==='jeu'&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
-actions.preparer=()=>{debloquer();prep=prep||mem.get('prep')||{scenario:'s1',joueurs:Visages.famille.length>1&&Object.keys(Histoire.roles).length?FAMILLE.filter(r=>Histoire.roles[r]).map((r,i)=>({nom:NOMSH[r],fig:FIGS[i]})):[{nom:'Joueur 1',fig:'f3'},{nom:'Joueur 2',fig:'f2'}]};if(!ct.scenarios[prep.scenario])prep.scenario='s1';preparation();rhabiller()};
+actions.preparer=()=>{debloquer();prep=prep||mem.get('prep')||{scenario:'s1',joueurs:[{nom:'Joueur 1',fig:'f3'},{nom:'Joueur 2',fig:'f2'}]};if(!ct.scenarios[prep.scenario])prep.scenario='s1';reunir();preparation();rhabiller()};
+// une nouvelle partie réunit toute la famille ; les invités gardent leur place, les « Joueur 2 » laissent la leur
+const reunir=()=>{const R=FAMILLE.filter(r=>Histoire.roles[r]&&Visages.pour(NOMSH[r]));if(!R.length)return;const F=mem.get('famille')||{},qui=j=>R.find(r=>Visages.pour(j.nom)===Visages.pour(NOMSH[r])),l=prep.joueurs.filter((j,i,t)=>!/^Joueur \d$/.test(j.nom)&&(!qui(j)||t.findIndex(x=>qui(x)===qui(j))===i));
+ for(const r of R)if(l.length<4&&!l.some(j=>qui(j)===r)){const libre=f=>f&&!l.some(j=>j.fig===f);l.push({nom:NOMSH[r],fig:[F[r]?.fig,...FIGS].find(libre)})}const o=j=>{const n=R.indexOf(qui(j));return n<0?9:n};prep.joueurs=l.sort((a,b)=>o(a)-o(b))};
 // les visages prêts après coup remplacent l'image sans redessiner l'écran
 const rhabiller=async()=>{const m=()=>document.querySelectorAll('.prep .fig img').forEach((e,i)=>{if(prep.joueurs[i]){const u=Visages.fig(prep.joueurs[i],'souriant');if(e.getAttribute('src')!==u)e.src=u}}),l=prep.joueurs.slice();m();await Visages.habiller(l,['souriant']);m();await Visages.habiller(l)};
 function preparation(){Visages.donner(prep.joueurs);mem.set('prep',prep);document.body.className='accueil';
@@ -3184,10 +3187,11 @@ const Histoire={
   return{S,R}},
  async charger(){await chargerPerso();Levres.pret={};let t=null;try{t=await Coffre.tx('histoire','readonly',s=>s.get('texte'))}catch(e){}t=t||(typeof HISTOIRE_ESSAI==='string'?HISTOIRE_ESSAI:null);if(t){const r=this.lire(t);this.scenes=r.S;this.roles=r.R}else{this.scenes=null;this.roles={}}
   try{const p=await Coffre.tx('histoire','readonly',s=>s.get('peinture'));if(p)this.peinture=URL.createObjectURL(new Blob([p]));else if(typeof PEINTURE_ESSAI==='string')this.peinture=PEINTURE_ESSAI}catch(e){}},
- // qui joue qui : d'après les prénoms, puis dans l'ordre pour les noms inconnus. Les absents restent dans la scène, avec leur dernier visage connu.
+ // qui joue qui : d'après les prénoms. Les absents restent dans la scène, avec leur dernier visage connu.
  distribuer(){const D={},pris=new Set(),F=mem.get('famille')||{};
   for(const r of FAMILLE){const i=S.joueurs.findIndex((j,i)=>!pris.has(i)&&(this.roles[r]||[r]).some(n=>sansAccent(j.nom).includes(n)));if(i>=0){D[r]=S.joueurs[i];pris.add(i);F[r]={nom:D[r].nom,fig:D[r].fig,visage:D[r].visage||null}}}
-  S.joueurs.forEach((j,i)=>{if(!pris.has(i)){const r=FAMILLE.find(r=>!D[r]);if(r)D[r]=j}});Visages.donner(Object.values(D));
+  // un membre de la famille retiré de la partie garde son rôle dans l'histoire ; un invité n'en prend pas
+  Visages.donner(Object.values(D));
   const figs=new Set(Object.values(D).map(j=>j.fig));for(const r of FAMILLE)if(!D[r]){const a=F[r]||{},f=a.fig&&!figs.has(a.fig)?a.fig:FIGS.find(x=>!figs.has(x))||'f1';figs.add(f);D[r]={nom:a.nom||NOMSH[r],visage:a.visage||Visages.pour(NOMSH[r]),fig:f}}
   mem.set('famille',F);return D},
  vue:k=>(mem.get('scenes')||[]).includes(k),
