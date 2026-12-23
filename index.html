@@ -63,7 +63,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
 .bulle{position:fixed;z-index:58;width:320px;transform:translate(-50%,-50%);animation:boum .7s both}.bulle b{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;color:var(--rouge);rotate:-8deg}.entaille{position:fixed;z-index:57;width:520px;height:520px;transform:translate(-50%,-50%);animation:entaille .34s both}.entaille path{fill:#fff;filter:drop-shadow(0 0 16px #7fd6ff)}.eclair{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none}.eclair path{fill:none;stroke:#fff;stroke-width:5;filter:drop-shadow(0 0 12px #7fc0ff)}.jete{position:fixed;z-index:58;width:130px;transform:translate(-50%,-50%)}
 /* calques */
 .calque{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(6,10,24,.76);animation:entre .2s;overflow:hidden}.calque>*{grid-area:1/1}.calque.leger{background:rgba(6,10,24,.42)}.calque.piegeA{background:rgba(100,6,20,.72)}.calque.feuA{background:radial-gradient(rgba(255,160,40,.9),rgba(120,20,0,.85))}.calque.sortie{opacity:0;transition:opacity .22s}.rayons{position:absolute;left:50%;top:50%;margin:-1088px;width:2176px;height:2176px;background:repeating-conic-gradient(rgba(255,214,90,.4) 0 9deg,transparent 9deg 18deg);animation:tourne 20s linear infinite;border-radius:50%}
-.coffre{width:min(537.6px,calc(var(--vh)*40));align-self:end;margin-bottom:calc(var(--vh)*3);z-index:1;animation:coffre .5s}.couv{transform-origin:60px 40px;}.ouvre .couv{animation:couv .22s both}.jaillit{z-index:2;margin-bottom:calc(var(--vh)*17);opacity:0}.ouvre .jaillit{opacity:1;animation:jaillit .6s both}.halo{width:760px;height:760px;align-self:end;margin-bottom:-190px;border-radius:50%;background:radial-gradient(rgba(255,226,122,.95),rgba(255,160,40,.45) 40%,transparent 68%);animation:halo var(--t) ease-in both}.tresor .rayons{animation:tourne 20s linear infinite,parait var(--t) ease-in both}.surgit{animation:surgit .45s}.tombe{animation:tombe .5s}.vole{animation:envole 3s both}.arrive{animation:arrive .55s}.trophA,.auTour{position:relative;z-index:1;display:flex;align-items:center;gap:51.2px;animation:surgit .45s}.trophA>img{height:calc(var(--vh)*58)}.trophA .gc{width:calc(var(--vh)*45)}.auTour{flex-direction:column;gap:0}.auTour img{height:calc(var(--vh)*44);margin-bottom:calc(var(--vh)*-2);filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.coffre{width:min(537.6px,calc(var(--vh)*40));align-self:end;margin-bottom:calc(var(--vh)*3);z-index:1;animation:coffre .5s}.jaillit{z-index:2;margin-bottom:calc(var(--vh)*17);opacity:0}.ouvre .jaillit{opacity:1;animation:jaillit .6s both}.halo{width:760px;height:760px;align-self:end;margin-bottom:-190px;border-radius:50%;background:radial-gradient(rgba(255,226,122,.95),rgba(255,160,40,.45) 40%,transparent 68%);animation:halo var(--t) ease-in both}.tresor .rayons{animation:tourne 20s linear infinite,parait var(--t) ease-in both}.surgit{animation:surgit .45s}.tombe{animation:tombe .5s}.vole{animation:envole 3s both}.arrive{animation:arrive .55s}.trophA,.auTour{position:relative;z-index:1;display:flex;align-items:center;gap:51.2px;animation:surgit .45s}.trophA>img{height:calc(var(--vh)*58)}.trophA .gc{width:calc(var(--vh)*45)}.auTour{flex-direction:column;gap:0}.auTour img{height:calc(var(--vh)*44);margin-bottom:calc(var(--vh)*-2);filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 /* atelier */
 .ate{display:grid;grid-template:auto minmax(0,1fr)/minmax(330px,1fr) minmax(430px,1.300fr);gap:14px;padding:calc(14px) 18px 18px;background:linear-gradient(#1b3260,var(--nuit))}.ate header{grid-column:1/-1;display:flex;gap:14px;align-items:center}.ate header .rond{margin-left:auto}.tri{gap:0;border:2px solid var(--trait);border-radius:13px;overflow:hidden}.tri button{min-height:46px;padding:0 1.100em;font-weight:600}.tri .on{background:var(--or);color:var(--encre)}
 .liste,.edition{overflow:auto;min-height:0;padding:5px 8px 10px 5px}.lsc{display:grid;gap:10px}.deux{display:grid;grid-template-columns:minmax(200px,290px) 1fr;gap:18px}.apercu{display:grid;gap:12px;align-content:start}.form{display:grid;gap:10px;align-content:start;min-width:0}.eff{display:flex;gap:7px;align-items:center}.champ.v{width:78px;flex:none}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.num{display:flex;align-items:center;gap:8px;justify-content:space-between}.num .champ{width:84px}.lab{font-weight:600;margin-top:4px}.puces{display:flex;flex-wrap:wrap;gap:7px}.puces button{min-height:42px;padding:0 .9em;border-radius:10px;border:2px solid #45608f;font-size:15px;font-weight:600}.puces .on{background:var(--or);color:var(--encre)}
@@ -198,20 +198,9 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}.ic{width:1.
   z-index: -1;
   background: radial-gradient(ellipse, #000a, transparent 70%);
 }
-.bbCoffre .coffre svg,
-.bbGain .sac svg {
-  position: relative;
-}
 .bbCoffre .coffre,
 .bbGain .sac {
   isolation: isolate;
-}
-.bbCoffre .coffre svg > path:nth-of-type(1) {
-  fill: url(#bbBois);
-}
-.bbCoffre .coffre svg > path:nth-of-type(3),
-.bbCoffre .couv path:nth-child(2) {
-  fill: url(#bbLaiton);
 }
 .bbGain .sac svg > path:first-of-type {
   fill: url(#bbCuir);
@@ -488,9 +477,14 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .sonsT .tien{white-space:nowrap}
 
 .varM{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.varM span{display:inline-flex;align-items:center;gap:7px;background:rgba(109,134,184,.25);border-radius:10px;padding:4px 4px 4px 11px;font-size:16px;color:#fff}.varM span b{color:#ffe08a}.varM span button{width:32px;height:32px;display:grid;place-items:center;color:#cdd9f2}.varM span .ic{width:16px;height:16px}.varM .champ{width:auto;flex:0 1 170px;min-height:40px;font-size:16px}
+
+.bbCoffre .coffre{width:min(640px,calc(var(--vh)*56));aspect-ratio:694/524;margin-bottom:calc(var(--vh)*2.4)}.bbCoffre .jaillit{margin-bottom:calc(var(--vh)*22)}.coffre img{position:absolute;display:block}.coffre:before{inset:80% -4% -3%!important}.cof-ferme{inset:0;width:100%;height:100%}.cof-ouvert{left:1.6%;bottom:0;width:101.6%;visibility:hidden;transform-origin:50% 100%}.ouvre .cof-ferme{visibility:hidden}.ouvre .cof-ouvert{visibility:visible;animation:cofOuvre .36s ease-out}
+@keyframes cofOuvre{from{transform:scale(1.03,.74)}45%{transform:scale(.98,1.06)}75%{transform:scale(1.01,.98)}}
+/* un nom long rétrécit au lieu de passer sur deux lignes */
+.rouleau{container-type:inline-size;aspect-ratio:6.73}.rouleau span{white-space:nowrap;line-height:1;font-size:min(1em,calc(172cqw/var(--n)))}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.6';
+const VERSION='7.7';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1603,7 +1597,7 @@ function carte(id,o){const c=o||def(id);if(!c)return'';return c.type==='monstre'
 const texteDe=c=>{const t=n=>c.effets?.some(e=>e.t===n),f=t('attaque')||t('allie')||t('carapace')?10:t('defense')?8:0;if(!ct.avance)return c.texte;if(!f&&!t('sort'))return c.texte.replace(/Rend (\d+) cœurs?( de vie)?/,(_,v)=>`Rend ${Math.min(100,v*20)} % de la vie perdue`).replace(/perds (\d+) cœurs?/,(_,v)=>`perds ${v*10} % de ta vie`).replace(/tous tes cœurs/,'toute ta vie').replace(/tes cœurs/,'ta vie').replace(/^Cœurs au max/,'Vie au max');if(t('sort'))return c.texte.replace(/\+(\d+) points? d'attaque/,(_,v)=>`Magie × ${(1+.4*v).toLocaleString('fr')}`);return f?c.texte.replace(/\+(\d+)/g,(_,v)=>'+'+v*f):c.texte};
 const trophee=k=>gabarit(I('t_'+k),I('cadre_trophee'),TROPHEES[k].nom,`<b>3 ${pvic}</b><span>${TROPHEES[k].texte}</span>`,'tro');
 const vign=(id,extra='',cl='',att='')=>`<button class="vign ${cl}" ${att} aria-label="${h(def(id)?.nom)}"><img src="${image(id)}" alt="">${extra}</button>`;
-const rouleau=(t,c='')=>`<div class="rouleau ${c}"><span>${h(t)}</span></div>`;
+const rouleau=(t,c='')=>`<div class="rouleau ${c}"><span style="--n:${t.length}">${h(t)}</span></div>`;
 // --- actions ---
 const actions={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;Bruit.reveil();const[n,...p]=b.dataset.a.split(':');actions[n]?.(...p)});
@@ -2062,8 +2056,9 @@ async function riposter(m) {
 }
 const jingle=(k,b)=>{if(!Musique.jingle(k))Bruit[b]()};
 async function montrer(html,cl,ms){const d=document.createElement('div');d.className='calque '+cl;d.innerHTML=html;document.body.append(d);await dodo(ms);d.classList.add('sortie');await dodo(230);d.remove()}
-const COFFRE =
-  '<svg viewBox="0 0 120 92"><defs><linearGradient id="bbBois" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c98546"/><stop offset="33%" stop-color="#975026"/><stop offset="67%" stop-color="#693217"/><stop offset="100%" stop-color="#442116"/></linearGradient><linearGradient id="bbLaiton" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff3b6"/><stop offset="33%" stop-color="#f9c95b"/><stop offset="67%" stop-color="#b87728"/><stop offset="100%" stop-color="#fed170"/></linearGradient></defs><g class="dedans"><path d="M11 44V12H109V44z" fill="#2a1408" stroke="#2a1408" stroke-width="4"/><path d="M13 44Q22 24 36 28Q46 14 60 22Q74 13 85 27Q99 24 107 44z" fill="#ffc94a" stroke="#6a3c06" stroke-width="2"/><g fill="#ffe27a" stroke="#b06a10" stroke-width="1.500"><circle cx="30" cy="35" r="5"/><circle cx="47" cy="29" r="5"/><circle cx="62" cy="32" r="5"/><circle cx="77" cy="28" r="5"/><circle cx="92" cy="36" r="5"/></g></g><g class="couv"><path d="M8 40Q8 8 38 8H82Q112 8 112 40z" fill="#8a4b20" stroke="#2a1408" stroke-width="4"/><path d="M26 11Q20 20 20 40H34Q34 18 40 9zM94 11Q100 20 100 40H86Q86 18 80 9z" fill="#ffc94a" stroke="#6a3c06" stroke-width="2"/></g><path d="M8 42H112V86H8z" fill="#7a3f1a" stroke="#2a1408" stroke-width="4"/><path d="M8 56H112M8 71H112" stroke="#542a10" stroke-width="3"/><path d="M20 42H34V86H20zM86 42H100V86H86z" fill="#ffc94a" stroke="#6a3c06" stroke-width="2"/><rect x="48" y="36" width="24" height="26" rx="4" fill="#ffe27a" stroke="#6a3c06" stroke-width="3"/><circle cx="60" cy="47" r="4" fill="#2a1408"/><path d="M58 48h4l2 9h-8z" fill="#2a1408"/></svg>';
+const COFFRE = ['ferme', 'ouvert'].map((k) => '<img class="cof-' + k + '" src="' + I('coffre_' + k) + '" alt="">').join('');
+// chargées d'avance : un coffre ordinaire s'ouvre en 0,65 s
+const COFFRE_IMG = ['ferme', 'ouvert'].map((k) => { const i = new Image(); i.src = I('coffre_' + k); i.decode?.().catch(() => {}); return i; });
 const SAC =
   '<svg viewBox="0 0 160 150"><defs><linearGradient id="bbCuir" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d38c48"/><stop offset="33%" stop-color="#a5602c"/><stop offset="67%" stop-color="#7e4024"/><stop offset="100%" stop-color="#4d271b"/></linearGradient></defs><ellipse cx="80" cy="140" rx="62" ry="8" fill="rgba(0,0,0,.4)"/><path d="M52 40Q8 78 14 116 20 142 80 142 140 142 146 116 152 78 108 40z" fill="#9a5a2a" stroke="#2a1408" stroke-width="5" stroke-linejoin="round"/><path d="M30 92Q22 120 44 131 26 104 48 66z" fill="#c07a40"/><path d="M110 60Q136 92 126 126 118 134 104 136 126 104 104 58z" fill="#74401a"/><g fill="#ffc94a" stroke="#6a3c06" stroke-width="2.500"><circle cx="58" cy="24" r="11"/><circle cx="102" cy="24" r="11"/><circle cx="80" cy="18" r="12"/></g><path d="M46 26Q80 42 114 26L108 44Q80 54 52 44z" fill="#b06c34" stroke="#2a1408" stroke-width="5" stroke-linejoin="round"/><path d="M50 45Q80 57 110 45" fill="none" stroke="#ffc94a" stroke-width="6" stroke-linecap="round"/><path d="M104 48Q118 58 112 74M106 48Q126 52 128 66" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="78" cy="98" r="24" fill="#ffc94a" stroke="#6a3c06" stroke-width="3"/><path d="m78 82 4.800 10.600 11.600 1.200-8.700 7.700 2.500 11.300L78 107l-10.200 5.800 2.500-11.300-8.700-7.700 11.600-1.200z" fill="#8a4b10"/></svg>';
 const CHUTE=[{transform:'none'},{transform:'scale(1.05,.93)',offset:.2},{transform:'translate(-60px,30%) rotate(-88deg)'}].map(k=>({transformOrigin:'50% 50%',...k}));
