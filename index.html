@@ -441,7 +441,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .ffC p{white-space:pre-line}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='5.6';
+const VERSION='5.7';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1462,7 +1462,7 @@ document.addEventListener('change',e=>{if(e.target.id==='scen'){prep.scenario=e.
 // ---------- Écran de jeu ----------
 let humeurs={}; // humeur de chaque joueur selon le dernier événement, jusqu'à son tour suivant
 const humeur=j=>humeurs[S.joueurs.indexOf(j)]||(j.coeurs<=3?'fache':'neutre');
-const montrerHumeurs=()=>document.querySelectorAll('[data-v]').forEach(e=>{const j=S.joueurs[e.dataset.v],u=Visages.fig(j,humeur(j));if(e.getAttribute('src')!==u)e.src=u});
+const montrerHumeurs=()=>document.querySelectorAll('[data-v]').forEach(e=>{const j=S.joueurs[e.dataset.v],u=Visages.fig(j,humeur(j));if(e.getAttribute('src')!==u){e.src=u;const d=e.closest('.pitre')&&e.parentNode.querySelector('.deguise');if(d){e.parentNode.classList.remove('neuf');d.outerHTML=Deguise.dessin(j,humeur(j))}}});
 const sentir=(i,h)=>{if(h)humeurs[i]=h;else delete humeurs[i];montrerHumeurs()};
 const portrait=(i,h)=>`<img class="portrait ${Visages.tete(S.joueurs[i],h)?'':'sans'}" data-p="${i}" src="${Visages.tete(S.joueurs[i],h)||I('tete_'+S.joueurs[i].fig)}" alt="">`;
 // ce qu'un objet vient de révéler : faiblesse, résistance, protection
@@ -1512,7 +1512,7 @@ function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenar
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<button data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('');
  const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
  p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
- <section class="actuel"><div class="tete grande"><div class="pitre" style="${Pitre.style(A)}"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="">${Deguise.dessin(J)}</div></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse,J)}</div><div class="cj" id="cj">${vie(J)}</div>
+ <section class="actuel"><div class="tete grande"><div class="pitre" style="${Pitre.style(A)}"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="">${Deguise.dessin(J,humeur(J))}</div></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse,J)}</div><div class="cj" id="cj">${vie(J)}</div>
  <div class="inv">${J.inv.map((o,i)=>{const c=ct.cartes[o.id];return vign(o.id,o.cd?`<i>${o.cd}</i>`:o.u>1||c.cat==='piege'?`<i>${o.u}</i>`:'',(o.u===0?'use ':'')+(c.cat==='piege'?'mal ':'')+([t.arme?.id,t.casque?.id,t.bouclier?.id].includes(o.id)?'eqp':''),`data-a="carte:${A}:${i}"`)}).join('')}</div></section>
  <section class="autres">${S.joueurs.map((j,i)=>i===A?'':`<button class="autre" data-a="voir:${i}"><div class="tete"><img data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div><div><div class="nom"><b>${h(j.nom)}</b>${stats(atouts(j,ct),exp(S,i),'',j)}</div>${vie(j)}</div></button>`).join('')}</section>
  <button class="lance ${pret?'pret':''}" data-a="lancer" ${pret?'':'disabled'} aria-label="Lancer le dé">${face(S.dernier||6)}<span>${S.etape==='aller'?'Choisis ta case':'Lancer'}</span></button>`}
@@ -2902,7 +2902,9 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&'pho
 const Pitre={
  // la tête, avec son chapeau s'il y en a un, remplit le cadre
  HAUTEURS:{hautdeforme:92,fete:122,toque:104,couronne:79,sombrero:81,helice:82,noel:82,cowboy:76,viking:86,melon:82,lapin:122,antennes:101,pirate:70,fleurs:40},
- style(i){const J=S.joueurs[i],a=ATTACHES[J.fig],p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],H=p?FIG_H:460,x=p?TETES[J.fig]:a.h[0],c=Deguise.c?.chapeau,k=p?1.450:.9,bas=p?186:100,l=p?153:122,haut=Math.min(p?3:-2,c?(p?26:a.h[1])-this.HAUTEURS[c]*k-4:99),m=(haut+bas)/2;
+ // demi-largeur des chapeaux
+ LARGEURS:{hautdeforme:76,fete:50,toque:74,couronne:71,sombrero:118,helice:94,noel:100,cowboy:98,viking:98,melon:72,lapin:62,antennes:62,pirate:86,fleurs:66},
+ style(i){const J=S.joueurs[i],a=ATTACHES[J.fig],p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],H=p?FIG_H:460,x=p?TETES[J.fig]:a.h[0],c=Deguise.c?.chapeau,R=p?Deguise.reperes(J,humeur(J)):null,k=p?R.kC:.9,bas=p?(Deguise.c?.cou?216:190):100,l=Math.max(p?156:122,c?2*this.LARGEURS[c]*k+2*Math.abs((p?R.chapeau[0]:x)-x)+6:0),haut=Math.min(p?3:-2,c?(p?R.chapeau[1]:a.h[1])-this.HAUTEURS[c]*k-4:99),m=(haut+bas)/2;
   return`--p:min(${(100*H/l).toFixed(1)}cqw,${(100*H/(bas-haut)).toFixed(1)}cqh);height:var(--p);left:calc(50cqw - var(--p)*${(x/H).toFixed(4)});top:calc(50cqh - var(--p)*${(m/H).toFixed(4)});transform-origin:${(x/a.l*100).toFixed(1)}% ${(m/H*100).toFixed(1)}%`},
  tour(){const i=S.actif,J=S.joueurs[i],l=J.coeurs<=3?['fache']:['souriant','neutre','fache'];Deguise.tirer();sentir(i,l[Math.random()*l.length|0]);panneau();
   const e=$('.actuel .pitre');if(!e)return;e.classList.add('neuf');e.animate([{transform:'none'},{transform:'scale(1.05,.95)',offset:.25},{transform:'scale(.97,1.03)',offset:.55},{transform:'none'}],{duration:620*VITESSE,easing:'ease-in-out'})},
@@ -2949,7 +2951,7 @@ const DEGUISEMENTS={
   bouclee:mir(`<path d="M0-14Q20-22 34-10 52 4 46-12 38-20 34-12" fill="none" stroke="#23160f" stroke-width="13" stroke-linecap="round"/><path d="M0-14Q20-22 34-10 52 4 46-12 38-20 34-12" fill="none" stroke="#a8652e" stroke-width="7" stroke-linecap="round"/>`),
   barbe:`<path d="M-52-34Q-44-18-14-18 0-24 14-18 44-18 52-34 60 34 0 74-60 34-52-34z" fill="#fff" ${_d}/><path d="M-13 0Q0 12 13 0z" fill="#b8323a" ${_d}/><path d="M-32 6Q-26 34-6 52M32 6Q26 34 6 52" fill="none" stroke="#c9d2e2" stroke-width="4" stroke-linecap="round"/>`,
   tresses:mir(`<path d="M0-18Q32-20 46-34 48 0 32 14 L30 62 22 74 14 62 12 20 0 22z" fill="#d9631c" ${_d}/><path d="M13 30L31 26M13 46L31 42" stroke="#23160f" stroke-width="3"/><path d="M13 58h18v8H13z" fill="#ffd04a" ${_d}/>`)+`<path d="M-11 0Q0 10 11 0z" fill="#7a1f28" ${_d}/>`,
-  clown:`<circle cy="-20" r="15" fill="#e3202f" ${_d}/><circle cx="-5" cy="-25" r="4" fill="#fff"/><path d="M-34-2Q0 40 34-2 26 26 0 28-26 26-34-2z" fill="#fff" ${_d}/><path d="M-22 7Q0 30 22 7 14 20 0 21-14 20-22 7z" fill="#e3202f"/>`,
+  clown:`<path d="M-34-2Q0 40 34-2 26 26 0 28-26 26-34-2z" fill="#fff" ${_d}/><path d="M-22 7Q0 30 22 7 14 20 0 21-14 20-22 7z" fill="#e3202f"/>`,
   bec:`<path d="M-34-10Q0-34 34-10 40 4 0 4-40 4-34-10z" fill="#ffb02e" ${_d}/><path d="M-28 3Q0 24 28 3 0 8-28 3z" fill="#e07a10" ${_d}/><circle cx="-8" cy="-14" r="2.500"/><circle cx="8" cy="-14" r="2.500"/>`,
   dents:`<path d="M-22-2Q0 8 22-2 20 12 0 14-20 12-22-2z" fill="#7a1f28" ${_d}/><path d="M-12 1H0V20H-12zM0 1H12V20H0z" fill="#fff" ${_d}/>`,
   langue:`<path d="M-24-4Q0 10 24-4 20 10 0 12-20 10-24-4z" fill="#7a1f28" ${_d}/><path class="langueT" d="M-12 6Q0 12 12 6L13 34Q0 50-13 34z" fill="#ff6a8a" ${_d}/><path d="M0 12V32" stroke="#c23a5a" stroke-width="3" stroke-linecap="round"/>`,
@@ -2969,8 +2971,19 @@ const Deguise={
  t:'',
  // de un à quatre éléments ; la figure change à chaque fois
  tirer(){const n=[1,1,2,2,2,3,3,4][Math.random()*8|0],g=Object.keys(DEGUISEMENTS).sort(()=>Math.random()-.5).slice(0,n);this.c=Object.fromEntries(g.map(k=>{const l=Object.keys(DEGUISEMENTS[k]);return[k,l[Math.random()*l.length|0]]}))},
- dessin(J){const p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],a=ATTACHES[J.fig],x=TETES[J.fig],H=p?FIG_H:460,k=p?1.450:.9,P=p?{chapeau:[x,26],yeux:[x,89],bouche:[x,138],cou:[x,192]}:{chapeau:a.h,yeux:[a.x,a.y],bouche:a.m,cou:a.c};
-  return`<svg class="deguise" viewBox="0 0 ${a.l} ${H}">${['cou','bouche','yeux','chapeau'].map(g=>this.c?.[g]?`<g transform="translate(${P[g]}) scale(${k})"><g class="piece2">${DEGUISEMENTS[g][this.c[g]]}</g></g>`:'').join('')}</svg>`},
+// repères du visage sur la figurine, d'après la vraie position des yeux et de la bouche pour cette mimique
+ reperes(J,h){const cx=TETES[J.fig],p=J.visage?.startsWith('p:');let y=[[166,214],[267,214]],b=[219,335,90,32],t=[216,240],s=TETE_D/432,ox=cx-TETE_D/2,oy=TETE_Y,haut=86,menton=417;
+  if(p){const P=Levres.pts[J.visage.slice(2)];for(let n=0;h&&n<4&&!P?.[h];n++)h=REPLI[h];const q=P?.[h];if(q){b=q;if(q.length>9){y=[[q[4],q[5]],[q[6],q[7]]];t=[q[8],q[9]]}}}
+  else{s=179/520;ox=cx-70;oy=3;y=[[118,250],[288,250]];b=[203,395,130,46];t=[203,340];haut=92;menton=520} // photo prise sur l'iPad : visage cadré sur le gabarit
+  const X=v=>ox+v*s,Y=v=>oy+v*s,ang=Math.atan2(y[1][1]-y[0][1],y[1][0]-y[0][0])*180/Math.PI,ec=Math.hypot(y[1][0]-y[0][0],y[1][1]-y[0][1])*s,my=(y[0][1]+y[1][1])/2,mx=(y[0][0]+y[1][0])/2,lev=b[1]-b[3]/2;
+  return{yeux:[X(mx),Y(my)],ang,kY:ec/42,bouche:[X(b[0]),Y(b[1])],levre:Y(lev),nez:[X(mx+(b[0]-mx)*.66),Y(my+(lev-my)*.66)],kB:Math.max(.8,b[2]*s/46),kP:ec/44,chapeau:[X(t[0]),Y(haut)],kC:t[1]*s/90,cou:[cx,Y(menton)+9]}},
+ // où va chaque pièce : [x, y, échelle, angle]
+ place(J,h,g){const n=this.c[g],R=this.reperes(J,h);if(g==='yeux')return[...R.yeux,R.kY,R.ang];if(g==='chapeau')return[...R.chapeau,R.kC,R.ang*.6];if(g==='cou')return[...R.cou,1.1,0];
+  // moustaches entre le nez et la lèvre ; barbes à la largeur du visage ; dents, langue et sourire à celle de la bouche
+  if(/gauloise|dali|morse|brosse|bouclee/.test(n))return[R.bouche[0],R.levre+6,R.kP,R.ang];if(/barbe|tresses/.test(n))return[...R.bouche,R.kP*.98,R.ang];if(n==='bec')return[R.bouche[0],(R.nez[1]+R.bouche[1])/2+4,R.kP*1.050,R.ang];if(n==='clown')return[R.bouche[0],R.bouche[1]-7*R.kB,R.kB*1.1,R.ang];return[...R.bouche,R.kB,R.ang]},
+ dessin(J,h='neutre'){const p=J.visage&&Visages.url[`${J.visage}|${J.fig}|neutre`],a=ATTACHES[J.fig],H=p?FIG_H:460,F={chapeau:a.h,yeux:[a.x,a.y],bouche:a.m,cou:a.c},f=v=>v.toFixed(2);
+  return`<svg class="deguise" viewBox="0 0 ${a.l} ${H}">${['cou','bouche','yeux','chapeau'].map(g=>{if(!this.c?.[g])return'';const[x,y,k,r]=p?this.place(J,h,g):[...F[g],.9,0];let nez='';if(this.c[g]==='clown'){const R=p?this.reperes(J,h):{nez:[x,y-18],kP:.9};nez=`<g transform="translate(${f(R.nez[0])} ${f(R.nez[1])}) scale(${f(R.kP)})"><g class="piece2"><circle r="14" fill="#e3202f" ${_d}/><circle cx="-5" cy="-5" r="4" fill="#fff"/></g></g>`}
+   return`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(r)}) scale(${f(k)})"><g class="piece2">${DEGUISEMENTS[g][this.c[g]]}</g></g>${nez}`}).join('')}</svg>`},
 };
 // ---------- Générique : 100 phrases tirées des statistiques de la partie ----------
 // [statistique, seuil, phrase] ; seuil positif : le joueur qui en a le plus ; 0 : un joueur qui n'en a aucun ; '-' : celui qui en a le moins (à plusieurs)
@@ -3246,7 +3259,10 @@ const Histoire={
   let fin=false,i=0,k=0;const t0=this.h();this.suite=()=>fin=true;const V=VOIXH[r]||VOIXH.enfant1,neige=Q.includes('neige');
   while(i<t.length&&!fin&&!this.saut){await this.p(8);if(this.enPause)continue;const e=this.h()-t0;let n=i;while(n<t.length&&T[n]<=e)n++;if(n===i)continue;const c=t.slice(i,n);i=n;A.textContent=t.slice(0,i);Z.textContent=t.slice(i);const u=[...c].reverse().find(l=>/[\p{L}\d]/u.test(l)),f=u?Levres.forme(u):'-';B.dire(f,e);if(neige)Neige.vise={a:1,o:.8,i:.55,m:.05,'-':0}[f];
    if(u&&k++%2===0){const f=V[0]*(1+((u.codePointAt(0)*7)%9-4)*.022)*(cri?1.12:1);Bruit.o(f,f*.97,.055,V[2]*(cri?1.6:1),V[1])}}
-  A.textContent=t;Z.textContent='';w.classList.add('fini');B.finir();Neige.vise=0;if(this.saut)return;
+  A.textContent=t;Z.textContent='';B.dire('-',1e9);Neige.vise=0;
+  // ce qui est posé sur la réplique a lieu avant de pouvoir passer à la suivante
+  if(!this.o?.studio&&x.fin>this.h()-t0)await this.p(x.fin-(this.h()-t0)+120);
+  w.classList.add('fini');B.finir();if(this.saut)return;
   // suite automatique, ou un toucher
   const auto=x.suite??(this.o?.studio?.8:null);if(auto!=null){fin=false;const dit=this.h()-t0;await this.p(Math.max(auto*1000,(x.fin||0)-dit+200),()=>fin)}else await new Promise(r=>this.suite=r);
   if(this.saut)return;Bruit.o(880,1180,.06,.12,'square');this.suite=null},
