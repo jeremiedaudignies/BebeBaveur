@@ -68,10 +68,10 @@ function lire(t){const o={tete:[],scenes:[]};let c=null;R={};noms={};let n=0;for
   if(l.startsWith('//')){c.l.push({com:l,k:[]});continue}
   if(l[0]==='+'){const x=c.l[c.l.length-1];if(!x)continue;if(m=l.match(/^\+\s*([\d.]+)\s+@(\S+)\s*(.*)$/))x.k.push({s:+m[1],c:m[2],a:m[3]});else if(m=l.match(/^\+\s*(duree|suite)\s+([\d.]+)/))x[m[1]]=+m[2];continue}
   if(l[0]==='@'){m=l.match(/^@(\S+)\s*(.*)$/);c.l.push({c:m[1],a:m[2],k:[]});continue}
-  if(m=l.match(/^([^:(]+?)\s*(?:\((\w+)\))?\s*:\s*(.+)$/))c.l.push({q:m[1].split('+').map(x=>x.trim()),h:m[2]||'',t:m[3],k:[]})}
+  if(m=l.match(/^([^:(]+?)\s*(?:\((\w+)\))?\s*:\s*(.+)$/))c.l.push({q:m[1].split('+').map(x=>x.trim()),h:m[2]||'',t:m[3].replace(/\s*\\n\s*/g,'\n'),k:[]})}
  return o}
 const nb=x=>String(Math.round(x*100)/100);
-function ecrire(o){const L=[...o.tete];for(const s of o.scenes){L.push('',`# ${s.id} | ${s.decor}`);for(const x of s.l){L.push(x.com||(x.t!=null?`${x.q.join('+')}${x.h?` (${x.h})`:''} : ${x.t.replace(/\s*\n\s*/g,' ').trim()||'…'}`:`@${x.c}${x.a?' '+x.a:''}`));if(x.duree)L.push('+ duree '+nb(x.duree));if(x.suite!=null)L.push('+ suite '+nb(x.suite));for(const c of x.k.slice().sort((a,b)=>a.s-b.s))L.push(`+ ${nb(c.s)} @${c.c}${c.a?' '+c.a:''}`)}}return L.join('\n')+'\n'}
+function ecrire(o){const L=[...o.tete];for(const s of o.scenes){L.push('',`# ${s.id} | ${s.decor}`);for(const x of s.l){L.push(x.com||(x.t!=null?`${x.q.join('+')}${x.h?` (${x.h})`:''} : ${x.t.trim().replace(/\s*\n\s*/g,'\\n')||'…'}`:`@${x.c}${x.a?' '+x.a:''}`));if(x.duree)L.push('+ duree '+nb(x.duree));if(x.suite!=null)L.push('+ suite '+nb(x.suite));for(const c of x.k.slice().sort((a,b)=>a.s-b.s))L.push(`+ ${nb(c.s)} @${c.c}${c.a?' '+c.a:''}`)}}return L.join('\n')+'\n'}
 const role=n=>{const x=sa(n);return x==='mamamouth'?'maman2':R[x]||x},nomDe=r=>noms[r]?.nom||{neige:'Neige',bebe:'Bébé',papamouth:'Papamouth',maman2:'Mamamouth',tous:'Tous'}[r]||r,cleDe=r=>noms[r]?.cle||r;
 const FAM=()=>['papa','maman','enfant1','enfant2'].filter(r=>noms[r]),sc=()=>D.scenes.find(s=>s.id===k),mots=a=>a.split('|')[0].split(/\s+/).filter(Boolean);
 const obj=s=>s&&sc()?(s.c==null?sc().l[s.i]:sc().l[s.i]?.k[s.c]):null;

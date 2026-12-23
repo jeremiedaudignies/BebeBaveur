@@ -438,9 +438,10 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .neigeC[data-k=doudou]{height:88%;bottom:-3%}
 .ac.plante{clip-path:inset(-1200px -400px 6px -400px)}.ac.plante .co{transform-origin:50% 50%}.motte{position:absolute;left:50%;bottom:-6px;width:150px;translate:-50% 0;z-index:3;pointer-events:none}.d-foret .scD{background-position:50% 100%}.detoure{border-radius:0}
 .fuiteQ{background:var(--nuit);border:3px solid var(--trait);border-radius:22px;padding:30px 38px;max-width:760px;text-align:center;display:grid;gap:24px}.fuiteQ p{font-size:30px;line-height:1.35}.fuiteQ b{color:#ffe08a;display:inline-block;margin-top:10px}.fuiteQ .duo{justify-content:center}
+.ffC p{white-space:pre-line}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='5.4';
+const VERSION='5.5';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -3183,7 +3184,7 @@ const Histoire={
    if(m=l.match(/^#\s*(\w+)\s*\|\s*(\w+)/)){c=S[m[1]]={decor:m[2],l:[]};continue}if(!c)continue;
    if(l[0]==='+'){const x=c.l[c.l.length-1];if(!x)continue;if(m=l.match(/^\+\s*([\d.]+)\s+@(\S+)\s*(.*)$/))(x.k=x.k||[]).push({s:+m[1],c:m[2],p:m[3].split(/\s+/).filter(Boolean).map(ro),brut:m[3].trim()});else if(m=l.match(/^\+\s*(duree|suite)\s+([\d.]+)/))x[m[1]]=+m[2];continue}
    if(l[0]==='@'){const[a,...p]=l.slice(1).split(/\s+/);c.l.push({c:a,p:p.map(ro),brut:l.slice(a.length+1).trim()});continue}
-   if(m=l.match(/^([^:(]+?)\s*(?:\((\w+)\))?\s*:\s*(.+)$/)){const q=m[1].split('+').map(x=>({mamamouth:'maman2',bebe:'bebe'}[sansAccent(x)]||ro(sansAccent(x))));c.l.push({q,h:HUM[m[2]]||null,t:m[3]})}}
+   if(m=l.match(/^([^:(]+?)\s*(?:\((\w+)\))?\s*:\s*(.+)$/)){const q=m[1].split('+').map(x=>({mamamouth:'maman2',bebe:'bebe'}[sansAccent(x)]||ro(sansAccent(x))));c.l.push({q,h:HUM[m[2]]||null,t:m[3].replace(/\s*\\n\s*/g,'\n')})}}
   return{S,R}},
  async charger(){await chargerPerso();Levres.pret={};let t=null;try{t=await Coffre.tx('histoire','readonly',s=>s.get('texte'))}catch(e){}t=t||(typeof HISTOIRE_ESSAI==='string'?HISTOIRE_ESSAI:null);if(t){const r=this.lire(t);this.scenes=r.S;this.roles=r.R}else{this.scenes=null;this.roles={}}
   try{const p=await Coffre.tx('histoire','readonly',s=>s.get('peinture'));if(p)this.peinture=URL.createObjectURL(new Blob([p]));else if(typeof PEINTURE_ESSAI==='string')this.peinture=PEINTURE_ESSAI}catch(e){}},
@@ -3227,13 +3228,13 @@ const Histoire={
  face(r,h){if(this.noir)return'<div class="yeuxNoir"><i></i><i></i></div>';if(r==='neige')return'<canvas class="neigeT" width="370" height="320"></canvas>';if(r==='tous')return FAMILLE.map(q=>this.face(q,h)).join('');
   if(FAMILLE.includes(r)){const j=this.D[r],v=Visages.tete(j,h);return`<div class="ffV"><img src="${v||I('tete_'+j.fig)}" alt=""><canvas data-p="${r}" width="1" height="1"></canvas></div>`}return`<img class="mon ${MIROIR.has(r)?'':'mir'}" src="${this.srcM&&this.monstre===({maman2:'maman'}[r]||r)?this.srcM:sprite({maman2:'maman'}[r]||r)}" alt="">`},
  // rythme naturel : instant d'apparition de chaque lettre, en ms
- rythme(t,duree){const cri=this.crie(t),T=[0];for(let i=0;i<t.length;i++)T.push(T[i]+(/[.!?…]/.test(t[i])&&t[i+1]===' '?250:t[i]===','?125:cri?26:48));if(duree){const k=duree*1000/T[t.length];return T.map(x=>x*k)}return T},
+ rythme(t,duree){const cri=this.crie(t),T=[0];for(let i=0;i<t.length;i++)T.push(T[i]+(/[.!?…]/.test(t[i])&&/\s/.test(t[i+1]||'')?250:t[i]===','?125:cri?26:48));if(duree){const k=duree*1000/T[t.length];return T.map(x=>x*k)}return T},
  crie:t=>/[A-ZÀ-Ý]{3}/.test(t)&&t.replace(/[^A-ZÀ-Ý]/g,'').length>t.replace(/[^a-zà-ÿ]/g,'').length,
  async dire(x,fige){const w=$('.ff',this.e),r=x.q[0],Q=r==='tous'?FAMILLE:x.q,t=x.t,cri=this.crie(t);this.parleur?.finir();
   for(const q of Q){if(x.h)this.humeur(q,x.h);const a=this.ac(q);if(a&&!a.classList.contains('inv')&&!this.rapide)BB.mouvement($('.co',a),[{translate:'0 0'},{translate:'0 -6%'},{translate:'0 0'}],220)}
   this.e.querySelectorAll('.ac').forEach(a=>a.classList.toggle('muet',!Q.some(q=>this.ac(q)===a)));
   $('.ffT',w).className='ffT n'+Math.min(4,r==='tous'?4:Q.length);$('.ffT',w).innerHTML=Q.map(q=>this.face(q,x.h||this.hum[q]||'neutre')).join('');
-  $('b',w).textContent=r==='tous'?NOMSH.tous:Q.map(q=>this.D[q]?.nom||NOMSH[q]||q).join(' et ');const p=$('p',w);p.innerHTML='<span></span><span class="reste"></span>';const[A,Z]=p.children;Z.textContent=t;w.hidden=false;w.classList.remove('fini');w.classList.toggle('cri',cri);
+  $('b',w).textContent=r==='tous'?NOMSH.tous:Q.map(q=>this.D[q]?.nom||NOMSH[q]||q).join(' et ');const p=$('p',w);p.innerHTML='<span></span><span class="reste"></span>';const[A,Z]=p.children;Z.textContent=t;w.hidden=false;p.style.fontSize='';for(let z=parseFloat(getComputedStyle(p).fontSize);z>18&&p.offsetTop-w.clientTop+p.offsetHeight>w.clientHeight-10;z-=1)p.style.fontSize=z-1+'px';w.classList.remove('fini');w.classList.toggle('cri',cri);
   const T=this.rythme(t,x.duree);
   if(this.rapide){this.ouverte=true;const n=fige==null?t.length:Math.min(t.length,T.filter(z=>z<=fige*1000).length);A.textContent=t.slice(0,n);Z.textContent=t.slice(n);w.classList.toggle('fini',n===t.length);return}
   if(!this.ouverte){this.ouverte=true;BB.mouvement(w,[{transform:'scale(.9,.1)',opacity:0},{transform:'none',opacity:1}],150)}if(cri)secousse(w,.8);
