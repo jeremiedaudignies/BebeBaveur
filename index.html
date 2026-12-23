@@ -472,9 +472,14 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .objE{display:flex;gap:14px;align-items:center;text-align:left;padding:10px;border-radius:16px;background:rgba(6,14,34,.55);border:3px solid #3a5088;color:#fff}.objE img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex:none}.objE b{display:block;font-size:20px;line-height:1.15;margin-bottom:4px}.objE span{display:flex;align-items:center;gap:7px;font-size:17px;line-height:1.3;color:#d5e2fb}.objE .ic{width:20px;height:20px}.objE.on{border-color:#ffe08a;background:linear-gradient(rgba(255,208,74,.24),rgba(255,208,74,.1));box-shadow:0 0 16px rgba(255,192,46,.45)}
 
 .tirS{position:fixed;z-index:57;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}.tirS svg{width:100%;height:100%;display:block;overflow:visible}.tirS.ailes svg{animation:ailes .12s linear infinite alternate}@keyframes ailes{to{transform:scaleY(.82) rotate(3deg)}}.rayonS{position:fixed;left:0;top:0;width:1280px;height:calc(var(--vh)*100);z-index:56;pointer-events:none;overflow:visible;mix-blend-mode:screen}.lueurF{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 34% 58%,rgba(255,150,40,.6),rgba(255,80,10,.22) 45%,transparent 72%);animation:lueurF .13s linear infinite alternate;transition:opacity .35s}.lueurF.part{opacity:0;animation:none}@keyframes lueurF{to{opacity:.72}}.objE:disabled{opacity:.42}
+
+.espaceF{background:#02030a}.etoiles{position:absolute;inset:0;width:100%;height:100%}.planS{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.couche3,.debout3{position:absolute;left:50%;top:100%;transform-origin:0 0;will-change:transform;backface-visibility:hidden}.couche3{width:600px;text-align:center;font:600 47px/1.240 'Fira Sans',sans-serif;color:#ffd83a}.couche3 b{display:block;font:700 54px/1.120 var(--ti);margin-bottom:8px}.couche3 p{margin:0;text-wrap:balance}.titreS{width:980px}.titreS h3{font:700 60px var(--ti);margin:0 0 12px;color:inherit}.titreS h2{font:700 104px/1.050 var(--ti);margin:0;text-transform:uppercase;white-space:nowrap}.titreS p{text-align:justify;text-wrap:wrap;font-size:58px}.clinS{width:640px;color:#8fd8ff;font-style:italic}.clinS.gros{width:980px;color:#ffd83a;font:700 92px/1.150 var(--ti)}
+.debout3{width:1180px;height:330px;display:flex;align-items:flex-end}.debout3.droite{justify-content:flex-end}.debout3 img{max-width:310px;max-height:330px;width:auto;height:auto;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 0 14px rgba(120,170,255,.45))}.debout3 .tf{width:240px;height:290px;object-fit:cover}
+.jadis{position:absolute;left:0;right:0;top:40%;text-align:center;font:500 46px/1.450 'Fira Sans',sans-serif;color:#4fb6e8}.logoS{position:absolute;left:50%;top:46%;height:420px}.fusS{position:absolute;left:0;top:70px;display:flex;flex-direction:row-reverse;align-items:center;gap:70px;opacity:.95;pointer-events:none;transform:translate(-600px,0)}.fusS.retour{flex-direction:row-reverse}.fusS img{height:110px}.fusS .fu3{width:92px;height:108px;transform:rotate(80deg);position:relative}.fusS.retour .fu3{transform:rotate(-80deg)}
+.postS{position:absolute;right:70px;bottom:-14px;display:flex;align-items:flex-start;flex-direction:row-reverse;gap:16px}.postS img{height:300px}.postS p{opacity:0;margin-top:26px;background:#fff;color:#1a2340;font:700 32px 'Fira Sans',sans-serif;padding:18px 26px;border-radius:26px;white-space:nowrap}.postS p.on{opacity:1}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.0';
+const VERSION='7.1';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -641,7 +646,7 @@ const TROPHEES={
 const CHANCES={potion:40,equipement:10,magie:10,fee:10,cle:10,voleur:10,chocobor:2,legendaire:2,autre:6};
 const DECORS={foret:'Forêt',desolation:'Désert',ocean:'Océan',entree:'Entrée du donjon',cave:'Cave',tour:'Tour'};
 
-const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos:'Carte bonus',tresor_neg:'Carte malus',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale'}};
+const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos:'Carte bonus',tresor_neg:'Carte malus',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
 const MUSIQUES=Object.assign({},...Object.values(SITUATIONS));
 const SCENARIOS={
  s1:{type:'scenario',nom:'Le Bébé Baveur',boss:'bebe',ultime:'bebe_ultime',chances:CHANCES,garantis:[],
@@ -1085,7 +1090,7 @@ const Musique={
  async importer(l){let nb=0,vis=false;const L=[];for(const f of l)if(/\.zip$/i.test(f.name)){const c=await dezip(f),F=new Set(c.map(x=>famille(x.name.replace(/\.[^.]+$/,''))));for(const k of Object.keys(await Coffre.tout('bruits')))if(F.has(famille(k)))await Coffre.oter('bruits',k);L.push(...c)}else L.push(f);
   this.recu=null;for(const f of L){const n=f.name.replace(/\.[^.]+$/,'');if(/^histoire/i.test(n)&&/\.txt$/i.test(f.name)){const k=numHistoire(n);await Coffre.poser('histoire','texte'+(k>1?k:''),await f.text());this.numH=k;this.recu=this.recu?'Histoires installées':'Histoire installée';await Histoire.charger();continue}const V=n.match(FICHIER_VISAGE);if(V&&/\.(webp|png)$/i.test(f.name)){await Visages.installer(V[1],mimique(V[2]),await f.arrayBuffer());vis=true;continue}if(n==='levres'&&/\.json$/i.test(f.name)){await Coffre.poser('histoire','levres',await f.text());vis=true;continue}if(/^([sc]|bebe|obj)_[a-z0-9_]+$/.test(n)&&/\.(webp|png)$/i.test(f.name)){await Coffre.poser('histoire','img:'+n,await f.arrayBuffer());await Histoire.charger();continue}if(/^peinture/i.test(n)&&/\.(jpe?g|png)$/i.test(f.name)){await Coffre.poser('histoire','peinture',await f.arrayBuffer());await Histoire.charger();continue}if(!/\.(mp3|m4a|wav)$/i.test(f.name)&&!/^audio/.test(f.type))continue;if(BRUITAGES.has(famille(n))&&f.size<450000){await Coffre.poser('bruits',n,await f.arrayBuffer());nb++;continue}await Coffre.poser('sons',n,{type:f.type||'audio/mpeg',data:await f.arrayBuffer()});for(const k of this.deviner(n))if(!this.sons[k])this.sons[k]=n}mem.set('sons',this.sons);if(vis){await Histoire.charger();await Visages.adopter()}if(nb)await Bruit.perso();await this.charger();return nb},
  // première attribution d'après le nom du fichier ; tout reste modifiable
- deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
+ deviner(n){n=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=[[/generique/,'generique'],[/ultime/,'combat_ultime'],[/oeil|œil|robotique/,'combat_oeil'],[/lun|base/,'lune'],[/espace|vaisseau|fusee/,'espace'],[/bebe/,'combat_bebe'],[/maman/,'combat_maman'],[/mot de passe|cle\b/,'cle'],[/malus.*combat/,'monstre'],[/bonus|positi/,'tresor_pos'],[/malus|negati/,'tresor_neg'],[/combat/,'combat combat_chevaux combat_papamouth combat_maman'],[/victoire/,'victoire'],[/cave/,'cave tour'],[/ambiance ?_?1/,'foret desolation'],[/ambiance ?_?2/,'ocean entree']].find(x=>x[0].test(n));return r?r[1].split(' '):[]},
  attribuer(k,n){if(n)this.sons[k]=n;else delete this.sons[k];mem.set('sons',this.sons);this.cours=null},
  async oter(n){await Coffre.oter('sons',n);for(const k in this.sons)if(this.sons[k]===n)delete this.sons[k];mem.set('sons',this.sons);this.couper();await this.charger()},
  // Safari n'autorise le son qu'après un toucher : les lecteurs sont débloqués à ce moment-là.
@@ -1113,8 +1118,8 @@ const Musique={
  async instant(s){const v=this.j[0],k=this.enJingle,t=performance.now();while(this.enJingle===k&&this.j[0]===v&&v.a.currentTime<s&&performance.now()-t<(s+2)*1000)await new Promise(r=>setTimeout(r,16));const r=s*1000-(performance.now()-t);if((this.enJingle!==k||this.j[0]!==v)&&r>0)await new Promise(q=>setTimeout(q,r))},
 };
 // ---------- Bruitages fabriqués par l'application ----------
-const SND=['bois1', 'bois2', 'bouclier1', 'bouclier2', 'charme', 'coup1', 'coup2', 'coup3', 'cri_araignee', 'cri_arbre_vivant', 'cri_armure_vivante', 'cri_basilic', 'cri_bebe', 'cri_bebe_ultime', 'cri_cactus', 'cri_cactus_vivant', 'cri_cavalier_sans_tete', 'cri_centaure', 'cri_cerbere', 'cri_cheval_feu', 'cri_cheval_glace', 'cri_chien', 'cri_coffre_mimique', 'cri_crabe', 'cri_demon', 'cri_diablotin', 'cri_dragon_feu', 'cri_dragon_glace', 'cri_egouts', 'cri_fantome', 'cri_faucheuse', 'cri_fee_malefique', 'cri_fourmi_geante', 'cri_gargouille', 'cri_gobelin', 'cri_griffon', 'cri_guepe_geante', 'cri_homme_poisson', 'cri_hurle', 'cri_kraken', 'cri_lapin_tueur', 'cri_leviathan', 'cri_loup', 'cri_maman', 'cri_mammouth', 'cri_minotaure', 'cri_momie', 'cri_monstre_feu', 'cri_oeil_geant', 'cri_orc', 'cri_ours_geant', 'cri_papamouth', 'cri_papillon_geant', 'cri_pieuvre', 'cri_piranha', 'cri_plante_carnivore', 'cri_rat_geant', 'cri_requin', 'cri_robot', 'cri_sanglier', 'cri_scorpion', 'cri_serpent', 'cri_sirene', 'cri_slime', 'cri_sphinx', 'cri_squelette', 'cri_troll', 'cri_vampire', 'cri_zombie', 'eau', 'elan1', 'elan2', 'elan3', 'epee1', 'epee2', 'epee3', 'feu', 'fort1', 'fort2', 'foudre', 'glace', 'griffe1', 'griffe2', 'hache1', 'hache2', 'mort', 'pique1', 'pique2', 'poison', 'soin', 'terre', 'tir', 'tornade'],SN=n=>`snd/${n}.mp3`;
-const famille=n=>n.replace(/\d+$/,''),PLATEAU=['de','pas','pose','clic','carte','piece','coffre','piege','combat','trophee','fanfare','porte','rate','ko','envol'],BRUITAGES=new Set([...SND.map(famille),...PLATEAU,'craque','tornade',...Object.keys(MONSTRES).map(k=>'cri_'+k),'mort_bebe','cri_bain','pet','tetines','petits_yeux','flammes','rayon','galop','laser','mitraillette','roquette']);
+const SND=['baguette_magique1', 'baguette_magique2', 'bois1', 'bois2', 'bouclier1', 'bouclier2', 'charme', 'coup1', 'coup2', 'coup3', 'cri_araignee', 'cri_arbre_vivant', 'cri_armure_vivante', 'cri_basilic', 'cri_bebe', 'cri_bebe_ultime', 'cri_cactus', 'cri_cactus_vivant', 'cri_cavalier_sans_tete', 'cri_centaure', 'cri_cerbere', 'cri_cheval_feu', 'cri_cheval_glace', 'cri_cheval_robot', 'cri_chien', 'cri_coffre_mimique', 'cri_crabe', 'cri_demon', 'cri_diablotin', 'cri_dragon_feu', 'cri_dragon_glace', 'cri_dragon_robot', 'cri_egouts', 'cri_fantome', 'cri_faucheuse', 'cri_fee_malefique', 'cri_fourmi_geante', 'cri_gargouille', 'cri_gobelin', 'cri_griffon', 'cri_guepe_geante', 'cri_homme_poisson', 'cri_hurle', 'cri_kraken', 'cri_lapin_tueur', 'cri_leviathan', 'cri_loup', 'cri_mamamouth_robot', 'cri_maman', 'cri_mammouth', 'cri_minotaure', 'cri_momie', 'cri_monstre_feu', 'cri_oeil_geant', 'cri_oeil_robotique', 'cri_orc', 'cri_ours_geant', 'cri_papamouth', 'cri_papamouth_robot', 'cri_papillon_geant', 'cri_pieuvre', 'cri_piranha', 'cri_plante_carnivore', 'cri_rat_geant', 'cri_requin', 'cri_robot', 'cri_sanglier', 'cri_scorpion', 'cri_serpent', 'cri_sirene', 'cri_slime', 'cri_sphinx', 'cri_squelette', 'cri_troll', 'cri_vampire', 'cri_zombie', 'decor_lune', 'eau', 'elan1', 'elan2', 'elan3', 'epee1', 'epee2', 'epee3', 'feu', 'fort1', 'fort2', 'foudre', 'glace', 'griffe1', 'griffe2', 'hache1', 'hache2', 'lance_roquettes1', 'lance_roquettes2', 'marteau_guerre1', 'marteau_guerre2', 'masse1', 'masse2', 'mitraillette1', 'mitraillette2', 'mort', 'pique1', 'pique2', 'pistolet_laser1', 'pistolet_laser2', 'plateau_lune', 'poison', 'sabre_laser1', 'sabre_laser2', 'soin', 'terre', 'tir', 'tornade'],SN=n=>`snd/${n}.mp3`;
+const famille=n=>n.replace(/\d+$/,''),PLATEAU=['de','pas','pose','clic','carte','piece','coffre','piege','combat','trophee','fanfare','porte','rate','ko','envol'],BRUITAGES=new Set([...SND.map(famille),...PLATEAU,'craque','tornade',...Object.keys(MONSTRES).map(k=>'cri_'+k),'mort_bebe','cri_bain','pet','tetines','petits_yeux','flammes','rayon','galop','plateau_lune','decor_lune','masse','marteau_guerre','sabre_laser','pistolet_laser','mitraillette','lance_roquettes','baguette_magique']);
 const Bruit={
  c:null,init(){if(this.c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();this.eff=c.createGain();this.eff.connect(c.destination);this.s=c.createDynamicsCompressor();this.g=c.createGain();this.g.gain.value=.8;this.g.connect(this.s);this.s.connect(this.eff);
   const n=this.n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;c.resume?.();this.charger()},
@@ -1180,8 +1185,8 @@ const Bruit={
   const c=this.c,z=c.currentTime+q,s=c.createBufferSource(),g=c.createGain();s.buffer=this.ech[k];s.playbackRate.value=r*(1+(Math.random()*2-1)*flou);g.gain.setValueAtTime(de?.0001:v,z);if(de)g.gain.linearRampToValueAtTime(v,z+.012);s.connect(g);g.connect(this.lim);s.start(z,de);return true},
  // l'arme fend l'air : le sifflement culmine juste avant le contact, ms après l'appel
  elan(ms=360){const x=(ms-30)/1000-.29;this.e('elan',{v:.6,q:Math.max(0,x),de:Math.max(0,-x)})||this.elan0()},
- arme(k){const f=/bois/.test(k)?'bois':/hache1|masse/.test(k)?'fort':/hach/.test(k)?'hache':/harpon/.test(k)?'pique':'epee';this.e(f,{r:/dague/.test(k)?1.22:/laser/.test(k)?1.35:/leg/.test(k)?.93:1})||this.lame0()},
- laser0(){this.o(1900,320,.2,.28,'sawtooth')},tetines0(){for(let i=0;i<8;i++){this.o(520+i*45,190,.1,.2,'triangle',i*.125);this.b(1800,600,.07,.25,'bandpass',i*.125)}},petits_yeux0(){for(let i=0;i<7;i++)this.o(900+i*70,1500+i*60,.11,.13,'square',i*.135)},flammes0(){this.sort('feu');this.b(500,1500,1,.45,'bandpass',0,.6)},rayon0(){this.o(300,1500,.36,.2,'sawtooth');for(let i=0;i<5;i++)this.o(1700-i*60,480,.12,.16,'sawtooth',.38+i*.09)},galop0(){for(let i=0;i<8;i++)this.o(150+i%2*40,60,.09,.4,'triangle',.01*i*i+i*.07)},mitraillette0(){for(let i=0;i<9;i++)this.e('tir',{v:.5,r:1.3,flou:.08,q:i*.068})},roquette0(){this.b(300,2400,.6,.6);this.o(160,520,.6,.16,'sawtooth')},
+ arme(k){const n={masse:'masse',hache1:'marteau_guerre',baguette_magique:'baguette_magique'}[k];if(n&&this.e(n,{v:.85}))return;const f=/bois/.test(k)?'bois':/hache1|masse/.test(k)?'fort':/hach/.test(k)?'hache':/harpon/.test(k)?'pique':'epee';this.e(f,{r:/dague/.test(k)?1.22:/laser/.test(k)?1.35:/leg/.test(k)?.93:1})||this.lame0()},
+ pistolet_laser0(){this.o(1900,320,.2,.28,'sawtooth')},tetines0(){for(let i=0;i<8;i++){this.o(520+i*45,190,.1,.2,'triangle',i*.125);this.b(1800,600,.07,.25,'bandpass',i*.125)}},petits_yeux0(){for(let i=0;i<7;i++)this.o(900+i*70,1500+i*60,.11,.13,'square',i*.135)},flammes0(){this.sort('feu');this.b(500,1500,1,.45,'bandpass',0,.6)},rayon0(){this.o(300,1500,.36,.2,'sawtooth');for(let i=0;i<5;i++)this.o(1700-i*60,480,.12,.16,'sawtooth',.38+i*.09)},galop0(){for(let i=0;i<8;i++)this.o(150+i%2*40,60,.09,.4,'triangle',.01*i*i+i*.07)},mitraillette0(){for(let i=0;i<9;i++)this.e('tir',{v:.5,r:1.3,flou:.08,q:i*.068})},lance_roquettes0(){this.b(300,2400,.6,.6);this.o(160,520,.6,.16,'sawtooth')},
  griffe(){this.e('griffe')||this.elan0()},
  choc(f=1,v=1){this.e(f>=1.05?'fort':'coup',{v:v*Math.min(1.15,.45+f*.5)})||this.choc0(f)},
  garde(){this.e('bouclier')||this.garde0()},
@@ -1895,8 +1900,9 @@ async function frapper(x) {
       720
     );
   }
+  const plasma = k === 'sabre_laser' && Bruit.e('sabre_laser', { q: 0.14 * VITESSE, v: 0.9 });
   await dodo(360);
-  if (k) Bruit.arme(k);
+  if (k && !plasma) Bruit.arme(k);
   entaille(lui);
   if (k === 'sabre_laser') BB.halo(ctr, '#5dff7a', HAUT * 0.5, 380), Fx.eclat(ctr.x, ctr.y, { n: 30, c: ['#fff', '#b6ffc2', '#39f060', '#0c9a34'], vit: 11, s: 10, v: 28 });
 }
@@ -1916,6 +1922,9 @@ async function sortilege(id, vers) {
     340
   );
   await dodo(165);
+  // la baguette accompagne le sort : elle scintille, puis éclate avec lui
+  const mag = S.combat && multi(S.joueurs[acteur()], ct) > 1 && Bruit.e('baguette_magique', { flou: 0 });
+  if (mag) for (let i = 0; i < 3; i++) setTimeout(() => { const p = centre($('#arme'), 0.85, 0.15); Fx.eclat(p.x, p.y, { n: 16, c: ['#fff', '#f0c9ff', '#c26bff', '#7a2fd0'], vit: 5, haut: 1, g: 0.05, s: 10, v: 34 }); }, i * 90 * VITESSE);
   Bruit.sort(e);
   if (e === 'foudre') {
     Fx.eclair({ x: b.x - 54, y: 0 }, b);
@@ -2188,6 +2197,8 @@ async combat(x) {
   try {
     if (!S.combat) return;
     await Histoire.jouer(x.id);
+    // le sas de la base s'ouvre une seule fois, au premier combat
+    if (S.phase === 'base' && !Object.keys(S.base.vaincus).length && !S.blesses?.[x.id]) Bruit.e('decor_lune', { flou: 0 });
     areneOuvre();
     areneMaj();
     $('#sorts').innerHTML = '';
@@ -2343,7 +2354,7 @@ async victoire(x) {
   let vole=true;finDe(vol,1150).then(()=>vole=false);while(vole){const q=centre(p,.5,.3);Fx.eclat(q.x,q.y,{n:2,c:COUL.ame,vit:1.6,s:12,v:32,g:0});await dodo(50)}p.classList.remove('ame');Bruit.pose();const q=centre(p,.5,.9);Fx.eclat(q.x,q.y,{n:20,c:COUL.ame,vit:6});majCoeurs(VIE);await dodo(350);
   if(x.id){Bruit.carte();await montrer(`<div class="gc vole">${carte(x.id)}</div>`,'piegeA',3000)}},
  async trophee(x){sentir(x.j,'souriant');jingle('trophee','trophee');setTimeout(()=>Fx.eclat(LARG/2,HAUT*.45,{n:140,c:COUL.or,vit:18,s:12,v:80,haut:5}),180);await montrer(`<div class="rayons"></div><div class="trophA"><img src="${Visages.fig(S.joueurs[x.j],'souriant')}" alt=""><div class="gc">${vive(trophee(x.k))}</div></div>`,'tresor',5500)},
- async fin(){arene.hidden=true;await Histoire.jouer('bebe_ultime_gagne');await Histoire.jouer('final');await Fin.generique();await Fin.comptage();const n=Histoire.actif&&Histoire.terminer(S.histoire||1);if(n)avertir(`Histoire ${n} débloquée`)},
+ async fin(){arene.hidden=true;await Histoire.jouer('bebe_ultime_gagne');await Histoire.jouer('final');await(S.vainqueurU!=null?Fin.epilogue():Fin.generique());await Fin.comptage();const n=Histoire.actif&&Histoire.terminer(S.histoire||1);if(n)avertir(`Histoire ${n} débloquée`)},
 };
 const BADABAM = 9;
 const BB = {
@@ -2588,7 +2599,7 @@ async function entree(id) {
   document.body.append(d);
   d.bbImages = BB.prevoir(id);
   const pas = [500, 1620, 2700, 3720, 4630, 5440, 6170, 6820, 7400, 7910, 8360];
-  const cris = id === 'bebe_ultime' ? [] : [2200, 4700, 6900, 8200];
+  const cris = S.phase !== 'jeu' ? [] : [2200, 4700, 6900, 8200];
   await BB.repere(t0, T, son, (ms) => {
     if (ms >= pas[0]) {
       while (ms >= pas[0]) pas.shift();
@@ -4079,12 +4090,12 @@ const Salves={
 Salves.yeux=Salves.petitsYeux;
 // --- armes de la Lune : les tirs partent du canon ---
 const Tirs={
- async pistolet_laser(a,b){Bruit.e('laser')||Bruit.laser0();await this.trait(a,b,['#eaffff','#4af0ff','#0aa3d8'],190)},
+ async pistolet_laser(a,b){Bruit.e('pistolet_laser',{v:.85})||Bruit.pistolet_laser0();await this.trait(a,b,['#eaffff','#4af0ff','#0aa3d8'],190)},
  async trait(a,b,c,ms){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('class','rayonS');s.innerHTML=[[c[2],22,.6],[c[1],12,1],[c[0],5,1]].map(([f,w,o])=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${f}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" pathLength="100" stroke-dasharray="26 200"/>`).join('');document.body.append(s);await Promise.all([...s.children].map(l=>finDe(BB.mouvement(l,[{strokeDashoffset:'0'},{strokeDashoffset:'-78'}],ms,{fill:'forwards'}),ms)));s.remove();Fx.eclat(b.x,b.y,{n:26,c,vit:10,s:10,v:26})},
- async mitraillette(a,b){const L=[],sien=Bruit.e('mitraillette');for(let i=0;i<9;i++){if(!sien)Bruit.e('tir',{v:.5,r:1.3,flou:.08})||Bruit.tir0();const q={x:b.x+(i%3-1)*34,y:b.y+((i*2)%5-2)*24};Fx.eclat(a.x,a.y,{n:5,c:COUL.or,vit:5,s:9,v:10});L.push(Fx.projectile(a,q,'or',130));await dodo(68)}await Promise.all(L)},
- async lance_roquettes(a,b){if(!Bruit.e('roquette')){Bruit.b(300,2400,.6,.6);Bruit.o(160,520,.6,.16,'sawtooth')}Fx.eclat(a.x-60,a.y,{n:30,c:['#fff','#c9ced8','#8b93a3'],vit:6,s:18,g:-.03,v:40,lum:false});const d=document.createElement('div');d.className='tirS';d.innerHTML=TIRS.roquette();d.style.cssText=`left:${a.x-55}px;top:${a.y-23}px;width:110px;height:46px`;document.body.append(d);
-  const t=setInterval(()=>{const c=centre(d,.05,.5);Fx.eclat(c.x,c.y,{n:4,c:['#fff0b0','#ffb12e','#c9ced8','#8b93a3'],vit:2,s:15,g:-.03,v:30,lum:false})},22);await finDe(BB.mouvement(d,[{transform:'none'},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px)`}],460,{easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'}),460);clearInterval(t);d.remove();
-  Fx.explosion(b.x,b.y,'feu');Fx.explosion(b.x-40,b.y+30,'or');Bruit.choc(1.6);Bruit.feu();secousse(arene,1.8);BB.halo(b,'#ffd08a',HAUT*.8,520)},
+ async mitraillette(a,b){const L=[],sien=Bruit.e('mitraillette',{v:.85});for(let i=0;i<8;i++){if(!sien)Bruit.e('tir',{v:.5,r:1.3,flou:.08})||Bruit.tir0();const q={x:b.x+(i%3-1)*34,y:b.y+((i*2)%5-2)*24};Fx.eclat(a.x,a.y,{n:5,c:COUL.or,vit:5,s:9,v:10});L.push(Fx.projectile(a,q,'or',130));await dodo(sien?46:68)}await Promise.all(L)},
+ async lance_roquettes(a,b){const sien=Bruit.e('lance_roquettes',{flou:0});if(!sien){Bruit.b(300,2400,.6,.6);Bruit.o(160,520,.6,.16,'sawtooth')}Fx.eclat(a.x-60,a.y,{n:30,c:['#fff','#c9ced8','#8b93a3'],vit:6,s:18,g:-.03,v:40,lum:false});const d=document.createElement('div');d.className='tirS';d.innerHTML=TIRS.roquette();d.style.cssText=`left:${a.x-55}px;top:${a.y-23}px;width:110px;height:46px`;document.body.append(d);
+  const t=setInterval(()=>{const c=centre(d,.05,.5);Fx.eclat(c.x,c.y,{n:4,c:['#fff0b0','#ffb12e','#c9ced8','#8b93a3'],vit:2,s:15,g:-.03,v:30,lum:false})},22);await finDe(BB.mouvement(d,[{transform:'none'},{transform:`translate(${b.x-a.x}px,${b.y-a.y}px)`}],430,{easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'}),430);clearInterval(t);d.remove();
+  Fx.explosion(b.x,b.y,'feu');Fx.explosion(b.x-40,b.y+30,'or');if(!sien){Bruit.choc(1.6);Bruit.feu()}secousse(arene,1.8);BB.halo(b,'#ffd08a',HAUT*.8,520)},
 };
 // ---------- Base lunaire : l'équipe marche ensemble jusqu'au repaire du Bébé Ultime ----------
 const surLune=()=>S?.phase==='base';
@@ -4097,7 +4108,7 @@ Object.assign(Anim,{
  // défaite : toute l'équipe repart de la fusée
  async retour(x){const de=CASES[x.de],vers=CASES.L0,P=S.joueurs.map((_,i)=>pionDe(i)),n=P.length,dec=i=>n>1?(i-(n-1)/2)*46:0;viser(x.de,'L0');await dodo(400);Bruit.envol();P.forEach((p,i)=>{sentir(i,'fache');p.classList.add('ame');glisser(p,[de[0]+dec(i),de[1]],[vers[0]+dec(i),vers[1]],1150+i*80);BB.mouvement($('.corps',p),[{transform:'none'},{transform:'translateY(-70%) rotate(540deg) scale(1.5)',offset:.5},{transform:'rotate(1080deg)'}],1150+i*80,{easing:'ease-in-out'})});
   let vole=true;dodo(1450).then(()=>vole=false);while(vole){for(const p of P){const q=centre(p,.5,.3);Fx.eclat(q.x,q.y,{n:1,c:COUL.ame,vit:1.6,s:12,v:32,g:0})}await dodo(50)}P.forEach(p=>p.classList.remove('ame'));Bruit.pose();panneau();await dodo(400);S.joueurs.forEach((_,i)=>sentir(i));suivre()},
- async alunir(){await nuitF();Espace.fermer();ecranJeu();if(surLune()){brume(0);panneau();ambiance();await dodo(700);await Histoire.jouer('base_lunaire')}else await dodo(120)},
+ async alunir(){await nuitF();Espace.fermer();ecranJeu();if(surLune()){brume(0);panneau();ambiance();Bruit.e('plateau_lune',{flou:0});await dodo(1500);await Histoire.jouer('base_lunaire')}else await dodo(120)},
 });
 // ---------- Boutique : Neige tient l'étal et parle au joueur ----------
 const VENTE={
@@ -4136,8 +4147,10 @@ const Boutique={
 // ---------- Contrôle des sons : un tableau par famille, écoute de chaque version, coche « à améliorer » ----------
 const BRUITS={
  Plateau:{de:['Dé','Le dé roule'],pas:['Pas','La figurine avance'],pose:['Pose','La figurine se pose'],coffre:['Coffre','Un coffre s’ouvre'],carte:['Carte','Une carte se retourne'],piece:['Pièce','Pièces gagnées ou dépensées'],piege:['Piège','Carte malus'],porte:['Porte','Entrée dans un monde'],envol:['Envol','Fée, retour au Départ'],trophee:['Réussite','Trophée, niveau, point faible'],fanfare:['Fanfare','Podium, appel à l’équipe'],rate:['Raté','Action sans effet'],clic:['Clic','Boutons et menus']},
- Combat:{combat:['Début','Le combat commence'],elan:['Élan','L’arme fend l’air'],coup:['Coup','Un coup porte'],fort:['Coup fort','Un gros coup porte'],epee:['Épée','Attaque à l’épée'],hache:['Hache','Attaque à la hache'],pique:['Harpon','Attaque au harpon'],bois:['Bois','Attaque au bâton'],griffe:['Griffe','Attaque d’un monstre'],tir:['Tir','Tir du robot'],tetines:['Tétines','Rafale du Bébé Ultime'],petits_yeux:['Petits yeux','Rafale de l’Œil robotique'],flammes:['Flammes','Souffle du Dragon robot'],rayon:['Rayon','Yeux des Papamouth et Mamamouth robots'],galop:['Galop','Charge du Cheval robot'],laser:['Laser','Pistolet laser'],mitraillette:['Mitraillette','Attaque à la mitraillette'],roquette:['Roquette','Attaque au lance-roquettes'],bouclier:['Bouclier','Coup paré'],craque:['Fissure','La carte du monstre éclate'],mort:['Monstre vaincu','Un monstre disparaît'],mort_bebe:['Bébé Baveur vaincu','Fin du dernier combat'],ko:['K.O.','Un joueur tombe']},
+ Combat:{combat:['Début','Le combat commence'],elan:['Élan','L’arme fend l’air'],coup:['Coup','Un coup porte'],fort:['Coup fort','Un gros coup porte'],griffe:['Griffe','Attaque d’un monstre'],bouclier:['Bouclier','Coup paré'],craque:['Fissure','La carte du monstre éclate'],mort:['Monstre vaincu','Un monstre disparaît'],mort_bebe:['Bébé Baveur vaincu','Fin du dernier combat'],ko:['K.O.','Un joueur tombe']},
  Magies:{feu:['Feu','Sort de feu'],glace:['Glace','Sort de glace'],foudre:['Foudre','Sort de foudre'],eau:['Eau','Sort d’eau, bave'],terre:['Terre','Sort de terre'],poison:['Poison','Sort de poison'],tornade:['Tornade','Sort de tornade'],soin:['Soin','Potion, Fée'],charme:['Charme','Charme, Phoenix, échange']},
+ Lune:{plateau_lune:['Atterrissage','Arrivée sur la base lunaire'],decor_lune:['Sas','Premier combat de la base'],tetines:['Tétines','Rafale du Bébé Ultime'],petits_yeux:['Petits yeux','Rafale de l’Œil robotique'],flammes:['Flammes','Souffle du Dragon robot'],rayon:['Rayon','Papamouth et Mamamouth robots'],galop:['Galop','Charge du Cheval robot']},
+ Armes:{epee:['Épée','Épées, dague, glaive, sabre'],bois:['Bois','Épée de bois'],hache:['Hache','Hachette, grande hache'],pique:['Harpon','Attaque au harpon'],masse:['Masse','Attaque à la masse'],marteau_guerre:['Marteau de guerre','Attaque au marteau'],tir:['Tir','Pistolet, fusil, robot'],mitraillette:['Mitraillette','Rafale'],pistolet_laser:['Pistolet laser','Tir laser'],sabre_laser:['Sabre laser','Coup de sabre laser'],lance_roquettes:['Lance-roquettes','Départ, puis explosion'],baguette_magique:['Baguette magique','Sort lancé avec la baguette']},
  Cris:{},Histoire:{pet:['Prout','Scènes, Bébé Baveur']},
 };
 const Sons={
@@ -4146,7 +4159,7 @@ const Sons={
  // tous les sons d'un onglet : clé, nom, moment où on l'entend
  liste(o){
   if(o==='Musiques')return Object.entries(SITUATIONS).flatMap(([g,l])=>Object.entries(l).map(([k,n])=>({id:'m:'+k,k,nom:n,quand:g,mus:true})));
-  if(o==='Cris')return[...Object.keys(MONSTRES).map(k=>({id:'cri_'+k,nom:MONSTRES[k].nom,quand:k==='bebe_ultime'?'Lune, course dans l’espace':'Arrivée, attaque, colère'})),{id:'cri_hurle',nom:'Hurlement',quand:'Arrivée du loup, forêt'},{id:'cri_bain',nom:'« Pas un bain ! »',quand:'Sort d’eau sur le Bébé Baveur'}];
+  if(o==='Cris')return[...Object.keys(MONSTRES).map(k=>({id:'cri_'+k,nom:MONSTRES[k].nom,quand:k==='bebe_ultime'?'Lune, course dans l’espace':k.endsWith('_robot')||k==='oeil_robotique'?'Base lunaire : arrivée, attaque':'Arrivée, attaque, colère'})),{id:'cri_hurle',nom:'Hurlement',quand:'Arrivée du loup, forêt'},{id:'cri_bain',nom:'« Pas un bain ! »',quand:'Sort d’eau sur le Bébé Baveur'}];
   if(o==='Histoire')return[...Object.entries(BRUITS.Histoire).map(([id,[nom,quand]])=>({id,nom,quand})),...Object.keys(VOIXH).map(k=>({id:'v:'+k,k,nom:'Voix · '+NOMSH[k],quand:'Dialogues',voix:true}))];
   if(o==='À améliorer'){const c=this.coches();return this.onglets().slice(0,-1).flatMap(x=>this.liste(x)).filter(s=>c.has(s.id))}
   return Object.entries(BRUITS[o]).map(([id,[nom,quand]])=>({id,nom,quand}))},
@@ -4212,6 +4225,55 @@ async function podium(){const id=++podiumId,ici=()=>id===podiumId&&$('.podium');
  let n=0;const t=setInterval(()=>{if(++n>22||!ici())return clearInterval(t);Fx.eclat(LARG*(.1+Math.random()*.8),HAUT*(.08+Math.random()*.4),{n:55,c:[COUL.or,COUL.feu,COUL.glace,COUL.poison][n%4],vit:11,s:9,v:65})},420);
  await dodo(2600);if(!ici())return; // le bébé a le dernier mot
  $('.podium').classList.add('bave');Bruit.cri('bave','bebe');await dodo(700);for(let k=0;k<16&&ici();k++){const c=centre($('.bbP'),.62,.62);for(let i=0;i<7;i++)Fx.p({x:c.x,y:c.y,vx:-4-Math.random()*15,vy:-5-Math.random()*8,g:.36,s:9+Math.random()*16,v:85,c:COUL.bave[Math.random()*4|0],f:.99});await dodo(60)}Bruit.eau()}
+// ---------- Grand générique : la vraie fin, après le Bébé Ultime ----------
+// Le texte s'éloigne dans les étoiles ; monstres et têtes des joueurs restent debout à côté de leur réplique.
+const ACTEURS={bebe_ultime:'A gardé les ailes. Refuse de les rendre.',bebe:'Dort enfin. Ne faites AUCUN bruit.',papamouth:'A mangé toute la raclette avant la scène finale.',maman:'A rangé la Lune. Elle ne pouvait pas la laisser comme ça.',
+ cheval_robot:'Roule à l’eau. Galope au café.',papamouth_robot:'Marche à piles. Ronfle aussi à piles.',mamamouth_robot:'Voit les miettes à travers les murs.',dragon_robot:'Chauffe tout le quartier en hiver.',oeil_robotique:'Cligne une fois par an. C’était hier.',
+ chien:'Trois cachets, mais une seule gamelle.',robot:'A oublié son texte. Et son bras.',loup:'Dort toujours avec une veilleuse.',mammouth:'Quatre heures de brushing chaque matin.',egouts:'N’a pas pris de douche, pour être plus vrai.',pieuvre:'Huit bras, et personne pour la vaisselle.',requin:'Végétarien depuis lundi.',fantome:'Personne ne l’a vu sur le tournage.',araignee:'A tissé elle-même son costume.',
+ monstre_feu:'Interdit de barbecue.',cheval_glace:'Fond pour les compliments.',cheval_feu:'A brûlé trois selles et un cascadeur.',slime:'A laissé une trace dans le cinéma. Et sur le canapé.',gobelin:'A volé la caméra. Et la scène.',rat_geant:'Payé en gruyère.',ours_geant:'A hiberné pendant ses répliques.',sanglier:'A foncé dans le décor. Au sens propre.',lapin_tueur:'Cousin de Neige. On n’en parle pas à table.',guepe_geante:'Voulait un rôle piquant.',fourmi_geante:'A porté tout le matériel.',papillon_geant:'Amoureux du projecteur.',plante_carnivore:'A mangé le jardinier. Puis le script.',arbre_vivant:'Très bonne souche.',fee_malefique:'Exauce les vœux, mais de travers.',
+ sphinx:'A posé une question. On cherche encore.',cactus_vivant:'Personne n’a voulu lui faire un câlin.',scorpion:'Pince-sans-rire.',serpent:'A tout appris par cœur : « Sssss ».',cactus:'Remplaçant du cactus vivant.',momie:'Déroulée par accident. Trois heures de recoiffage.',crabe:'Entrait toujours en scène par le côté.',sirene:'Chante faux sous la douche.',kraken:'Fait des nœuds avec ses lacets.',piranha:'A mordu dans le rôle.',homme_poisson:'N’a jamais séché.',leviathan:'Ne rentrait pas dans l’image.',
+ orc:'Fait du tricot entre deux bagarres.',troll:'Réclame encore son péage.',gargouille:'Est restée de marbre.',armure_vivante:'Personne à l’intérieur. On a vérifié.',squelette:'N’avait rien dans le ventre.',vampire:'Allergique à la raclette. Trop d’ail.',cavalier_sans_tete:'A perdu la tête le premier jour.',zombie:'Le seul à l’heure tous les matins. À son rythme.',centaure:'Paie deux places de cinéma.',minotaure:'Se perd encore au supermarché.',
+ diablotin:'A caché les clés de la voiture.',oeil_geant:'A tout vu. Ne dira rien.',demon:'Très gentil avec les plantes.',faucheuse:'Tond aussi les pelouses.',griffon:'Mi-aigle, mi-lion, 100 % susceptible.',cerbere:'Trois têtes, trois avis.',coffre_mimique:'S’est ouvert à la presse.',dragon_feu:'Souffle ses bougies. Tout brûle.',dragon_glace:'Fournisseur officiel de glaçons.',basilic:'Excellent avec des tomates.'};
+const CLINS=['Que la sieste soit avec toi.','Un petit pas pour le bébé,<br>un grand pas pour la nounou.','Dans l’espace, personne ne t’entend réclamer un verre d’eau.','Carburant de la fusée :<br>carotte bio, sans gluten.','Effets spéciaux :<br>prouts enregistrés en conditions réelles.','La Lune a été rendue dans l’état où on l’a trouvée.<br>Presque.','Toute ressemblance avec un papa existant est parfaitement volontaire.','Scène coupée :<br>quatre heures de négociations pour aller au lit.','Aucune tétine n’a été rendue à son propriétaire.','Neige a réalisé toutes ses cascades.<br>Et mangé tous les accessoires.','Aucun robot n’a été maltraité.<br>Ils étaient encore sous garantie.','Traducteur officiel du Bébé :<br>« Areuh » veut dire « Areuh ».','Le réalisateur s’excuse pour l’odeur.','Si tu lis ceci,<br>tu devrais déjà être au lit.'];
+Object.assign(Fin,{
+ // un bloc du défilé : texte couché sur le plan, image debout, tantôt à gauche, tantôt à droite
+ suite(){const n=S.joueurs.length,H=['souriant','rire','etonne','chat','fache','epuise','degout','peur'],m=this.merites(),v=S.joueurs[S.vainqueurU]||S.joueurs[0],sup=['cheval_robot','papamouth_robot','mamamouth_robot','dragon_robot','oeil_robotique','papamouth','maman','bebe'],autres=melange(Object.keys(ACTEURS).filter(k=>MONSTRES[k]&&!sup.includes(k)&&k!=='bebe_ultime'));
+  // d'abord les monstres rencontrés pendant la partie
+  autres.sort((a,b)=>(S.battus?.[b]?1:0)-(S.battus?.[a]?1:0));const M=[...melange([...sup,...autres.slice(0,9)]),'bebe_ultime'].map(k=>({mon:k,nom:MONSTRES[k].nom,t:ACTEURS[k]}));
+  const T=[...S.joueurs.map((j,i)=>({j:i,h:'souriant',nom:j.nom,t:m[i].join('<br>')})),...phrasesDe(S,9).map((p,i)=>({j:p.j??i%n,h:H[(i+1)%H.length],t:h(p.t)}))],C=melange(CLINS).slice(0,9).map(t=>({clin:t})),L=[];
+  while(M.length||T.length||C.length){if(T.length)L.push(T.shift());if(M.length)L.push(M.shift());if(M.length>T.length&&M.length)L.push(M.shift());if(C.length)L.push(C.shift())}
+  let c=0;for(const b of L)if(!b.clin)b.cote=c++%2;return[{titre:'<h3>Épisode XLVII</h3><h2>La sieste<br>contre-attaque</h2>'},{titre:'<p>La nuit est tombée sur la galaxie. Une famille, un lapin et une carotte ont vaincu le BÉBÉ BAVEUR ULTIME et ses cinq ROBOTS.</p>'},{titre:'<p>Le Bébé dort enfin. Personne ne parle. Personne ne respire. Personne ne marche sur le parquet qui grince.</p>'},{titre:'<p>Mais quelque part, dans le noir, un petit orteil vient de bouger…</p>'},...L,{clin:`Merci à ${h(v.nom)}<br>pour le coup final !`,gros:1},{clin:'Fin',gros:1}]},
+ bloc(b){const e=document.createElement('div');if(b.titre){e.className='couche3 titreS';e.innerHTML=b.titre}
+  else if(b.clin){e.className='couche3 clinS'+(b.gros?' gros':'');e.innerHTML=`<p>${b.clin}</p>`}
+  else{e.className='couche3 rangS '+(b.cote?'droite':'gauche');e.innerHTML=`${b.nom?`<b>${h(b.nom)}</b>`:''}<p>${b.t}</p>`}
+  return e},
+ debout(b){const i=document.createElement('div');i.className='debout3 '+(b.cote?'droite':'gauche');if(b.mon)i.innerHTML=`<img src="${sprite(b.mon)}" alt="">`;else i.innerHTML=this.tete(b.j,b.h);return i},
+ async epilogue(){this.vite=false;arene.hidden=true;couche.innerHTML='';document.body.className='jeu';Musique.couper();Musique.jouer(null);await nuitF();
+  app.innerHTML=`<main class="finale espaceF" data-a="passerFin"><canvas class="etoiles"></canvas><div class="planS"></div><div class="fusS"></div></main>`;const f=$('.espaceF'),plan=$('.planS'),A=43*Math.PI/180,P=HAUT*.8*Math.tan(A);this.etoiles($('.etoiles'));
+  const ici=()=>f.isConnected&&!this.vite;
+  // l'ouverture, puis le logo qui s'enfuit
+  const o=document.createElement('p');o.className='jadis';o.innerHTML='Il n’y a pas si longtemps, dans une poussette<br>pas si lointaine…';f.append(o);BB.mouvement(o,[{opacity:0},{opacity:1,offset:.18},{opacity:1,offset:.84},{opacity:0}],5200,{fill:'both'});await this.attendre(5400);o.remove();if(!ici())return;
+  const mus=['generique','fin','victoire'].find(k=>Musique.url(k));Musique.jouer(mus||null);if(!mus)Bruit.fanfare();
+  const l=new Image();l.src=I('logo');l.className='logoS';f.append(l);BB.mouvement(l,[{transform:'translate(-50%,-50%) scale(2.300)',opacity:1},{transform:'translate(-50%,-50%) scale(.5)',opacity:1,offset:.7},{transform:'translate(-50%,-50%) scale(.06)',opacity:0}],8200,{easing:'cubic-bezier(.12,.6,.4,1)',fill:'both'});await this.attendre(4200);if(!ici())return;
+  // le plan : chaque bloc a sa propre animation et disparaît une fois loin
+  const V=84,LOIN=HAUT*2.700,L=this.suite(),rot=`rotateX(${A}rad)`,part=(e,d0,z=0,droit=false)=>{const T=d=>`perspective(${P}px) ${rot} translate3d(-50%,${-d}px,0)${droit?` rotateX(${-A}rad) translateY(-100%)`:''}`,dist=LOIN+d0;e.style.zIndex=z;return e.animate([{transform:T(-d0),opacity:1},{transform:T(-d0+dist*.72),opacity:1,offset:.72},{transform:T(LOIN),opacity:0}],{duration:dist/V*1000*VITESSE,fill:'both'})};
+  setTimeout(()=>l.remove(),3000*VITESSE);this.passages(f,ici);let dernier=null,z=1;
+  for(let k=0;k<L.length&&ici();k++){const b=L[k],suivants=L.slice(k+1,k+4).filter(x=>x.mon);suivants.forEach(x=>{const i=new Image();i.src=sprite(x.mon);i.decode?.().catch(()=>{})});
+   const e=this.bloc(b);e.style.visibility='hidden';plan.append(e);const hb=e.offsetHeight;e.style.visibility='';const a=part(e,30,++z);a.onfinish=()=>e.remove();dernier=a;
+   if(!b.clin&&!b.titre){const i=this.debout(b);plan.append(i);await i.firstChild.decode?.().catch(()=>{});const q=part(i,30+Math.max(hb,230),z,true);q.onfinish=()=>i.remove();
+    // un petit bond pour saluer
+    const s=i.firstChild;s.animate([{transform:'none'},{transform:'translateY(-7%) rotate(-3deg)'},{transform:'none'},{transform:'translateY(-4%) rotate(3deg)'},{transform:'none'}],{duration:1500,iterations:20,easing:'ease-in-out'})}
+   await this.attendre((Math.max(hb,b.clin?0:230)+(b.titre?60:120))/V*1000)}
+  if(ici()&&dernier)await this.attendre(LOIN*.62/V*1000);
+  // après le générique
+  if(ici()){Musique.jouer(null);await this.attendre(1500);if(ici()){const n=document.createElement('div');n.className='postS';n.innerHTML=`<img src="${I('s_neige')}" alt=""><p></p>`;f.append(n);Bruit.elan();BB.mouvement(n,[{transform:'translateY(110%)'},{transform:'translateY(-4%)',offset:.7},{transform:'none'}],520,{easing:BB.sortir});await this.attendre(900);const p=$('p',n);
+   for(const[t,ms]of[['Vous êtes encore là ?',2100],['C’est fini. Allez vous coucher.',2600]]){if(!ici())break;p.textContent=t;p.className='on';for(let i=0;i<5;i++)Bruit.o(420,620,.06,.09,'triangle',i*.09);await this.attendre(ms)}
+   if(ici()){p.className='';await this.attendre(500);Bruit.e('cri_bebe',{v:.8})||Bruit.cri('bave','bebe');p.textContent='Oh non.';p.className='on';await this.attendre(1700)}}}
+  plan.getAnimations({subtree:true}).forEach(a=>a.cancel())},
+ etoiles(c){c.width=LARG;c.height=HAUT;const g=c.getContext('2d');if(!g)return;for(let i=0;i<340;i++){const r=Math.random()**3*2.100+.5;g.globalAlpha=.35+Math.random()*.65;g.fillStyle=['#fff','#fff','#cfe2ff','#ffe9c0'][i%4];g.beginPath();g.arc(Math.random()*LARG,Math.random()*HAUT,r,0,7);g.fill()}},
+ // la fusée-carotte traverse le ciel, le Bébé Ultime à ses trousses ; puis l'inverse
+ async passages(f,ici){let s=1;await this.attendre(22000);while(ici()){const d=$('.fusS',f);if(!d)return;d.innerHTML=`<div class="fu3">${Fusee.html(S.joueurs)}</div><img class="${s>0?'':'mir'}" src="${sprite('bebe_ultime')}" alt="">`;d.className='fusS'+(s>0?'':' retour');const L=LARG+520;Bruit.b(200,900,1.400,.12);await finDe(BB.mouvement(d,s>0?[{transform:'translate(-520px,60px)'},{transform:`translate(${L}px,-40px)`}]:[{transform:`translate(${L}px,-30px)`},{transform:'translate(-520px,50px)'}],5200,{fill:'both'}),5200);s=-s;await this.attendre(34000)}},
+});
 // ---------- Studio : la scène du jeu, pilotée par editeur.html ----------
 const Studio={
  num:0,actuel:Promise.resolve(),
