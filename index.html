@@ -484,7 +484,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .rouleau{container-type:inline-size;aspect-ratio:6.73}.rouleau span{white-space:nowrap;line-height:1;font-size:min(1em,calc(172cqw/var(--n)))}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='7.7';
+const VERSION='7.8';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -646,9 +646,9 @@ const TROPHEES={
  bijoux:{nom:'La Princesse des bijoux',mini:2,compte:'bijoux',texte:'Le plus de bijoux (au moins 2)'},
  monstres:{nom:'Le Chasseur de Monstres',mini:2,compte:'monstres',texte:'Le plus de monstres vaincus (au moins 2)'},
 };
-// ce que cache un coffre sans monstre, en chances sur 100 ; le reste (6) va aux autres cartes du monde.
-// Une famille impossible à cet endroit (clé déjà trouvée, légendaires tous pris…) laisse sa part aux autres.
-const CHANCES={potion:40,equipement:10,magie:10,fee:10,cle:10,voleur:10,chocobor:2,legendaire:2,autre:6};
+// ce que cache un coffre sans monstre, en chances sur 100 ; le reste (14) va aux autres cartes du monde.
+// Une famille impossible à cet endroit (clé déjà trouvée, légendaires tous pris…) laisse sa part aux autres, sauf au voleur : toujours 1 coffre sur 50.
+const CHANCES={potion:40,equipement:10,magie:10,fee:10,cle:10,voleur:2,chocobor:2,legendaire:2,autre:14};
 const DECORS={foret:'Forêt',desolation:'Désert',ocean:'Océan',entree:'Entrée du donjon',cave:'Cave',tour:'Tour'};
 
 const SITUATIONS={Mondes:{foret:'Forêt enchantée',desolation:'Désert de la Désolation',ocean:'Océan',entree:'Entrée du donjon',cave:"La cave de l'épouvante",tour:'La tour infernale',lune:'Base lunaire'},Combats:{combat:'Combat',combat_chevaux:'Chevaux de feu et de glace',combat_papamouth:'Papamouth',combat_maman:'Mamamouth',combat_bebe:'Bébé Baveur',combat_robots:'Robots de la Lune',combat_oeil:'Œil robotique',combat_ultime:'Bébé Baveur Ultime'},Cartes:{tresor_pos_court:'Carte bonus',tresor_neg_court:'Carte malus',tresor_pos:'Équipement légendaire (version longue)',tresor_neg:'Carte malus (version longue, en secours)',monstre:'Carte monstre',cle:'Clé trouvée'},Moments:{accueil:'Accueil',espace:'Voyage vers la Lune',porte:'Nouveau monde',victoire:'Combat gagné',ko:'Joueur K.O.',trophee:'Trophée gagné',fin:'Victoire finale',generique:'Grand générique'}};
@@ -733,7 +733,9 @@ function objetAuHasard(S,m,ct,ch,main){
   neuf=l=>{const n=l.filter(id=>!pris.has(id));return n.length?n:l},trie=(l,k)=>neuf(l.filter(id=>k.includes(C[id].cat)&&!C[id].leg&&id!=='chocobor')),
   // un monde sans équipement ou sans magie à lui prend ceux des autres
   tout=[...new Set(ct.scenarios[S.scenario].mondes.flatMap(x=>Object.keys(x.cartes||{})))].filter(id=>C[id]),cat=(...k)=>{const l=trie(ici,k);return l.length?l:trie(tout,k)},cle=p.find(id=>C[id]?.cat==='passage');
- const L={potion:['potion'],equipement:cat('arme','casque','bouclier','bijou'),magie:cat('magie'),fee:C.fee?['fee']:[],cle:cle?[cle]:[],voleur:['voleur'],chocobor:['chocobor'].filter(id=>!pris.has(id)),legendaire:Object.keys(C).filter(id=>C[id].leg&&!pris.has(id)),autre:cat('bonus','rubis','allie','accessoire','piege').filter(id=>id!=='potion'&&id!=='voleur')};
+ const L={potion:['potion'],equipement:cat('arme','casque','bouclier','bijou'),magie:cat('magie'),fee:C.fee?['fee']:[],cle:cle?[cle]:[],chocobor:['chocobor'].filter(id=>!pris.has(id)),legendaire:Object.keys(C).filter(id=>C[id].leg&&!pris.has(id)),autre:cat('bonus','rubis','allie','accessoire','piege').filter(id=>id!=='potion'&&id!=='voleur')};
+ // le voleur est tiré à part : sa chance ne grossit jamais avec les cartes indisponibles
+ if(C.voleur&&ch.voleur>0&&Math.random()*Object.values(ch).reduce((n,v)=>n+v,0)<ch.voleur)return 'voleur';
  const F=Object.keys(L).filter(k=>ch[k]>0&&(L[k]=L[k].filter(id=>C[id])).length);let r=Math.random()*F.reduce((n,k)=>n+ch[k],0),f=F[F.length-1];for(const k of F)if((r-=ch[k])<0){f=k;break}
  const id=L[f][hasard(L[f].length)];if(f==='cle')p.splice(p.indexOf(id),1);return id}
 function garnir(S,m,ct){
