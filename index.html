@@ -429,7 +429,7 @@ body:has(#arene:not([hidden])) #faune,body:has(.bbCoffre) #faune,body:has(.bbEnt
 .photo-j{grid-template-columns:560px 236px}.prises{grid-template-columns:1fr 1fr;gap:10px}.prises button{width:110px;height:96px;padding:0;overflow:hidden}.prises img{height:88px}.photo-j h2 small{display:block;font:600 21px/1.25 var(--tx);color:#c9d6f2;margin-top:2px}.photo-j.fini{grid-template-columns:auto}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='4.8';
+const VERSION='4.9';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -3132,8 +3132,8 @@ const Histoire={
  mouille(r){const e=document.createElement('div');e.className='coule';e.innerHTML='<svg viewBox="0 0 160 150"><path d="M10 44Q14 4 80 4 146 4 150 44 152 84 140 84 130 84 128 58 122 132 110 134 98 134 98 66 90 98 78 98 66 98 64 62 58 112 46 112 34 112 34 56 28 78 20 78 8 78 10 44z" fill="#a9ecff" fill-opacity=".8" stroke="#2a7fa8" stroke-width="5" stroke-linejoin="round"/><path d="M34 26Q50 14 72 14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>';this.co(r).append(e)},
  c_joue(r){this.fermer();const e=document.createElement('div');e.className='joueB';this.co(r).append(e);Bruit.b(700,300,.2,.4);Fx.eclat(centre(e).x,centre(e).y,{n:8,c:['#a9ecff','#e8fbff'],vit:3,lum:false})},
  c_son(n){this.fermer();n==='hurle'?Bruit.cri('morsure','loup',true):n==='bebe'?Bruit.cri('bave','bebe'):Bruit[n]?.()},
- async c_prout(k){this.fermer();const g=k==='grave',x=k==='enorme';// la sonnette du donjon joue le son fourni ; plus grave, puis énorme
-  if(!(this.scene==='monde4'&&Bruit.siens.has('pet')&&Bruit.e('pet',{r:g?.8:x?.58:1,v:x?1.5:1,flou:.02})))Bruit.prout(g?.75:x?.6:1,x?1.1:g?.6:.42);if(x)secousse(this.e,1);await this.p(x?1100:g?650:500)},
+ async c_prout(k){this.fermer();const g=k==='grave',x=k==='enorme';// son fourni : tel quel, plus grave, ou énorme (surprise de la sonnette et Bébé Baveur)
+  const bb=this.scene==='bebe';if(!(Bruit.siens.has('pet')&&Bruit.e('pet',{r:g?.8:x||bb?.58:1,v:x||bb?1.5:1,flou:.02})))Bruit.prout(g?.75:x?.6:1,x?1.1:g?.6:.42);if(x)secousse(this.e,1);await this.p(x?1100:g?650:500)},
  async c_indice(...a){const x=a[a.length-1];let n=a[0];const[,t1,t2]=x.brut.split('|').map(s=>s.trim());n=n.trim();this.fermer();const d=document.createElement('div');d.className='indice';d.innerHTML=`<div class="rayons"></div><div class="obj">${n==='peinture'&&this.peinture?`<img class="vraie" src="${this.peinture}" alt="">`:OBJETS[n]||''}</div><div class="ff plein"><div class="ffC"><b></b><p></p></div><i></i></div>`;$('b',d).textContent=t1;$('p',d).textContent=t2;this.e.append(d);Bruit.air([523,659,784,1047],.09,.2,'square');Bruit.air([262,330,392,523],.09,.14,'triangle');
   await this.an($('.obj',d),[{transform:'translateY(60%) scale(.2) rotate(-30deg)',opacity:0},{transform:'translateY(-5%) scale(1.1) rotate(4deg)',opacity:1,offset:.6},{transform:'none'}],620);await this.p(900);if(!this.saut){$('.ff',d).classList.add('fini');await new Promise(r=>this.suite=r);this.suite=null;Bruit.o(880,1180,.06,.12,'square')}await this.an(d,[{opacity:1},{opacity:0}],220);d.remove()},
  async c_fond(r){this.fermer();const c=this.co(r);Bruit.o(300,120,.6,.12);await this.an(c,[{transform:'none'},{transform:'scale(1.13,.86) skewX(5deg)'}],700);c.style.transform='scale(1.13,.86) skewX(5deg)'},
