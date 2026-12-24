@@ -540,7 +540,7 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.3';
+const VERSION='9.3.1';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -4908,7 +4908,8 @@ const Manettes={
    B:b&&{f:b.file,th:Object.fromEntries(b.eq.map(i=>[i,Math.round(b.j[i].th*25)/25])),pv:Object.fromEntries(b.eq.map(i=>[i,b.j[i].pv])),ko:b.eq.filter(i=>b.j[i].ko),e:b.pvE,tm:Math.round(b.tm*25)/25}}},
  battre(){const n=performance.now();for(const o of[...this.l.values()])if(n-o.vu>7000){try{o.c.close()}catch(e){}this.partir(o)}
   if(!this.l.size)return;this.visages();const tous=m=>{for(const o of this.l.values())try{o.c.send(m)}catch(e){}};
-  if(S!==this.dernier){this.dernier=S;if(S){const{hist,avant,evts,pioches,sol,...r}=S;tous({t:'S',S:{...r,sol:Object.fromEntries(Object.keys(sol||{}).map(k=>[k,1]))}})}else tous({t:'S',S:null})}
+  // rien n'est envoyé pendant une animation : l'iPhone ne dévoile ni le monstre ni la carte d'un coffre avant son ouverture
+  if(S!==this.dernier&&(!occupe||!S||!this.dernier)){this.dernier=S;if(S){const{hist,avant,evts,pioches,sol,...r}=S;tous({t:'S',S:{...r,sol:Object.fromEntries(Object.keys(sol||{}).map(k=>[k,1]))}})}else tous({t:'S',S:null})}
   const u=JSON.stringify(this.vue());if(u!==this.dernierU||n-(this.tU||0)>2000){this.dernierU=u;this.tU=n;tous({t:'u',u})}
   if(!occupe)for(const j in this.attente){const{m,n:d}=this.attente[j];delete this.attente[j];if(n-d<6000){this.faire(+j,m);if(occupe)break}}},
  // les têtes sont des photos privées : elles passent directement d'un appareil à l'autre
@@ -4981,18 +4982,18 @@ const Manette={
    tetiere=`<header>${this.tete(J.fig)}<div><b>${h(J.nom)}${u.av?`<em>Niv. ${niveauDe(xpDe(J))}</em>`:''}</b><div class="mB ${pv<mx*.3?'mBas':''} ${duelP(j)}"><u><i style="transform:scaleX(${pv/mx})"></i></u><span>${pv}</span></div>${u.B?'<div class="mT"><i></i></div>':''}</div><span class="mOr">${J.or||0}${piece}</span></header>`;
   const o=this.ouv,duel=S.combat,rev=duel?.atb?u.B&&!u.B.ko.includes(j):true,nS=Sac.nombre(J);let M;
   if(o==='equip')M=this.equip(J,t);else if(o==='sac')M=this.sac(J);else if(o?.startsWith('objet-'))M=this.objet(J,+o.slice(6),j);
-  else if(duel?.atb)M=this.duel(J,j,u,o);else if(duel)M=j===S.actif&&duel.tour==='attaque'?this.simple(J,u):this.attente(h(MONSTRES[duel.id]?.nom||''));
+  else if(duel?.atb)M=this.duel(J,j,u,o);else if(duel)M=j===S.actif&&duel.tour==='attaque'?this.simple(J,u):this.attente('');
   else if(j!==S.actif)M=this.attente('Au tour de '+h(S.joueurs[S.actif].nom),this.tete(S.joueurs[S.actif].fig,'gd'));
   else if(S.vu)M=`<main class="mL"><div class="mG">${S.vu.cartes.map(id=>this.tuile(id,def(id).nom,'')).join('')}</div></main><footer><button class="btn grand" data-m="fermer">Fermer</button></footer>`;
   else if(S.choix)M=`<main class="mC">${this.grande(S.choix.id)}<div class="mD"><button class="btn grand" data-m="piege:0">Subir</button><button class="btn grand" data-m="piege:1">Foulard</button></div></main>`;
-  else if(u.bo)M=this.boutique(J);else if(S.etape==='aller'&&S.depl)M=this.carte(j);
+  else if(u.bo)M=this.boutique(J);else if(S.etape==='aller'&&S.depl)M=u.occ?this.attente('',face(S.dernier||6)):this.carte(j);
   else if(S.etape==='de'){const l=S.phase==='jeu'&&peutAcheter(S);M=`<main class="mC"><button class="mDe" data-m="lancer" ${u.occ?'disabled':''} aria-label="Lancer le dé">${face(S.dernier||6)}<span>Lancer</span></button>${l?`<button class="btn" data-m="boutique:1">Boutique</button>`:''}</main>`}
   else M=this.attente('',face(S.dernier||6));
   return tetiere+M+(rev&&!/<footer/.test(M)?`<footer><button class="btn ${o==='equip'?'on':''}" data-m="ouvrir:equip">${IC.epee}Équipement</button><button class="btn ${o==='sac'||o?.startsWith('objet')?'on':''}" data-m="ouvrir:sac">${IC.sac}Inventaire${nS?`<i>${nS}</i>`:''}</button></footer>`:'')},
  tuile:(id,n,att,ext='',cl='')=>`<button class="mI ${cl}" ${att}><img src="${image(id)}" alt=""><u>${h(n)}</u>${ext}</button>`,
  grande:id=>`<div class="mGr"><img src="${image(id)}" alt=""><h2>${h(def(id).nom)}</h2><p>${h(texteDe(def(id)))}</p></div>`,
  lots(J,f){const g=new Map();J.inv.forEach((x,i)=>{if(!def(x.id)||!f(x))return;const y=g.get(x.id);if(y)y.n+=1;else g.set(x.id,{id:x.id,i,n:x.u>1?x.u:1})});return[...g.values()]},
- duel(J,j,u,o){const b=u.B,x=S.combat.atb,m=MONSTRES[S.combat.id]||def(S.combat.id);if(!b)return this.attente(h(m.nom));if(!x.equipe.includes(j))return this.attente(h(m.nom));const pret=b.f.includes(j),ko=b.ko.includes(j),cop=k=>x.equipe.filter(i=>i!==j&&(k||!b.ko.includes(i))),
+ duel(J,j,u,o){const b=u.B,x=S.combat.atb,m=MONSTRES[S.combat.id]||def(S.combat.id);if(!b)return this.attente('');if(!x.equipe.includes(j))return this.attente(h(m.nom));const pret=b.f.includes(j),ko=b.ko.includes(j),cop=k=>x.equipe.filter(i=>i!==j&&(k||!b.ko.includes(i))),
    E=`<div class="mE"><b>${h(S.combat.forme===2?NOM_EXTRA:m.nom)}</b><div class="mB mRouge"><u><i style="transform:scaleX(${b.e/x.max})"></i></u><span>${b.e}</span></div></div>`,eq=x.equipe.length>1?`<div class="mEq">${x.equipe.filter(i=>i!==j).map(i=>`<div class="${b.ko.includes(i)?'ko':''}">${this.tete(S.joueurs[i].fig)}<div class="mB"><u><i style="transform:scaleX(${(b.pv[i]||0)/heros(S.joueurs[i],ct).max})"></i></u></div></div>`).join('')}</div>`:'';
   if(ko)return`<main class="mC">${E}<h1>K.O.</h1>${eq}</main>`;
   const ret='<footer><button class="btn clair" data-m="retour">Retour</button></footer>',L={magie:q=>LISTES.magie(q)||ciblesAide(S,j,q,ct).length>0,objet:LISTES.objet,don:q=>donnable(q,ct)&&cop(potion(q,ct)).length>0};
