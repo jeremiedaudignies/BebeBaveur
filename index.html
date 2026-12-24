@@ -543,10 +543,12 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 #arene .lutteur::after{left:14%;right:14%;bottom:-2.6%;height:7.5%;background:radial-gradient(closest-side,rgba(0,0,0,.82),rgba(0,0,0,.38) 55%,transparent)}#arene .osc>img:first-child{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 #arene .vole .osc{translate:0 -9%}#arene .vole::after{left:26%;right:26%;opacity:.6}.vole .ombreP{opacity:.22}.aTerre .ombreP{display:none}#arene .garde .osc>img:first-child{filter:drop-shadow(0 0 10px #bfe6ff) drop-shadow(0 0 22px #5fb4ff)}#arene .charme .osc>img:first-child{filter:hue-rotate(280deg) saturate(1.3) drop-shadow(0 0 22px #ff5fa8)}#arene .poison .osc>img:first-child{filter:sepia(.5) hue-rotate(55deg) saturate(1.7)}#arene .aTerre .osc>img:first-child{filter:none}
 .lui[data-bas] .osc>img:first-child,.lui[data-bas] .ombreP{translate:0 var(--bas)}
+
+.pantin{position:absolute;z-index:1;pointer-events:none;max-width:none}.osc.articule>img:first-child{opacity:0!important}.tenue .osc.articule>.arme{visibility:hidden}#arene .garde .pantin{filter:drop-shadow(0 0 8px #bfe6ff) drop-shadow(0 0 16px #5fb4ff)}#arene .poison .pantin{filter:sepia(.5) hue-rotate(55deg) saturate(1.7)}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.4';
+const VERSION='9.5';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1932,6 +1934,7 @@ async function impactCommun(
     o = osc(id),
     c = centre(el, 0.5, 0.56),
     r = rect(el);
+  if (id === '#moi' && !garde) Pantin.geste('touche');
   const distance = (garde ? 10 : fort ? 55 : 33) * sens;
   const col = garde ? COUL.glace : COUL[element] || (fort ? COUL.or : COUL.coup);
   if (!garde) Bruit.choc(fort ? 1.32 : 0.86, COUL[element] ? 0.65 : 1);
@@ -1984,6 +1987,7 @@ async function frapper(x) {
     k = x.arme ? cle(x.arme, def(x.arme)) : null,
     ctr = centre(lui);
   if (k === 'pistolet' || k === 'fusil' || Tirs[k]) {
+    if (Pantin.geste('tir')) await dodo(180);
     BB.mouvement(
       moi,
       [
@@ -1994,7 +1998,7 @@ async function frapper(x) {
       360
     );
     await dodo(108);
-    const a = centre(ar, 1, 0.35);
+    const a = Pantin.bout() || centre(ar, 1, 0.35);
     if (Tirs[k]) return Tirs[k](a, ctr);
     Bruit.tir();
     await Fx.projectile(a, ctr, 'or', 150);
@@ -2002,6 +2006,7 @@ async function frapper(x) {
   }
   const d = (ctr.x - centre($('#moi')).x) * (k ? 0.6 : 0.68);
   Bruit.elan();
+  Pantin.geste(!k ? 'poing' : k === 'harpon' ? 'estoc' : 'attaque');
   BB.mouvement(
     moi,
     [
@@ -2040,6 +2045,7 @@ async function frapper(x) {
 async function sortilege(id, vers) {
   const e = def(id).effets.find((o) => o.e)?.e || 'or',
     o = osc('#moi');
+  if (Pantin.geste('incante', undefined, { c: COUL[e] })) await dodo(420);
   const a = centre($('#moi'), 0.8, 0.35),
     b = centre($(vers));
   BB.mouvement(
@@ -2055,7 +2061,7 @@ async function sortilege(id, vers) {
   await dodo(165);
   // la baguette accompagne le sort : elle scintille, puis éclate avec lui
   const mag = S.combat && multi(S.joueurs[acteur()], ct) > 1 && Bruit.e('baguette_magique', { flou: 0 });
-  if (mag) for (let i = 0; i < 3; i++) setTimeout(() => { const p = centre($('#arme'), 0.85, 0.15); Fx.eclat(p.x, p.y, { n: 16, c: ['#fff', '#f0c9ff', '#c26bff', '#7a2fd0'], vit: 5, haut: 1, g: 0.05, s: 10, v: 34 }); }, i * 90 * VITESSE);
+  if (mag) for (let i = 0; i < 3; i++) setTimeout(() => { const p = Pantin.bout() || centre($('#arme'), 0.85, 0.15); Fx.eclat(p.x, p.y, { n: 16, c: ['#fff', '#f0c9ff', '#c26bff', '#7a2fd0'], vit: 5, haut: 1, g: 0.05, s: 10, v: 34 }); }, i * 90 * VITESSE);
   Bruit.sort(e);
   if (e === 'foudre') {
     Fx.eclair({ x: b.x - 54, y: 0 }, b);
@@ -4892,6 +4898,64 @@ Object.assign(Histoire,{
  async c_extra(){this.fermer();this.formeU=2;const i=$('img',this.co('monstre'));if(!i)return;if(this.rapide){this.monstre='bebe_ultime';return this.trois()}await Ultime.muer(i,2,ms=>this.p(ms));this.srcM=i.src;secousse(this.e,1.500);await this.p(900)},
 });
 ETATS.add('extra');
+// ---------- Figurines articulées : les bras pivotent à l'épaule et tiennent l'arme et le bouclier ----------
+// Repère : la figurine d'origine, haute de 1150. r et l : coin de l'image du bras, puis épaule et main.
+const BRAS={f3:{w:590,r:[453,285,504.9,354.5,531.1,679.6],l:[0,267,128.6,354.5,47.6,661.7]},f2:{w:530,r:[404,289,441.8,337.8,496.6,670.1],l:[0,283,104.8,337.8,45.3,661.7]},f4:{w:530,r:[404,288,441.8,337.8,496.6,670.1],l:[0,281,104.8,337.8,45.3,661.7]},f1:{w:530,r:[404,289,441.8,337.8,496.6,670.1],l:[0,283,104.8,337.8,45.3,661.7]}};
+// tenue de chaque arme : direction de la pointe sur le dessin (degrés), poignée (x, y), longueur, 1 = dessin retourné
+const TENUE={dague:[-40,.16,.82,.27],hachette:[-60,.2,.74,.3],sabre:[-30,.1,.82,.38],epee_bois:[-32,.1,.82,.36],masse:[-62,.14,.86,.38],glaive:[-30,.2,.74,.37],fusil:[-26,.3,.56,.5,1],pistolet:[-5,.12,.75,.25],hache1:[-60,.14,.84,.39],hache2:[-60,.17,.82,.4],harpon:[148,.52,.48,.5],epee_leg:[-30,.1,.82,.43],pistolet_laser:[-6,.13,.74,.28],baguette_magique:[-57,.14,.85,.38],lance_roquettes:[-12,.3,.76,.46],sabre_laser:[-48,.1,.9,.45],mitraillette:[-6,.3,.8,.42]};
+const REPOSB={R:-28,L:10,p:-30},pz=(R,L,p)=>({R,L,p});
+// gestes : instant en ms, bras avant, bras arrière, poignet
+const GESTES={
+ attaque:[[0,REPOSB],[200,pz(-168,38,40)],[250,pz(-172,42,46)],[355,pz(-62,62,68)],[460,pz(-42,58,70)],[760,REPOSB]],
+ estoc:[[0,REPOSB],[200,pz(28,-20,-36)],[250,pz(32,-24,-40)],[355,pz(-88,50,80)],[470,pz(-86,48,78)],[760,REPOSB]],
+ poing:[[0,REPOSB],[200,pz(38,-50,0)],[250,pz(44,-56,0)],[355,pz(-92,40,0)],[450,pz(-90,38,0)],[760,REPOSB]],
+ tir:[[0,REPOSB],[170,pz(-84,-30,76)],[290,pz(-84,-30,76)],[340,pz(-100,-26,72)],[520,pz(-84,-28,76)],[900,pz(-82,-26,74)],[1150,REPOSB]],
+ incante:[[0,REPOSB],[300,pz(-150,150,82)],[430,pz(-158,158,86)],[570,pz(-92,36,62)],[850,pz(-92,34,62)],[1150,REPOSB]],
+ leve:[[0,REPOSB],[260,pz(-150,150,82)],[850,pz(-156,156,84)],[1150,REPOSB]],
+ donne:[[0,REPOSB],[180,pz(-96,20,20)],[600,pz(-88,16,20)],[850,REPOSB]],
+ touche:[[0,REPOSB],[90,pz(-120,118,20)],[330,pz(-70,80,0)],[700,REPOSB]],
+ panique:[0,1,2,3,4,5,6].map(i=>[i*110,i%2?pz(-150,120,80):pz(-110,160,60)]),
+ victoire:[[0,REPOSB],[280,pz(-172,170,84)],[520,pz(-148,148,60)],[780,pz(-174,172,86)],[1030,pz(-148,148,60)],[1280,pz(-172,170,84)],[2600,pz(-160,158,72)]],
+};
+const Pantin={
+ l:new Map(),im:{},
+ img(u){let i=this.im[u];if(!i){i=this.im[u]=new Image();i.src=u}return i.complete&&i.naturalWidth?i:null},
+ // chaque combattant de l'équipe reçoit une toile posée sur son image
+ poser(){this.l.clear();document.querySelectorAll('#arene .lutteur:not(.lui)').forEach(e=>{const i=e.dataset.j!=null?+e.dataset.j:S.actif,J=S.joueurs[i],f=J&&BRAS[J.fig];if(!f)return;const o=$('.osc',e),c=document.createElement('canvas');$('.pantin',o)?.remove();c.className='pantin';o.append(c);this.l.set(i,{i,e,o,c,f,fig:J.fig,img:$('img',o),corps:new Map(),pose:{...REPOSB},ph:i*1.7})});
+  if(this.tourne||!this.l.size)return;this.tourne=true;let av=performance.now();const q=n=>{if(arene.hidden||!this.l.size){this.tourne=false;this.l.clear();return}const dt=Math.min(.1,(n-av)/1000);av=n;for(const[i,p]of this.l){if(!p.e.isConnected){this.l.delete(i);continue}try{this.dessiner(p,n,dt)}catch(x){console.error(x);p.o.classList.remove('articule');p.c.remove();this.l.delete(i)}}requestAnimationFrame(q)};requestAnimationFrame(q)},
+ de(i=acteur()){return arene.hidden?null:this.l.get(i)||null},
+ geste(k,i=acteur(),x={}){const p=this.de(i);if(p?.pret)p.g={k,t0:performance.now(),de:{...p.pose},...x};return!!p?.pret},
+ tous(k){for(const p of this.l.values())if(!p.e.classList.contains('aTerre'))this.geste(k,p.i)},
+ // le bout de l'arme, en coordonnées d'écran
+ bout(i=acteur()){const p=this.de(i);if(!p?.pret||!p.pointe)return null;const r=rect(p.c);return{x:r.left+r.width*p.pointe[0],y:r.top+r.height*p.pointe[1]}},
+ // le corps sans ses bras, préparé une fois par expression
+ corps(p){const i=p.img,u=i.src;if(p.corps.has(u))return p.dern=p.corps.get(u);const m=this.img(I(`bras_${p.fig}_m`));if(!m||!i.complete||!i.naturalWidth)return p.dern;const w=i.naturalWidth,h=i.naturalHeight,brut=Math.abs(h/w-1150/p.f.w)<.06,y0=brut?0:h*TETE_H/FIG_H,k=(h-y0)/1150,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='destination-out';g.drawImage(m,0,y0,w,h-y0);
+  g.globalCompositeOperation='destination-over';g.fillStyle='#100f12';for(const[b,s]of[[p.f.r,-1],[p.f.l,1]]){g.beginPath();g.ellipse((b[2]+s*22)*k,y0+(b[3]-5)*k,21*k,42*k,0,0,7);g.fill()}
+  if(p.corps.size>3)p.corps.delete(p.corps.keys().next().value);p.corps.set(u,p.dern={c,w,h,y0,k});return p.dern},
+ pose(p,n,dt){const C=p.e.classList,base=C.contains('aTerre')?pz(-70,60,-20):C.contains('garde')?pz(-78,-74,-34):REPOSB;const G=p.g&&GESTES[p.g.k];if(G){const t=(n-p.g.t0)/VITESSE;if(t<G[G.length-1][0]){let i=0;while(G[i+1][0]<t)i++;const[a,A0]=G[i],[b,B1]=G[i+1],A=i?A0:p.g.de,u0=Math.max(0,Math.min(1,(t-a)/(b-a))),u=i===2&&/attaque|estoc|poing/.test(p.g.k)?u0**3:u0*u0*(3-2*u0);for(const q in REPOSB)p.pose[q]=A[q]+(B1[q]-A[q])*u;return}if(p.g.k!=='victoire')p.g=null;else return}
+  const u=1-Math.exp(-dt*11/VITESSE);for(const q in base)p.pose[q]+=(base[q]-p.pose[q])*u},
+ // l'équipement porté est relu quatre fois par seconde
+ equiper(p,n){if(n-(p.tE||0)<250)return;p.tE=n;const J=S?.joueurs[p.i],cb=S?.combat;if(!J||!cb)return;const a=armeContre(J,def(cb.id),ct).id,k=a&&cle(a,def(a));p.arme=k&&TENUE[k]&&SPRITES.has(k)?k:null;p.e.classList.toggle('tenue',!!p.arme||!a);const b=porte(J,'bouclier',ct),kb=b&&cle(b.id,def(b.id));p.ecu=kb&&SPRITES.has(kb)?kb:null},
+ dessiner(p,n,dt){this.equiper(p,n);this.pose(p,n,dt);const B=this.corps(p),r=this.img(I(`bras_${p.fig}_r`)),l=this.img(I(`bras_${p.fig}_l`));if(!B||!r||!l)return;
+  const bw=p.o.clientWidth,bh=p.o.clientHeight;if(!bw)return;const s=Math.min(bw/B.w,bh/B.h),w=B.w*s,h=B.h*s,Z=Math.min(1.5,ECH*(devicePixelRatio||1)),X0=bw/2-h*.66,Y0=bh-h*1.42,CW=h*1.32,CH=h*1.46,c=p.c,W=Math.round(CW*Z),H=Math.round(CH*Z);
+  if(c.width!==W||c.height!==H){c.width=W;c.height=H;c.style.cssText=`left:${X0}px;top:${Y0}px;width:${CW}px;height:${CH}px`}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);const f=s*B.k,terre=p.e.classList.contains('aTerre'),vie=terre?0:Math.sin(n/310+p.ph),e=1+vie*.006;
+  const T=()=>g.setTransform(Z*f/e,0,0,Z*f*e,Z*(bw/2-X0-p.f.w/2*f/e),Z*(bh-Y0-1150*f*e));T();
+  const haut=1150*FIG_H/460,bras=(b,im,a,o)=>{g.save();g.translate(b[2],b[3]);g.rotate((a+vie*(o==='r'?1.6:-1.6))*Math.PI/180);g.translate(-b[2],-b[3]);
+    if(o==='r'&&p.arme&&!terre){const q=TENUE[p.arme],i=this.img(sprite(p.arme));if(i){const L=q[3]*haut,z=L/Math.hypot(i.naturalWidth,i.naturalHeight),iw=i.naturalWidth*z,ih=i.naturalHeight*z;g.save();g.translate(b[4],b[5]);g.rotate((8+p.pose.p-q[0])*Math.PI/180);const m=g.getTransform(),t=q[0]*Math.PI/180,bx=Math.cos(t)*L*.8,by=Math.sin(t)*L*.8;p.pointe=[(m.a*bx+m.c*by+m.e)/W,(m.b*bx+m.d*by+m.f)/H];g.save();if(q[4])g.scale(-1,1);g.drawImage(i,q[4]?-iw*(1-q[1]):-iw*q[1],-ih*q[2],iw,ih);g.restore();g.restore()}}
+    g.drawImage(im,b[0],b[1]);
+    if(o==='l'&&p.ecu&&!terre){const i=this.img(sprite(p.ecu));if(i){const L=.25*haut,iw=L*i.naturalWidth/i.naturalHeight;g.save();g.translate(b[4]+10,b[5]-60);g.rotate(-a*.72*Math.PI/180);g.drawImage(i,-iw/2,-L/2,iw,L);g.restore()}}g.restore()};
+  const P=p.pose,garde=p.e.classList.contains('garde'),der=P.R<-112;if(!garde)bras(p.f.l,l,P.L,'l');if(der)bras(p.f.r,r,P.R,'r');
+  g.drawImage(B.c,0,-B.y0/B.k,B.w/B.k,B.h/B.k);if(!der)bras(p.f.r,r,P.R,'r');if(garde)bras(p.f.l,l,P.L,'l');
+  // la boule de magie grandit entre les mains, puis part avec le bras
+  if(p.g?.k==='incante'){const t=(n-p.g.t0)/VITESSE;if(t>90&&t<590){const u=Math.min(1,(t-90)/330),lance=Math.max(0,(t-430)/160),x=p.f.w/2+lance*330,y=-150-B.y0/B.k*.35+lance*560,R=(40+90*u)*(1+.08*Math.sin(n/30)),q=g.createRadialGradient(x,y,2,x,y,R),K=p.g.c||COUL.or;q.addColorStop(0,'#fff');q.addColorStop(.4,K[1]||'#ffd04a');q.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='lighter';g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.globalCompositeOperation='source-over'}}
+  if(!p.pret){p.pret=true;p.o.classList.add('articule')}},
+};
+{const f=areneOuvre;areneOuvre=function(){f();Pantin.poser()};
+ const v=Anim.victoire;Anim.victoire=function(...a){Pantin.tous('victoire');return v.apply(this,a)};
+ const e=Anim.evasion;Anim.evasion=function(x,...a){Pantin.geste('panique',x.j);return e.call(this,x,...a)};
+ const r=Anim.retrait;Anim.retrait=function(x,...a){if(!x.ko)Pantin.geste('panique',x.j);return r.call(this,x,...a)};
+ const j=Anim.atbJ;Anim.atbJ=function(x,...a){if(['aide','areuh','soin','charme','carapace'].includes(x.k))Pantin.geste('leve',x.j);else if(x.k==='don')Pantin.geste('donne',x.j);return j.call(this,x,...a)}}
 // ---------- Manettes : l'iPad garde la partie, chaque iPhone commande un joueur ----------
 // Liaison directe entre appareils (WebRTC). Un service public (PeerJS) ne sert qu'à les présenter l'un à l'autre.
 const PREFIXE='bebebaveur-',charger1=u=>new Promise((r,x)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>x(Error(u));document.head.append(s)});
