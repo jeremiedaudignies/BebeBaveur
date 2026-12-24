@@ -504,9 +504,33 @@ body.studio .voile{z-index:90}
 body:has(>.scene) #fx{z-index:75}.m-bebe_ultime .co{width:590px;height:430px}.ult3d{position:absolute;left:50%;top:50%;translate:-50% -50%;width:110%;height:auto;pointer-events:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.4))}.ult3d.forme2{width:140%}.lui.ultC{z-index:0}.lui.ultC::after{display:none}
 .riT{position:absolute}.mathsH{position:absolute;z-index:18;font-family:'Lora',serif;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 0 4px #14264a,0 0 14px #2f7bff,0 3px 0 #14264a}
 .combatH{position:absolute;inset:0;z-index:40;overflow:hidden;background:radial-gradient(#7d1414,#18040a 72%);display:grid;place-items:center}.combatH>*{grid-area:1/1}.combatH img{height:62%;z-index:1}.combatH b{z-index:2;align-self:end;margin-bottom:6%;font:700 84px var(--ti);color:#ffe08a;text-shadow:0 5px 0 #3a0808}
+
+/* choix des manettes, code à scanner */
+.choixM button{width:auto!important;padding:0 24px!important;border-radius:26px!important}.telJ{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:#2fa84f;border:3px solid #fff;display:grid;place-items:center;color:#fff}.telJ svg{width:26px;height:26px}.heros .fig{position:relative}
+.qrF{display:flex;gap:44px;align-items:center;justify-content:center}.qrC{width:400px;height:400px;background:#fff;border-radius:18px;display:grid;place-items:center;color:#14264a;font-weight:600;font-size:24px;text-align:center;overflow:hidden}.qrC svg{width:100%;height:100%;display:block}.qrF ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.qrF li{display:grid;grid-template-columns:70px 190px 40px;align-items:center;gap:14px;font-size:25px;opacity:.55}.qrF li.la{opacity:1}.qrF li img{width:70px;height:70px;object-fit:contain}.qrF li i{width:36px;height:36px;color:#6fe08a}.qrF li svg{width:100%;height:100%}.lance svg.ic,.lance span svg{width:34px;height:34px;vertical-align:-7px;margin-right:8px}
+/* écran de l'iPhone */
+html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transform:none;width:100%;height:auto;min-height:100dvh;overflow:auto;background:#0d1a38;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#man{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));gap:10px;color:#fff;font:500 17px/1.35 'Fira Sans',sans-serif;background:radial-gradient(circle at 50% 0,#24438c,#0d1a38 70%)}
+#man button{font-family:inherit;-webkit-tap-highlight-color:transparent}#man header{display:flex;align-items:center;gap:12px}#man header>div{flex:1;min-width:0}#man header b{display:flex;align-items:baseline;gap:10px;font:700 21px var(--ti)}#man header em{font:500 14px 'Fira Sans',sans-serif;color:#b9cdf5}
+.mTete{width:62px;height:62px;object-fit:contain}.mTete.gd{width:min(46vmin,210px);height:min(46vmin,210px)}.mOr{display:flex;align-items:center;gap:5px;font:700 20px var(--ti);color:#ffe27a}.mOr .ic{width:24px;height:24px}
+.mB{position:relative;height:20px;border-radius:10px;background:#07102a;overflow:hidden;border:2px solid #4d6bb0}.mB i,.mT i{position:absolute;inset:0;background:#2fb14e;transform-origin:0 50%;transition:transform .25s}.mB.mBas i{background:#ff9b2f}.mB.mRouge i{background:#e0383a}.mB span{position:absolute;inset:0;display:grid;place-items:center;font:600 13px/1 'Fira Sans',sans-serif;text-shadow:0 1px 2px #000}.mT{position:relative;height:9px;margin-top:4px;border-radius:5px;background:#07102a;overflow:hidden}.mT i{background:#5fb4ff;transition:transform .14s linear}
+#man main{flex:1;min-height:0}.mC{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}.mC p{margin:0;font-size:21px;color:#dbe6ff}.mC p .ic{width:26px;height:26px;vertical-align:-5px}#man h1{margin:0;font:700 30px var(--ti)}.mL{overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}.mL h3{margin:6px 0 0;font:700 19px var(--ti);color:#ffe08a}.mL>p{margin:0;opacity:.7}
+#man footer{display:flex;gap:10px}#man footer .btn{flex:1;min-width:0;height:56px;padding:0 10px;font-size:17px;position:relative;display:flex;align-items:center;justify-content:center;gap:8px}#man footer .btn svg{width:24px;height:24px}#man footer .btn i{font-style:normal;background:#d8262f;color:#fff;border-radius:12px;min-width:24px;padding:0 6px;font-size:15px}#man footer .btn.on{outline:3px solid #fff}
+.mQ{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:420px;margin:0 auto}.mQ button{background:#1c3470;border:3px solid #6b8ede;border-radius:20px;color:#fff;padding:14px 8px;display:grid;justify-items:center;gap:8px;font-size:19px}.mQ button:disabled{opacity:.35}.mQ .mTete{width:96px;height:96px}
+.mSuite{width:min(76vmin,320px);aspect-ratio:1;border-radius:50%;border:6px solid #fff3c0;background:radial-gradient(#ffe27a,#e09a1a);color:#3a2404;font:700 44px var(--ti)!important;box-shadow:0 12px 0 #8a5a0c}.mSuite:active{transform:translateY(8px);box-shadow:0 4px 0 #8a5a0c}
+.mDe{border:0;background:none;color:#ffe27a;display:grid;justify-items:center;gap:22px;font:700 34px var(--ti)!important;align-self:center}.mDe .fc,#man .mC>.fc{width:min(48vmin,210px);height:min(48vmin,210px)}.mDe:disabled{opacity:.5}.mDe:active{transform:scale(.94)}#man .mC>.fc{opacity:.5}
+.mM{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:270px}.mA{border-radius:18px;border:3px solid #fff3c0;background:linear-gradient(#ffd766,#d8921c);color:#3a2404;font-weight:700;font-size:20px;display:grid;place-content:center;justify-items:center;gap:6px}.mA svg{width:42px;height:42px}.mA img{width:42px;height:42px;object-fit:cover;border-radius:9px}.mA:disabled{filter:grayscale(.9) brightness(.6)}.mA:active{transform:scale(.96)}.mE{width:100%;flex:none;display:grid;gap:6px;text-align:center;font:700 19px var(--ti)}.mEq{display:flex;gap:12px;justify-content:center}.mEq>div{display:grid;justify-items:center;gap:4px;width:84px}.mEq .mTete{width:52px;height:52px}.mEq .mB{width:100%;height:12px}.mEq .ko{filter:grayscale(1);opacity:.5}
+.mG{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mI{position:relative;border:2px solid #6b8ede;border-radius:14px;background:#142a5e;color:#fff;padding:6px;display:grid;gap:5px;align-content:start}.mI img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.mI u{text-decoration:none;font-size:14px;line-height:1.15}.mI i{position:absolute;right:-5px;top:-5px;background:#d8262f;border-radius:13px;min-width:26px;padding:2px 6px;font-style:normal;font-size:15px;font-weight:700}.mI.use{opacity:.45}.mI.on{border-color:#ffe27a}.mI:disabled{opacity:.45}
+.mG.large{grid-template-columns:1fr 1fr}.mP{background:#142a5e;border:2px solid #6b8ede;border-radius:16px;padding:10px;display:grid;gap:6px;align-content:start;text-align:center}.mP img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:10px}.mP small{font-size:13.500px;color:#c9d8fa;min-height:2.6em}#man .mP .btn{height:48px;font-size:18px;align-self:end}.mP .ic{width:22px;height:22px;vertical-align:-4px}
+.mO{display:flex;gap:12px;align-items:center;text-align:left;background:#142a5e;border:3px solid #6b8ede;border-radius:16px;color:#fff;padding:8px;font-size:16px}.mO.on{border-color:#ffe27a;background:#28448c}.mO img{width:74px;height:74px;object-fit:cover;border-radius:10px}.mO div{display:grid;gap:2px}.mO span,.mBi span{display:flex;align-items:center;gap:6px}.mO svg,.mBi svg{width:20px;height:20px}.mBi{display:flex;justify-content:space-around;font-size:17px}
+.mGr{display:grid;justify-items:center;gap:10px;text-align:center}.mGr img{width:min(56vmin,240px);aspect-ratio:1;object-fit:cover;border-radius:18px;border:4px solid #ffe08a}.mGr h2{margin:0;font:700 25px var(--ti)}.mGr p{margin:0;font-size:18px}.mD{display:flex;gap:14px}.mW{display:grid;gap:10px}
+.mMap{position:relative;overflow:hidden;border-radius:18px;border:4px solid #ffe08a}.mMap>img{position:absolute;max-width:none}.mMap .mPi{width:46px;height:46px;object-fit:contain;translate:-50% -85%;filter:drop-shadow(0 2px 2px #000)}.mMap .mPi:not(.moi){opacity:.75;width:36px;height:36px}.mMap button{position:absolute;width:58px;height:58px;translate:-50% -50%;border-radius:50%;border:5px solid #fff;background:rgba(255,208,74,.55);box-shadow:0 0 0 4px #d8262f,0 0 22px #ffe27a;animation:cibleM .7s ease-in-out infinite alternate}.mMap button.j{border-radius:12px}@keyframes cibleM{to{transform:scale(1.13)}}
+#man .mV{display:grid;grid-template-rows:1fr 1fr;gap:16px;touch-action:none}.mV div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mV button{border-radius:26px;border:5px solid #fff3c0;background:linear-gradient(#3d63c0,#1c3470);color:#fff;font:700 76px/1 var(--ti)!important;touch-action:none}.mV>button{background:linear-gradient(#ffd766,#d8921c);color:#3a2404;font-size:54px!important}.mV button.on{filter:brightness(1.35);transform:scale(.97)}
+.renfortA .appelR:has(>:nth-child(4)){gap:16px}.renfortA .appelR:has(>:nth-child(4))>div{width:284px}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
-const VERSION='8.3';
+const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
+const VERSION='9.0';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -730,10 +754,12 @@ const Avance={
    if(p.pv<h.max*.35&&pot){use(pot);p.pv+=.6*(h.max-p.pv)}else if(s){const r=this.sort(J,s.id,m,ct);use(s);e-=r.v}else if(ch&&!charme){use(ch);charme=true}
    else if(!p.der&&!charme&&mt-t<h.vit*.35&&e>h.att){p.garde=p.der=true;p.r=t+h.vit*(1-this.GARDE);continue}else e-=this.attaque(J,m,ct).v;p.der=false}
   return e<=0},
- SEUL:45,EQUIPE:75, // chances visées contre un méga monstre quand la table compte plusieurs joueurs
+ // un monstre ordinaire garde face à l'équipe la difficulté qu'il aurait contre un joueur seul, sans être ni trop facile ni injuste
+ SEUL:45,EQUIPE:75,MINI:85,MAXI:95, // chances visées contre un méga monstre quand la table compte plusieurs joueurs
+ vise(id,Q,ct){const E=ennemi(id,ct);let g=0;for(let i=0;i<120;i++)g+=this.essai([Q[i%Q.length]],id,E,E.max,ct);return Math.max(this.MINI,Math.min(this.MAXI,g/1.2))},
  // force du monstre pour cette équipe : fixe, sauf les gros monstres réglés sur leurs chances de victoire ; un monstre déjà blessé garde ses dégâts
  force(id,eq,S,ct){const m=ct.monstres[id],B=S.blesses?.[id],n=eq.length,Q=eq.map(i=>S.joueurs[i]),N=m.salve?60:140,P=(E,pv)=>{let g=0;for(let i=0;i<N;i++)g+=this.essai(Q,id,E,pv,ct);return g*100/N},
-   but=n>1?m.equipe||this.EQUIPE:m.mega&&S.joueurs.length>1?this.SEUL:m.cible,meme=B?.a&&(B.a.n||1)===n;let E=ennemi(id,ct,undefined,n);
+   but=n>1?m.equipe||(m.mega?this.EQUIPE:this.vise(id,Q,ct)):m.mega&&S.joueurs.length>1?this.SEUL:m.cible,meme=B?.a&&(B.a.n||1)===n;let E=ennemi(id,ct,undefined,n);
   if(but&&!meme){let a=Math.log(.25),b=Math.log(n>1?20:8);for(let i=0;i<9;i++){const k=(a+b)/2;E=ennemi(id,ct,Math.exp(k),n);P(E,E.max)>but?a=k:b=k}}
   let pv=E.max;if(meme){E={...E,...B.a.E};pv=B.a.pv;if(but)for(let i=0;i<14&&P(E,pv)<but;i++)E.att=Math.round(E.att*.92)}else if(B)pv=Math.max(5,Math.round(B.a?E.max*B.a.pv/B.a.E.max:E.max*B.pv/B.max));
   return{...E,pv,equipe:eq,garde:{},ko:{}}},
@@ -859,6 +885,8 @@ const compteurs={
  legendaires:(j,ct)=>new Set(parCat(j,ct,c=>c.leg).map(o=>o.id)).size,
  monstres:j=>j.monstres,
 };
+// celui qui a lancé le dé d'abord, puis les autres
+const equipeDe=S=>[S.actif,...S.joueurs.map((_,i)=>i).filter(i=>i!==S.actif)];
 const exp=(S,i)=>3*Object.values(S.trophees).filter(x=>x===i).length+(S.vainqueur===i?3:0)+(S.vainqueurU===i?6:0)+(S.aides?.includes(i)?1:0); // le vainqueur du boss gagne 3 points
 // or : un monstre rapporte selon sa force ; la boutique vend ce qui est prévu pour le monde du joueur, autant d'achats que l'on veut avant de lancer le dé
 const butin=m=>m.or??Math.max(3,Math.min(20,m.coeurs+2*m.poing));
@@ -927,7 +955,7 @@ function agir(S0,a,ct){
  const user=(j,o)=>{if(o.u==null)return;o.u--;if(o.u<=0&&!['magie','bijou','arme'].includes(ct.cartes[o.id].cat))perdre(j,o)};
  // le lance-roquettes compte ses tirs
  const tirerArme=j=>{const o=porte(j,'arme',ct);if(o&&o.u>0)o.u--};
- const soigner=v=>{const c=J.coeurs;J.coeurs=Math.min(VIE,c+v);ev('soin',{v:J.coeurs-c,coeurs:J.coeurs})};
+ const soigner=(v,q=S.actif)=>{const J=S.joueurs[q],c=J.coeurs;J.coeurs=Math.min(VIE,c+v);ev('soin',{v:J.coeurs-c,coeurs:J.coeurs,j:q})};
  const carteAuHasard=j=>{const v=volables(j);if(!v.length)return null;const o=v[hasard(v.length)];perdre(j,o);return o};
  const blesser=v=>{ // vrai si le joueur tombe : retour à la case Départ du plateau
   J.coeurs=Math.max(0,J.coeurs-v);if(J.coeurs>0)return false;
@@ -942,33 +970,33 @@ function agir(S0,a,ct){
    S.trophees[k]=qui;if(qui!=null&&qui!==av)ev('trophee',{k,j:qui})}};
  // le voyage vers la Lune : la coque encaisse COQUE chocs, chaque choc change de pilote ; détruite, on repart du début
  const relever=()=>{for(const j of S.joueurs)j.coeurs=VIE};
- const defi=(id=sc.ultime)=>{S.combat=null;combattre(id);if(S.combat.atb){delete S.combat.appel;S.combat.atb=Avance.force(id,[S.actif,...S.joueurs.map((_,i)=>i).filter(i=>i!==S.actif)],S,ct)}if(aMoitie())S.combat.forme=2};
+ const defi=(id=sc.ultime)=>{S.combat=null;combattre(id);if(aMoitie())S.combat.forme=2};
  // à mi-vie, le Bébé Ultime prend sa seconde forme (Extra-Plus)
  const aMoitie=()=>{const c=S.combat,p=c?.atb||c;return!!c&&c.id===sc.ultime&&!c.forme&&p.pv>0&&p.pv<=p.max/2};
  const finCombat=gagne=>{const cb=S.combat;S.combat=null;for(const j of S.joueurs)delete j.eq;recharger();S.etape='fini';
   S.blesses=S.blesses||{};if(!gagne){S.blesses[cb.id]=cb.atb?{pv:Math.max(1,Math.ceil(cb.max*cb.atb.pv/cb.atb.max)),max:cb.max,poing:cb.poing,a:{pv:cb.atb.pv,n:cb.atb.equipe?.length||1,E:{max:cb.atb.max,att:cb.atb.att}}}:{pv:cb.pv,max:cb.max,poing:cb.poing};if(S.phase==='espace'){S.actif=(S.actif+1)%S.joueurs.length;relever();defi();return}if(S.phase==='base'){const de=S.joueurs[0].case;relever();S.base.c=0;for(const j of S.joueurs)j.case='L0';ev('retour',{de});return}if(cb.id!==sc.boss&&!cb.hist)remettre(cb.id,cb.m);return}
-  if(S.phase==='espace'||S.phase==='base'&&cb.id===sc.ultime){relever();S.vainqueurU=S.actif;ev('victoire',{id:cb.id,boss:true,ultime:true});S.phase='fin';ev('fin');return}
+  if(S.phase==='espace'||S.phase==='base'&&cb.id===sc.ultime){const vU=cb.atb?.ko?.[S.actif]&&a.j!=null?a.j:S.actif;relever();S.vainqueurU=vU;ev('victoire',{id:cb.id,boss:true,ultime:true,j:vU});S.phase='fin';ev('fin');return}
   delete S.blesses[cb.id];(S.battus=S.battus||{})[cb.id]=1;
-  // coéquipiers venus en renfort : ceux qui sont tombés se relèvent, chacun touche la moitié du butin
-  const aides=(cb.atb?.equipe||[]).filter(i=>i!==S.actif);for(const i of cb.atb?.equipe||[])if(!(S.joueurs[i].coeurs>0))S.joueurs[i].coeurs=3;
-  const x0=xpDe(J);J.monstres++;ev('victoire',{id:cb.id,boss:cb.id===sc.boss});if(cb.id===sc.boss)S.aides=aides;if(cb.id!==sc.boss){const v=butin(ct.monstres[cb.id]);J.or=(J.or||0)+v;J.xp=x0+v;ev('or',{v,total:J.or,xp:cb.atb?x0:null});if(cb.atb&&niveauDe(J.xp)>niveauDe(x0))J.coeurs=Math.min(VIE,J.coeurs+2);
-   if(aides.length)ev('renfort',{l:aides.map(i=>{const K=S.joueurs[i],w=Math.ceil(v/2),y=xpDe(K);K.or=(K.or||0)+w;K.xp=y+w;if(niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v:w,xp:y}})})}if(cb.id===sc.boss){S.vainqueur=S.actif;trophees();if(sc.ultime&&ct.monstres[sc.ultime]){S.phase='espace';relever();S.espace={coque:COQUE,pilote:S.actif,balise:0,casse:0};if(S.histoire===1)S.espace.tour=1;ev('espace');if(S.espace.tour)defi()}else{S.phase='fin';ev('fin')}return}
+  // seuls ceux encore debout touchent l'or, l'expérience et la carte ; si celui qui a lancé le dé est tombé, son butin va à qui porte le dernier coup
+  const eq=cb.atb?.equipe||[S.actif],debout=eq.filter(i=>!cb.atb?.ko?.[i]),b=debout.includes(S.actif)||!debout.length?S.actif:debout.includes(a.j)?a.j:debout[0];for(const i of eq)if(!(S.joueurs[i].coeurs>0))S.joueurs[i].coeurs=3;
+  for(const i of eq)S.joueurs[i].xp=xpDe(S.joueurs[i]);S.joueurs[b].monstres++;ev('victoire',{id:cb.id,boss:cb.id===sc.boss,j:b});if(cb.id===sc.boss)S.aides=debout.filter(i=>i!==b);else{const v=butin(ct.monstres[cb.id]),l=(debout.length?debout:[b]).map(i=>{const K=S.joueurs[i],y=xpDe(K);K.or=(K.or||0)+v;K.xp=y+v;if(cb.atb&&niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v,xp:y,total:K.or}});ev('or',eq.length>1?{l}:{v,total:l[0].total,xp:cb.atb?l[0].xp:null})}
+  if(cb.id===sc.boss){S.vainqueur=b;trophees();if(sc.ultime&&ct.monstres[sc.ultime]&&S.histoire!==1){S.phase='espace';relever();S.espace={coque:COQUE,pilote:S.actif,balise:0,casse:0};ev('espace')}else{S.phase='fin';ev('fin')}return}
   // robot de la Lune : l'équipe retrouve sa vie, le vainqueur gagne une arme ; le gardien d'une porte ouvre la zone suivante
-  if(S.phase==='base'){const B=S.base,id=sc.base.armes[cb.id];B.vaincus[cb.id]=1;relever();if(id&&ct.cartes[id])recevoir(id,true);const z=sc.base.portes.filter(c=>B.c>=c).length;if(z>B.z){B.z=z;ev('zone',{z})}return}
+  if(S.phase==='base'){const B=S.base,id=sc.base.armes[cb.id];B.vaincus[cb.id]=1;relever();if(id&&ct.cartes[id])recevoir(id,true,b);const z=sc.base.portes.filter(c=>B.c>=c).length;if(z>B.z){B.z=z;ev('zone',{z})}return}
   // récompense : une carte bonus du monde (ni piège, ni clé)
-  const p=S.pioches[cb.m],deja=id=>(ct.cartes[id].leg||id==='chocobor')&&(S.joueurs.some(j=>j.inv.some(o=>o.id===id))||Object.values(S.sol).includes(id)),k=p.findIndex(id=>ct.cartes[id]&&!deja(id)&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true)};
+  const p=S.pioches[cb.m],deja=id=>(ct.cartes[id].leg||id==='chocobor')&&(S.joueurs.some(j=>j.inv.some(o=>o.id===id))||Object.values(S.sol).includes(id)),k=p.findIndex(id=>ct.cartes[id]&&!deja(id)&&!['piege','passage'].includes(ct.cartes[id].cat));if(k>=0)recevoir(p.splice(k,1)[0],true,b)};
  const combattre=id=>{recharger();const f=forceMonstre(ct.monstres[id],J,S,ct,id);
-  S.combat={id,m:M(),pv:f.pv,max:f.max,poing:f.poing,renf:f.renf,tour:'attaque',sort:null,charme:false,carapace:false};if(ct.avance){S.combat.atb=Avance.force(id,[S.actif],S,ct);if(ct.monstres[id].mega&&S.joueurs.length>1)S.combat.appel=true}else J.coeurs=Math.ceil(J.coeurs);ev('combat',{id})};
+  S.combat={id,m:M(),pv:f.pv,max:f.max,poing:f.poing,renf:f.renf,tour:'attaque',sort:null,charme:false,carapace:false};if(ct.avance)S.combat.atb=Avance.force(id,equipeDe(S),S,ct);else J.coeurs=Math.ceil(J.coeurs);ev('combat',{id})};
  const toucher=(cb,deg)=>{cb.pv=Math.max(0,cb.pv-deg);return cb.pv};
  const subir=id=>{for(const e of ct.cartes[id].effets){
    if(e.t==='perte'){ev('degats',{v:e.v,coeurs:Math.max(0,J.coeurs-e.v)});blesser(e.v)}
    if(e.t==='vole'){const m=M(),o=carteAuHasard(J);if(o)remettre(o.id,m);ev('perdu',{id:o?o.id:null})}
    if(e.t==='jambe'){const d=J.inv.find(x=>x.id===id);if(d)d.u=ct.cartes[id].usages||3;else J.inv.push({id,u:ct.cartes[id].usages||3})}}};
- const recevoir=(id,butin)=>{const c=ct.cartes[id];S.etape='fini';
+ const recevoir=(id,butin,q=S.actif)=>{const c=ct.cartes[id],J=S.joueurs[q];S.etape='fini';
   if(c.cat==='piege'){J.pieges=(J.pieges||0)+1;ev('piege',{id});if(J.inv.some(o=>aEffet(o,'refaire',ct)))S.choix={id};else subir(id);return}
-  ev('tresor',{id,butin});
-  if(c.cat==='passage'){S.passages[id]=S.actif;return}
-  if(c.immediat){for(const e of c.effets){if(e.t==='soin')soigner(soinDe(e.v,J,ct));if(e.t==='soin_tous'){const l=S.joueurs.map((j,i)=>({j:i,v:VIE-j.coeurs}));for(const j of S.joueurs)j.coeurs=VIE;ev('fee',{l})}}return}
+  ev('tresor',{id,butin,j:q});
+  if(c.cat==='passage'){S.passages[id]=q;return}
+  if(c.immediat){for(const e of c.effets){if(e.t==='soin')soigner(soinDe(e.v,J,ct),q);if(e.t==='soin_tous'){const l=S.joueurs.map((j,i)=>({j:i,v:VIE-j.coeurs}));for(const j of S.joueurs)j.coeurs=VIE;ev('fee',{l})}}return}
   J.inv.push(c.usages?{id,u:usages(id,ct)}:{id})};
  const reveler=id=>ct.monstres[id]?combattre(id):recevoir(id);
  const tirer=force=>{const p=S.pioches[M()],pose=S.sol[J.case];let id=null;delete S.sol[J.case];
@@ -985,7 +1013,7 @@ function agir(S0,a,ct){
  const o=a.i!=null?J.inv[a.i]:null,libre=!S.combat&&!S.choix;
  if(S.phase==='fin')return S0;
  // entre deux combats, le joueur actif prépare son équipement ; il le garde jusqu'à la fin du combat suivant
- if(a.t==='equiper'&&!S.combat){if(S.choix||!PORTES.includes(a.cat)||!J.inv.some(o=>o.id===a.id&&ct.cartes[o.id]?.cat===a.cat))return S0;J.eq={...J.eq,[a.cat]:a.id};S.hist=hist;return S}
+ if(a.t==='equiper'&&!S.combat){const K=S.joueurs[a.j??S.actif];if(S.choix||!K||!PORTES.includes(a.cat)||!K.inv.some(o=>o.id===a.id&&ct.cartes[o.id]?.cat===a.cat))return S0;K.eq={...K.eq,[a.cat]:a.id};S.hist=hist;return S}
 
  if(S.phase==='espace'&&!S.combat){const E=S.espace,n=S.joueurs.length;
   if(a.t==='balise')E.balise=Math.max(E.balise,a.n);
@@ -1020,9 +1048,8 @@ function agir(S0,a,ct){
  case'magie':{const cb=S.combat;if(!cb||!o||o.u===0)return S0;
   const rv=[];if(aEffet(o,'charme',ct)){if(ct.monstres[cb.id].sens.includes('charme'))rv.push({t:'faible',e:'charme',id:o.id});cb.charme=true;cb.tour='attaque'}else if(aEffet(o,'carapace',ct))cb.carapace=true;else return S0;
   user(J,o);cb.sort=null;ev('magie',{id:o.id,revele:rv});break}
- // combat avancé : réponse des coéquipiers, puis une action d'un joueur ou le coup du monstre quand une jauge est pleine
- case'equipe':{const cb=S.combat;if(!cb?.appel)return S0;delete cb.appel;const eq=[S.actif,...(a.eq||[]).filter(i=>i!==S.actif&&S.joueurs[i])];if(eq.length>1)cb.atb=Avance.force(cb.id,eq,S,ct);ev('equipe',{eq});break}
- case'atb':{const cb=S.combat,x=cb?.atb,j=a.j??S.actif,eq=x?.equipe||[S.actif];if(!x||cb.appel||!eq.includes(j)||x.ko?.[j])return S0;
+ // combat avancé : une action d'un joueur ou le coup du monstre quand une jauge est pleine
+ case'atb':{const cb=S.combat,x=cb?.atb,j=a.j??S.actif,eq=x?.equipe||[S.actif];if(!x||!eq.includes(j)||x.ko?.[j])return S0;
   const K=S.joueurs[j],o=a.i!=null?K.inv[a.i]:null,m=ct.monstres[cb.id],e=o&&ct.cartes[o.id].effets[0],d={k:a.k,id:o?.id,j};x.garde=x.garde||{};x.garde[j]=false;
   if(a.k==='attaque'){Object.assign(d,Avance.attaque(K,m,ct));const q=!m.physique&&armeContre(K,m,ct),k=j+'|'+q?.id;x.vuA=x.vuA||{};if(q.e&&!x.vuA[k]){x.vuA[k]=1;d.revele=[{t:q.e,e:q.q,id:q.id}]}tirerArme(K)}
   else if(a.k==='defense')x.garde[j]=true;
@@ -1036,7 +1063,7 @@ function agir(S0,a,ct){
   else if(e.t==='sort'||e.t==='tue'){const r=Avance.sort(K,o.id,m,ct);d.k='sort';d.v=Math.min(r.v,x.pv);d.revele=[{t:r.e,e:r.e==='rien'?null:e.t==='sort'&&m.tueParMagie?'magie':e.e,id:o.id}];user(K,o)}
   else return S0;
   if(d.k==='attaque'||d.k==='sort')x.pv=Math.max(0,x.pv-d.v);d.pvE=x.pv;d.pv=pvDe(K,ct);ev('atbJ',d);if(!x.pv)finCombat(true);break}
- case'atbE':{const cb=S.combat,x=cb?.atb;if(!x||x.charme||cb.appel)return S0;const eq=x.equipe||[S.actif],V=eq.filter(i=>!x.ko?.[i]),j=V[hasard(V.length)],K=S.joueurs[j],m=ct.monstres[cb.id],g=!!(x.garde===true||x.garde?.[j]),
+ case'atbE':{const cb=S.combat,x=cb?.atb;if(!x||x.charme)return S0;const eq=x.equipe||[S.actif],V=eq.filter(i=>!x.ko?.[i]),j=V[hasard(V.length)],K=S.joueurs[j],m=ct.monstres[cb.id],g=!!(x.garde===true||x.garde?.[j]),
    v=Avance.coup(K,x,m,ct,{garde:g,carapace:x.carapace}),mx=heros(K,ct).max,pv=Math.max(0,pvDe(K,ct)-v),rv=[];
   x.vus=x.vus||{};if(!x.vus[j]){x.vus[j]=true;const br=bracelet(K,m,ct);if(br)rv.push({t:'protege',e:elemDe(m),moitie:true,id:br.id});else if(m.elem)rv.push(x.carapace?{t:'protege',e:m.elem.e,id:'carapace'}:protegeDe(K,m.elem.e,ct)?{t:'protege',e:m.elem.e}:{t:'brule',e:m.elem.e})}
   ev('atbE',{v,pv,garde:g,id:cb.id,revele:rv,j});x.garde={...(x.garde===true?{}:x.garde),[j]:false};
@@ -1049,7 +1076,7 @@ function agir(S0,a,ct){
   else if(V.length===1){J.coeurs=1;blesser(VIE);for(const i of eq)if(i!==S.actif){const L=S.joueurs[i],de=L.case;L.coeurs=VIE;L.ko=(L.ko||0)+1;L.case='D';ev('ko',{j:i,id:null,de,vers:'D'})}finCombat(false)}
   break}
  // fuite : le monstre frappe une dernière fois ; debout, le fuyard perd une carte au hasard mais garde sa case ; à terre, c'est un K.O. ordinaire. En équipe, tout le monde se replie.
- case'fuir':{if(S.phase!=='jeu')return S0;const cb=S.combat,x=cb?.atb,j=x?a.j??S.actif:S.actif,eq=x?.equipe||[S.actif],K=S.joueurs[j];if(!cb||cb.appel||!eq.includes(j)||x?.ko?.[j]||!x&&cb.tour!=='attaque')return S0;
+ case'fuir':{if(S.phase!=='jeu')return S0;const cb=S.combat,x=cb?.atb,j=x?a.j??S.actif:S.actif,eq=x?.equipe||[S.actif],K=S.joueurs[j];if(!cb||!eq.includes(j)||x?.ko?.[j]||!x&&cb.tour!=='attaque')return S0;
   const m=ct.monstres[cb.id],lieu=M();let tombe=false;ev('fuir',{j,id:cb.id});
   const chute=(i,carte)=>{const L=S.joueurs[i],o=carte?carteAuHasard(L):null,de=L.case;if(o)remettre(o.id,lieu);L.coeurs=VIE;L.ko=(L.ko||0)+1;L.case='D';ev('ko',{j:i,id:o?o.id:null,de,vers:'D'})};
   if(!(x||cb).charme){
@@ -1061,7 +1088,7 @@ function agir(S0,a,ct){
   for(const i of eq)if(i!==j&&x?.ko?.[i])chute(i,false);
   finCombat(false);break}
  // changer d'équipement ne coûte ni tour ni jauge
- case'equiper':{const cb=S.combat,x=cb?.atb,j=x?a.j??S.actif:S.actif,K=S.joueurs[j];if(!cb||cb.appel||!K||x&&(!(x.equipe||[S.actif]).includes(j)||x.ko?.[j])||!x&&cb.tour!=='attaque'||!PORTES.includes(a.cat)||!K.inv.some(o=>o.id===a.id&&o.u!==0&&ct.cartes[o.id]?.cat===a.cat))return S0;K.eq={...K.eq,[a.cat]:a.id};break}
+ case'equiper':{const cb=S.combat,x=cb?.atb,j=x?a.j??S.actif:S.actif,K=S.joueurs[j];if(!cb||!K||x&&(!(x.equipe||[S.actif]).includes(j)||x.ko?.[j])||!x&&cb.tour!=='attaque'||!PORTES.includes(a.cat)||!K.inv.some(o=>o.id===a.id&&o.u!==0&&ct.cartes[o.id]?.cat===a.cat))return S0;K.eq={...K.eq,[a.cat]:a.id};break}
  case'de':{const cb=S.combat;if(!cb||cb.atb)return S0;const m=ct.monstres[cb.id],d=a.v||1+hasard(3);
   if(cb.tour==='attaque'){
    const s=cb.sort!=null?J.inv[cb.sort]:null,ef=s&&s.u!==0?effetSort(s.id,m,ct):null,ar=armeContre(J,m,ct);
@@ -1588,7 +1615,7 @@ const mem={get:k=>{try{return JSON.parse(localStorage.getItem('bebe.'+k))}catch(
 const clone=o=>JSON.parse(JSON.stringify(o));
 let ct={cartes:CARTES,monstres:MONSTRES,scenarios:SCENARIOS,avance:mem.get('avance')!==false},perso={},S=null,ui={},prep=null,occupe=false;
 const majContenu=p=>{perso=p;ct={cartes:{...CARTES},monstres:{...MONSTRES},scenarios:{...SCENARIOS}};for(const[id,o]of Object.entries(p))ct[{carte:'cartes',monstre:'monstres',scenario:'scenarios'}[o.type]][id]=o;ct.avance=mem.get('avance')!==false};
-const majPartie=()=>{if(S&&S.phase==='jeu'&&!S.sol&&ct.scenarios[S.scenario]){S.sol={};ct.scenarios[S.scenario].mondes.forEach((_,m)=>garnir(S,m,ct))}};
+const majPartie=()=>{if(S?.combat?.appel){delete S.combat.appel;S.combat.atb=Avance.force(S.combat.id,equipeDe(S),S,ct)}if(S&&S.phase==='jeu'&&!S.sol&&ct.scenarios[S.scenario]){S.sol={};ct.scenarios[S.scenario].mondes.forEach((_,m)=>garnir(S,m,ct))}};
 const def=id=>ct.cartes[id]||ct.monstres[id];
 // --- images ---
 const SPRITES=new Set('masse mitraillette pistolet_laser lance_roquettes sabre_laser baguette_magique cheval_robot papamouth_robot mamamouth_robot dragon_robot oeil_robotique nourriture maman requin araignee fantome cheval_feu cheval_glace loup chien bebe mammouth harpon dague hachette sabre epee_leg glaive epee_bois hache1 hache2 pistolet fusil bouclier_leg bouclier_dragon monstre_feu pieuvre robot egouts papamouth tornade slime gobelin rat_geant ours_geant sanglier lapin_tueur guepe_geante fourmi_geante papillon_geant plante_carnivore arbre_vivant fee_malefique sphinx cactus_vivant scorpion serpent cactus momie crabe sirene kraken piranha homme_poisson leviathan orc troll gargouille armure_vivante squelette vampire cavalier_sans_tete zombie centaure minotaure diablotin oeil_geant demon faucheuse griffon cerbere coffre_mimique dragon_feu dragon_glace basilic bebe_ultime'.split(' '));
@@ -1629,7 +1656,7 @@ const vign=(id,extra='',cl='',att='')=>`<button class="vign ${cl}" ${att} aria-l
 const rouleau=(t,c='')=>`<div class="rouleau ${c}"><span style="--n:${t.length}">${h(t)}</span></div>`;
 // --- actions ---
 const actions={};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;Bruit.reveil();const[n,...p]=b.dataset.a.split(':');actions[n]?.(...p)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;Bruit.reveil();const[n,...p]=b.dataset.a.split(':');if(Manettes.garde(n))return;actions[n]?.(...p)});
 function avertir(t){const b=$('#avis');b.textContent=t;b.classList.add('on');clearTimeout(avertir.t);avertir.t=setTimeout(()=>b.classList.remove('on'),2600)}
 const sauver=()=>{mem.set('partie',S);if(S?.avant)mem.set('places',S.avant)};
 async function jouer(a){
@@ -1684,8 +1711,8 @@ actions.maj = async () => {
 };
 const debloquer=()=>{Musique.debloquer();Bruit.reveil();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){Bruit.reveil();if(Musique.pret)try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}});
-actions.reprendre=async()=>{debloquer();majPartie();if(S){Histoire.choisir(S.histoire||1);Visages.donner(S.joueurs);await Visages.habiller(S.joueurs)}if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase!=='espace'&&S.phase!=='fin'&&!S.combat)Pitre.tour();if((S.phase==='jeu'||S.phase==='base'||S.combat)&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
-actions.preparer=()=>{debloquer();prep=prep||mem.get('prep')||{scenario:'s1',joueurs:[{nom:'Joueur 1',fig:'f3'},{nom:'Joueur 2',fig:'f2'}]};if(!ct.scenarios[prep.scenario])prep.scenario='s1';if(!Histoire.accessible(prep.histoire))prep.histoire=1;Histoire.choisir(prep.histoire);reunir();preparation();rhabiller()};
+actions.reprendre=async()=>{debloquer();Manettes.ouvrir();majPartie();if(S){Histoire.choisir(S.histoire||1);Visages.donner(S.joueurs);await Visages.habiller(S.joueurs)}if(!S||!ct.scenarios[S.scenario]){S=null;return accueil()}ecranJeu();dessiner();if(S.phase!=='espace'&&S.phase!=='fin'&&!S.combat)Pitre.tour();if((S.phase==='jeu'||S.phase==='base'||S.combat)&&!S.vu){if(S.combat?.tour==='riposte')jouer({t:'de'});else if(!S.combat&&!S.choix&&S.etape==='fini')jouer({t:'suivant'})}};
+actions.preparer=()=>{debloquer();Manettes.ouvrir();prep=prep||mem.get('prep')||{scenario:'s1',joueurs:[{nom:'Joueur 1',fig:'f3'},{nom:'Joueur 2',fig:'f2'}]};if(!ct.scenarios[prep.scenario])prep.scenario='s1';if(!Histoire.accessible(prep.histoire))prep.histoire=1;Histoire.choisir(prep.histoire);reunir();preparation();rhabiller()};
 // une nouvelle partie réunit toute la famille ; les invités gardent leur place, les « Joueur 2 » laissent la leur
 const reunir=()=>{const R=FAMILLE.filter(r=>Histoire.roles[r]&&Visages.pour(NOMSH[r]));if(!R.length)return;const F=mem.get('famille')||{},qui=j=>R.find(r=>Visages.pour(j.nom)===Visages.pour(NOMSH[r])),l=prep.joueurs.filter((j,i,t)=>!/^Joueur \d$/.test(j.nom)&&(!qui(j)||t.findIndex(x=>qui(x)===qui(j))===i));
  for(const r of R)if(l.length<4&&!l.some(j=>qui(j)===r)){const libre=f=>f&&!l.some(j=>j.fig===f);l.push({nom:NOMSH[r],fig:[F[r]?.fig,...FIGS].find(libre)})}const o=j=>{const n=R.indexOf(qui(j));return n<0?9:n};prep.joueurs=l.sort((a,b)=>o(a)-o(b))};
@@ -1693,7 +1720,7 @@ const reunir=()=>{const R=FAMILLE.filter(r=>Histoire.roles[r]&&Visages.pour(NOMS
 const rhabiller=async()=>{const m=()=>document.querySelectorAll('.prep .fig img').forEach((e,i)=>{if(prep.joueurs[i]){const u=Visages.fig(prep.joueurs[i],'souriant');if(e.getAttribute('src')!==u)e.src=u}}),l=prep.joueurs.slice();m();await Visages.habiller(l,['souriant']);m();await Visages.habiller(l)};
 function preparation(){Visages.donner(prep.joueurs);mem.set('prep',prep);document.body.className='accueil';
  app.innerHTML=`<main class="prep"><button class="rond coin" data-a="accueil" aria-label="Retour">${IC.retour}</button><section class="choixJ">${prep.joueurs.map((j,i)=>`<div class="heros"><button class="fig" data-a="fig:${i}" aria-label="Changer de figurine"><img src="${Visages.fig(j,'souriant')}" alt=""></button><button class="rond pt cam" data-a="photo:${i}" aria-label="Photographier le visage">${IC.photo}</button><input class="champ" data-nom="${i}" value="${h(j.nom)}" maxlength="12" aria-label="Nom du joueur ${i+1}">${prep.joueurs.length>1?`<button class="rond pt" data-a="moinsJ:${i}" aria-label="Retirer">${IC.fermer}</button>`:''}</div>`).join('')}${prep.joueurs.length<4?`<button class="heros vide" data-a="plusJ" aria-label="Ajouter un joueur">${IC.plus}</button>`:''}</section>
- ${Histoire.actif&&Object.keys(Histoire.textes).length>1?`<div class="choixH"><span>Histoire</span>${Object.keys(Histoire.textes).map(n=>`<button data-a="histoire:${n}" class="${n==prep.histoire?'on':''}" ${Histoire.accessible(+n)?'':'disabled'} aria-label="Histoire ${n}">${Histoire.accessible(+n)?n:tr('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}</button>`).join('')}</div>`:''}<div class="ligneP">${Object.keys(ct.scenarios).length>1?`<select class="champ" id="scen" aria-label="Scénario">${Object.entries(ct.scenarios).map(([k,s])=>`<option value="${k}" ${k===prep.scenario?'selected':''}>${h(s.nom)}</option>`).join('')}</select>`:''}<button class="btn grand" data-a="lancerPartie">Jouer</button></div></main>`}
+ ${Histoire.actif&&Object.keys(Histoire.textes).length>1?`<div class="choixH"><span>Histoire</span>${Object.keys(Histoire.textes).map(n=>`<button data-a="histoire:${n}" class="${n==prep.histoire?'on':''}" ${Histoire.accessible(+n)?'':'disabled'} aria-label="Histoire ${n}">${Histoire.accessible(+n)?n:tr('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}</button>`).join('')}</div>`:''}${Manettes.possible()?`<div class="choixH choixM"><button data-a="modeManettes:0" class="${Manettes.on?'':'on'}">iPad</button><button data-a="modeManettes:1" class="${Manettes.on?'on':''}">iPad + iPhone</button></div>`:''}<div class="ligneP">${Object.keys(ct.scenarios).length>1?`<select class="champ" id="scen" aria-label="Scénario">${Object.entries(ct.scenarios).map(([k,s])=>`<option value="${k}" ${k===prep.scenario?'selected':''}>${h(s.nom)}</option>`).join('')}</select>`:''}<button class="btn grand" data-a="lancerPartie">Jouer</button></div></main>`;Manettes.maj()}
 actions.histoire=n=>{prep.histoire=+n;Histoire.choisir(+n);Bruit.clic();preparation();rhabiller()};
 actions.fig=i=>{const j=prep.joueurs[i],k=FIGS.indexOf(j.fig);for(let n=1;n<5;n++){const f=FIGS[(k+n)%4],a=prep.joueurs.find(x=>x.fig===f&&x!==j);if(!a||n===1&&prep.joueurs.length===4){if(a)a.fig=j.fig;j.fig=f;break}}Bruit.pas();preparation();rhabiller()};
 actions.plusJ=()=>{prep.joueurs.push({nom:FAMILLE.filter(r=>Visages.pour(NOMSH[r])).map(r=>NOMSH[r]).find(n=>!prep.joueurs.some(j=>Visages.pour(j.nom)===Visages.pour(n)))||'Joueur '+(prep.joueurs.length+1),fig:FIGS.find(f=>!prep.joueurs.some(j=>j.fig===f))});Bruit.pas();preparation();rhabiller()};
@@ -1748,22 +1775,22 @@ const suivre=()=>viser(S.joueurs[S.actif].case,...(S.etape==='aller'&&S.depl?Obj
 // une seule musique par combat, du coffre jusqu'à la victoire : celle du monstre, sinon « Combat »
 const musCombat=m=>m?.musique&&Musique.url(m.musique)?m.musique:m?.secours&&Musique.url(m.secours)?m.secours:m?.musique==='combat_ultime'&&Musique.url('combat_bebe')?'combat_bebe':'combat';
 // le dernier combat a lieu sur la Lune, tous les autres dans le monde où se trouve le joueur
-const decorCombat=()=>I('decor_'+(S.espace?.tour?'tour':S.phase!=='jeu'?'lune':ct.scenarios[S.scenario].mondes[S.combat?.m??0].decor));
+const decorCombat=()=>I('decor_'+(S.phase!=='jeu'?'lune':ct.scenarios[S.scenario].mondes[S.combat?.m??0].decor));
 const ambiance=()=>{if(!S)return;if(surLune())return Musique.jouer(S.combat?musCombat(ct.monstres[S.combat.id]):['lune','espace','tour'].find(k=>Musique.url(k)));S.zone=Math.max(S.zone||0,...S.joueurs.map(monde));const m=ct.scenarios[S.scenario].mondes[monde(S.joueurs[S.actif])]; // la musique suit le joueur actif
  Musique.jouer(S.combat?musCombat(ct.monstres[S.combat.id]):m.musique)};
 function dessiner(){if(!S)return;const po=$('#pont');if(po)po.hidden=!S.pont;if(S.phase==='fin')return void podium();if(S.phase==='espace'){if(!S.combat)return void Espace.ouvrir();if(!$('.jeuM')){Espace.fermer();ecranJeu()}}if(surLune()&&!$('.jeuM.lune')){Espace.fermer();ecranJeu()}if(!$('.jeuM'))return;ambiance();brume(decouvert(S));placer();panneau();vider();
  const c=$('#cases');c.innerHTML=S.etape==='aller'&&S.depl&&!S.combat?Object.keys(S.depl.options).map(k=>{const[x,y,t]=CASES[k];return`<button class="cible ${t}${t==='j'&&!S.sol[k]?' v':''}" data-a="aller:${k}" style="left:${pc(x)};top:${pc(y)}" aria-label="Aller ici"></button>`}).join(''):'';
  if(!S.combat)suivre();if(S.combat){if(arene.hidden)areneOuvre();areneMaj()}else arene.hidden=true;
- couche.innerHTML=S.vu?`<div class="voile"><button class="fondV" data-a="fermerVu" aria-label="Fermer"></button><div class="eventail">${S.vu.cartes.map(id=>`<div>${carte(id)}</div>`).join('')}</div></div>`:S.combat?.appel?appelVue():S.choix?`<div class="voile piegeV"><div class="colC"><div class="gc">${carte(S.choix.id)}</div><div class="duo"><button class="btn grand" data-a="piege">Subir</button><button class="btn grand" data-a="piege:1"><img src="${I('c_foulard')}" alt="">Foulard</button></div></div></div>`:ui.modal?ui.modal():''}
+ couche.innerHTML=S.vu?`<div class="voile"><button class="fondV" data-a="fermerVu" aria-label="Fermer"></button><div class="eventail">${S.vu.cartes.map(id=>`<div>${carte(id)}</div>`).join('')}</div></div>`:S.choix?`<div class="voile piegeV"><div class="colC"><div class="gc">${carte(S.choix.id)}</div><div class="duo"><button class="btn grand" data-a="piege">Subir</button><button class="btn grand" data-a="piege:1"><img src="${I('c_foulard')}" alt="">Foulard</button></div></div></div>`:ui.modal?ui.modal():''}
 const stats=(t,x,plus='',J)=>`<div class="stats"><span>${ct.avance?heros(J,ct).att+10*t.att:'+'+t.att}${poing}</span><span>${ct.avance?heros(J,ct).def:'+'+t.def}${ecu}</span><span>${x}${pvic}</span>${plus}</div>`;
-function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix;
+function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix&&!Manettes.distant(A);
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<button data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('');
  const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>enVente(J,id,ct)&&prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
  p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
  <section class="actuel"><div class="tete grande"><div class="pitre" style="${Pitre.style(A)}"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="">${Deguise.dessin(J,humeur(J))}</div></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse,J)}</div><div class="cj" id="cj">${vie(J)}</div>
  <div class="menusP"><button class="btn" data-a="equipement">${IC.epee}<span>Équipement</span></button><button class="btn" data-a="inventaire">${IC.sac}<span>Inventaire</span>${Sac.nombre(J)?`<i>${Sac.nombre(J)}</i>`:''}</button></div></section>
  <section class="autres">${S.joueurs.map((j,i)=>i===A?'':`<button class="autre" data-a="voir:${i}"><div class="tete"><img data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div><div><div class="nom"><b>${h(j.nom)}</b>${stats(atouts(j,ct),exp(S,i),'',j)}</div>${vie(j)}</div></button>`).join('')}</section>
- <button class="lance ${pret?'pret':''}" data-a="lancer" ${pret?'':'disabled'} aria-label="Lancer le dé">${face(S.dernier||6)}<span>${S.etape==='aller'?'Choisis ta case':'Lancer'}</span></button>`}
+ <button class="lance ${pret?'pret':''}" data-a="lancer" ${pret?'':'disabled'} aria-label="Lancer le dé">${face(S.dernier||6)}<span>${Manettes.distant(A)?TELEPHONE+h(J.nom):S.etape==='aller'?'Choisis ta case':'Lancer'}</span></button>`}
 // temps mis à lancer le dé, pour le générique ; rien n'est compté si l'écran a été quitté
 let depuis=0;document.addEventListener('visibilitychange',()=>depuis=0);
 actions.lancer=()=>{const ms=depuis?Math.round(performance.now()-depuis):0;jouer({t:'lancer',ms})};actions.aller=c=>jouer({t:'aller',c});actions.piege=f=>jouer({t:'piege',foulard:f==='1'});actions.fermerVu=()=>jouer({t:'fermer'});
@@ -1771,7 +1798,7 @@ actions.lancer=()=>{const ms=depuis?Math.round(performance.now()-depuis):0;jouer
 const fenetre=(c,cl='')=>`<div class="voile"><button class="fondV" data-a="fermer" aria-label="Fermer"></button><div class="feuille ${cl}">${c}</div></div>`;
 const ouvrir=f=>{ui.modal=f;$('.jeuM')?dessiner():couche.innerHTML=f()};
 actions.fermer=()=>{if(ui.sac){ui.modal=ui.sac;ui.sac=null;Bruit.clic();return dessiner()}ui.modal=null;couche.innerHTML='';if($('.jeuM')&&!occupe)dessiner()};
-actions.menu=()=>{ui.sac=null;if(!occupe)ouvrir(()=>fenetre(`<div class="col">${S.hist?.length&&!S.espace?`<button class="btn" data-a="annuler">Annuler le dernier coup</button>`:''}<button class="btn" data-a="sons">Paramètres</button><button class="btn" data-a="accueil">Accueil</button></div>`))};
+actions.menu=()=>{ui.sac=null;if(!occupe)ouvrir(()=>fenetre(`<div class="col">${S.hist?.length&&!S.espace?`<button class="btn" data-a="annuler">Annuler le dernier coup</button>`:''}${Manettes.possible()?'<button class="btn" data-a="qr">iPhone</button>':''}<button class="btn" data-a="sons">Paramètres</button><button class="btn" data-a="accueil">Accueil</button></div>`))};
 actions.annuler=()=>{ui.modal=null;arene.hidden=true;jouer({t:'annuler'})};
 actions.voir=i=>{if(!occupe)Sac.ouvrir(+i,true)};
 actions.trophee=k=>{if(!occupe){ui.sac=document.querySelector('.inventF')?ui.modal:null;Bruit.carte();ouvrir(()=>fenetre(`<div class="gc">${vive(trophee(k))}</div>`,'carteF grandT'))}};
@@ -2149,6 +2176,11 @@ async piege(x) {
  async achat(x){if(Boutique.e)await Boutique.vendu(x)},
  // les pièces du monstre tombent une à une dans la bourse
 async or(x) {
+  if (x.l) {
+    arene.hidden = true;
+    suivre();
+    return Anim.renfort(x);
+  }
   sentir(x.j, 'souriant');
   const d = document.createElement('div');
   d.className = 'calque tresor pactole bbGain';
@@ -2407,7 +2439,7 @@ async victoire(x) {
   let vole=true;finDe(vol,1150).then(()=>vole=false);while(vole){const q=centre(p,.5,.3);Fx.eclat(q.x,q.y,{n:2,c:COUL.ame,vit:1.6,s:12,v:32,g:0});await dodo(50)}p.classList.remove('ame');Bruit.pose();const q=centre(p,.5,.9);Fx.eclat(q.x,q.y,{n:20,c:COUL.ame,vit:6});majCoeurs(VIE);await dodo(350);
   if(x.id){Bruit.carte();await montrer(`<div class="gc vole">${carte(x.id)}</div>`,'piegeA',3000)}},
  async trophee(x){sentir(x.j,'souriant');jingle('trophee','trophee');setTimeout(()=>Fx.eclat(LARG/2,HAUT*.45,{n:140,c:COUL.or,vit:18,s:12,v:80,haut:5}),180);await montrer(`<div class="rayons"></div><div class="trophA"><img src="${Visages.fig(S.joueurs[x.j],'souriant')}" alt=""><div class="gc">${vive(trophee(x.k))}</div></div>`,'tresor',5500)},
- async fin(){arene.hidden=true;await Histoire.jouer('bebe_ultime_gagne');await Histoire.jouer('final');await(S.vainqueurU!=null?Fin.epilogue():Fin.generique());await Fin.comptage();const n=Histoire.actif&&Histoire.terminer(S.histoire||1);if(n)avertir(`Histoire ${n} débloquée`)},
+ async fin(){arene.hidden=true;await Histoire.jouer(S.vainqueurU==null?'espace':'bebe_ultime_gagne');await Histoire.jouer('final');await(S.vainqueurU!=null||Histoire.actif&&Histoire.texteGenerique()?Fin.epilogue():Fin.generique());await Fin.comptage();const n=Histoire.actif&&Histoire.terminer(S.histoire||1);if(n)avertir(`Histoire ${n} débloquée`)},
 };
 const BADABAM = 9,
   BADABAM_COURT = 0.65; // coffres ordinaires ; monstres et équipements légendaires gardent la version longue
@@ -2640,7 +2672,7 @@ async function surprise(id) {
   sentir(j);
   return d;
 }
-const carteM=id=>{const m=def(id);return carte(id,{...m,av:S.combat?.appel?{pv:'?',att:'?'}:S.combat?.atb,coeurs:S.combat?.pv??m.coeurs,poing:S.combat?.poing??m.poing})};
+const carteM=id=>{const m=def(id);return carte(id,{...m,av:S.combat?.atb,coeurs:S.combat?.pv??m.coeurs,poing:S.combat?.poing??m.poing})};
 // boss final : pas lourds, tremblements, cris et yeux dans le noir, puis le monstre se montre à la 9e seconde
 async function entree(id) {
   const m = def(id),
@@ -2873,7 +2905,7 @@ function atbOuvre(){const cb=S.combat,x=cb.atb,eq=x.equipe||[S.actif],n=eq.lengt
  arene.insertAdjacentHTML('beforeend','<div class="panA menuA"></div>');for(const i of eq){armer(i);heroA(i).classList.toggle('aTerre',b.j[i].ko)}atbJauges();
  const tic=t=>{if(B!==b||!S?.combat?.atb)return;const dt=Math.min(.1,Math.max(0,(t-b.av)/1000));b.av=t;
   // mode attente : le temps s'arrête pendant les actions et tant qu'un joueur choisit
-  if(!occupe&&!S.combat.appel&&b.sel==null&&!ui.modal&&!document.hidden&&!arene.hidden&&$('.jeuM')){const y=S.combat.atb;let neuf=false;
+  if(!occupe&&b.sel==null&&!ui.modal&&!document.hidden&&!arene.hidden&&$('.jeuM')){const y=S.combat.atb;let neuf=false;
    for(const i of eq){const p=b.j[i];if(p.ko||p.th>=1)continue;p.th=Math.min(1,p.th+dt/p.h.vit);if(p.th>=1){b.file.push(i);neuf=true}}
    if(!y.charme)b.tm=Math.min(1,b.tm+dt/y.vit);if(neuf){Bruit.air([880,1175],.07,.14,'triangle');atbMenu()}atbJauges();if(b.sel==null&&b.tm>=1){jouer({t:'atbE'});atbMenu()}}
   requestAnimationFrame(tic)};requestAnimationFrame(tic)}
@@ -2886,8 +2918,8 @@ function atbJauges(){const b=B;if(!b||!$('.bj'))return;const ecrire=(e,t)=>{if(e
  const v=$('.bm .pv'),t=$('.bm .temps');f(v,b.pvE/b.x.max);f(t,b.tm);ecrire($('span',v),`${b.pvE} / ${b.x.max}`);t.classList.toggle('alerte',b.tm>.75)}
 const LISTES={magie:o=>o.u!==0&&['sort','charme','carapace'].includes(ct.cartes[o.id].effets[0]?.t),objet:o=>{const e=ct.cartes[o.id].effets;return o.u!==0&&(e[0]?.t==='tue'||e[0]?.t==='soin'&&e.length===1)},don:o=>donnable(o,ct)&&copains(B.sel,o).length>0};
 const RANG={bonus:0,magie:1,arme:2},copains=(i,o)=>B.eq.filter(k=>k!==i&&(!B.j[k].ko||potion(o,ct))); // une potion peut aussi relever un joueur à terre
-function atbMenu(){const m=$('.menuA'),b=B;if(!m||!b)return;b.file=b.file.filter(i=>b.j[i].th>=1&&!b.j[i].ko);if(!b.file.includes(b.sel)){b.sel=b.file[0]??null;b.liste=null;b.don=null}
- const J=S.joueurs[b.sel??S.actif],pret=b.sel!=null&&!!S.combat&&!S.combat.appel&&!occupe;m.classList.toggle('pret',pret);document.querySelectorAll('.heroA').forEach(e=>e.classList.toggle('choisit',b.n>1&&pret&&+e.dataset.j===b.sel));
+function atbMenu(){const m=$('.menuA'),b=B;if(!m||!b)return;b.file=b.file.filter(i=>b.j[i].th>=1&&!b.j[i].ko);if(!b.file.includes(b.sel)||Manettes.distant(b.sel)&&b.file.some(i=>!Manettes.distant(i))){b.sel=b.file.find(i=>!Manettes.distant(i))??b.file[0]??null;b.liste=null;b.don=null}
+ const J=S.joueurs[b.sel??S.actif],pret=b.sel!=null&&!!S.combat&&!occupe&&!Manettes.distant(b.sel);m.classList.toggle('pret',pret);document.querySelectorAll('.heroA').forEach(e=>e.classList.toggle('choisit',b.n>1&&pret&&+e.dataset.j===b.sel));
  const nom=(b.n>1&&pret?`<div class="nomA">${h(J.nom)}</div>`:'')+(pret&&Equip.utile(J)?`<button class="nomA eqA" data-a="equipement">${IC.epee}Équipement</button>`:'');
  if(b.don!=null&&pret){m.innerHTML=`${nom}<div class="listeA">${copains(b.sel,J.inv[b.don]).map(k=>`<button class="vign nomme${b.j[k].ko?' aBas':''}" data-a="atbDon:${b.don}:${k}" aria-label="${h(S.joueurs[k].nom)}"><img class="copain" src="${Visages.tete(S.joueurs[k])||I('tete_'+S.joueurs[k].fig)}" alt=""><u>${h(S.joueurs[k].nom)}</u></button>`).join('')}</div><button class="rond" data-a="atbListe:don" aria-label="Retour">${IC.retour}</button>`;return}
  if(b.liste&&pret){const g={};J.inv.forEach((o,i)=>{if(LISTES[b.liste](o))(g[o.id]=g[o.id]||{i,n:0}).n+=b.liste==='magie'&&o.u>1?o.u:1});
@@ -2902,22 +2934,12 @@ actions.atbDon=(i,a)=>{if(!B||occupe||B.sel==null||!(B.j[B.sel].th>=1)||!S.comba
  const j=B.sel;B.liste=B.don=null;jouer({t:'atb',j,k:'don',i:+i,a:a!=null?+a:C[0]});atbMenu()};
 actions.atb=(k,i)=>{if(!B||occupe||B.sel==null||!(B.j[B.sel].th>=1)||!S.combat)return;B.liste=null;jouer({t:'atb',j:B.sel,k,i:i!=null?+i:null});atbMenu()};
 // fuir : on confirme d'abord
-actions.fuir=()=>{if(occupe||!S.combat||S.combat.appel||S.combat.atb&&(!B||B.sel==null||!(B.j[B.sel].th>=1)))return;Bruit.clic();couche.innerHTML=`<div class="voile"><div class="fuiteQ"><p>Si vous décidez de fuir, le monstre vous frappera une dernière fois et vous volera une carte au hasard.<br><b>Confirmer ?</b></p><div class="duo"><button class="btn grand" data-a="fuirOui">Oui</button><button class="btn grand clair" data-a="fermer">Non</button></div></div></div>`};
-actions.fuirOui=()=>{couche.innerHTML='';if(occupe||!S.combat||S.combat.appel)return;if(!S.combat.atb)return jouer({t:'fuir'});if(!B||B.sel==null||!(B.j[B.sel].th>=1))return;const j=B.sel;B.liste=B.don=null;jouer({t:'fuir',j});atbMenu()};
-// --- méga monstre : demander l'aide des coéquipiers ---
-function appelVue(){const a=ui.appel,id=S.combat.id;if(!a||a.id!==id||a.tour!==S.tour)ui.appel={id,tour:S.tour,r:null};const r=ui.appel.r,o=S.actif,duo=(n,y)=>`<div class="duo"><button class="btn grand" data-a="${n}:1${y}">Oui</button><button class="btn grand clair" data-a="${n}:0${y}">Non</button></div>`;
- return`<div class="voile appelV"><div class="appelF">${!r?`<div class="appelQ"><img src="${Visages.fig(S.joueurs[o],'fache')}" alt=""><div><p>Il te faudra toute l'équipe pour le vaincre.<br>Souhaites-tu demander l'aide de tes coéquipiers&nbsp;?</p>${duo('appel','')}</div></div>`
-  :`<div class="appelR">${S.joueurs.map((j,i)=>i===o?'':`<div class="${r[i]==null?'':r[i]?'oui':'non'}"><img src="${Visages.fig(j,r[i]==null?'neutre':r[i]?'souriant':'fache')}" alt=""><b>${h(j.nom)}</b>${r[i]==null?duo('renfort',':'+i):`<div class="choixR">${r[i]?"J'arrive !":'Sans moi !'}</div>`}</div>`).join('')}</div>`}</div></div>`}
-actions.appel=v=>{if(occupe||!S.combat?.appel)return;Bruit.clic();if(+v){Bruit.fanfare();ui.appel.r={};dessiner()}else jouer({t:'equipe',eq:[]})};
-actions.renfort=async(v,i)=>{const r=ui.appel?.r;if(occupe||!r||r[i]!=null||!S.combat?.appel)return;r[i]=!!+v;+v?Bruit.trophee():Bruit.rate();dessiner();if(S.joueurs.every((_,k)=>k===S.actif||r[k]!=null)){await dodo(900);if(S?.combat?.appel)jouer({t:'equipe',eq:Object.keys(r).filter(k=>r[k]).map(Number)})}};
+actions.fuir=()=>{if(occupe||!S.combat||S.combat.atb&&(!B||B.sel==null||!(B.j[B.sel].th>=1)))return;Bruit.clic();couche.innerHTML=`<div class="voile"><div class="fuiteQ"><p>Si vous décidez de fuir, le monstre vous frappera une dernière fois et vous volera une carte au hasard.<br><b>Confirmer ?</b></p><div class="duo"><button class="btn grand" data-a="fuirOui">Oui</button><button class="btn grand clair" data-a="fermer">Non</button></div></div></div>`};
+actions.fuirOui=()=>{couche.innerHTML='';if(occupe||!S.combat)return;if(!S.combat.atb)return jouer({t:'fuir'});if(!B||B.sel==null||!(B.j[B.sel].th>=1))return;const j=B.sel;B.liste=B.don=null;jouer({t:'fuir',j});atbMenu()};
 async function atbImpact(el, v, sens, x = {}) {
   await impactCommun(el, v, sens, { ...x, atb: true });
 }
 Object.assign(Anim,{
- // les coéquipiers sautent dans l'arène
- async equipe(x){couche.innerHTML='';if(x.eq.length<2)return;areneOuvre();atbMaj();for(const i of x.eq.slice(1))heroA(i).style.opacity=0;
-  for(const i of x.eq.slice(1)){const e=heroA(i),o=$('.osc',e);e.style.opacity='';Bruit.elan();$('img',e).src=Visages.fig(S.joueurs[i],'souriant');o.animate([{transform:'translate(-420px,-260px) rotate(-200deg)'},{transform:'translate(-120px,-190px) rotate(-60deg)',offset:.5},{transform:'scale(1.06,.9)',offset:.86},{transform:'none'}],{duration:620*VITESSE,easing:'ease-in'});await dodo(540);const c=centre(e,.5,.96);Bruit.terre();secousse(arene,.8);Fx.eclat(c.x,c.y,{n:36,c:COUL.terre,vit:6,haut:2,s:14,lum:false})}
-  await dodo(450);Bruit.cri(def(S.combat.id).att,cle(S.combat.id,def(S.combat.id)));secousse(arene,1.4);await dodo(500);for(const i of x.eq)$('img',heroA(i)).src=Visages.fig(S.joueurs[i])},
 async atbJ(x) {
   const b = B,
     p = b.j[x.j];
@@ -3045,7 +3067,7 @@ async atbE(x) {
 },
  // un combattant tombe, les autres continuent
  async atbKo(x){const p=B.j[x.j],e=heroA(x.j);incarner(x.j);p.ko=true;p.th=0;Bruit.ko();visageCombat('fache');await finDe(BB.mouvement(osc('#moi'),CHUTE,530,{fill:'forwards'}),530);e.classList.add('aTerre');osc('#moi').getAnimations().forEach(a=>a.cancel());Bruit.choc(1.1);secousse(arene,1);pop(e,'K.O.','grand');lucioles(centre(e,.35,.85));atbJauges();await dodo(800)},
- // part de butin des coéquipiers
+ // butin de l'équipe : chacun de ceux restés debout
  async renfort(x){const d=document.createElement('div');d.className='calque tresor renfortA';d.innerHTML=`<div class="rayons"></div><div class="appelR">${x.l.map(o=>`<div class="oui"><img src="${Visages.fig(S.joueurs[o.j],'souriant')}" alt=""><b>${h(S.joueurs[o.j].nom)}</b><div class="partOr"><span>+0</span>${piece}</div><div class="nivR">Niveau <b>${niveauDe(o.xp)}</b></div>${jauge('xp')}</div>`).join('')}</div>`;document.body.append(d);await dodo(450);const C=[...d.querySelectorAll('.appelR>div')],N=Math.max(...x.l.map(o=>o.v));
   const f=k=>x.l.forEach((o,i)=>{const v=Math.min(k,o.v),y=o.xp+v,n=niveauDe(y),a=SEUILS[n-1],z=SEUILS[n]??a+30,c=C[i],q=$('.nivR b',c);$('.partOr span',c).textContent='+'+v;$('.xp i',c).style.transform=`scaleX(${Math.min(1,(y-a)/(z-a))})`;if(+q.textContent!==n){q.textContent=n;Bruit.trophee();q.parentNode.animate([{transform:'none'},{transform:'scale(1.4)'},{transform:'none'}],{duration:450});const g=centre(c);Fx.eclat(g.x,g.y,{n:80,c:COUL.or,vit:12,haut:4})}});f(0);
   for(let k=1;k<=N;k++){f(k);Bruit.piece(k);await dodo(Math.min(170,1400/N))}await dodo(1500);d.classList.add('sortie');await dodo(230);d.remove()},
@@ -3137,7 +3159,7 @@ const Equip={
   return`<div class="voile equipV"><button class="fondV" data-a="fermer" aria-label="Fermer"></button><div class="feuille equipF"><header><h2>Équipement de ${h(J.nom)}</h2><div class="bilan"><span>${poing}Attaque <b>${H?H.att+10*t.att:'+'+t.att}</b></span><span>${ecu}Défense <b>${H?H.def:'+'+t.def}</b></span></div><button class="rond" data-a="fermer" aria-label="Fermer">${IC.fermer}</button></header><div class="colE">${PORTES.map(cat=>{const P=porte(J,cat,ct),L=[...new Map(J.inv.filter(o=>def(o.id)?.cat===cat).map(o=>[o.id,o])).keys()].sort((a,b)=>valeurEq(def(b))-valeurEq(def(a)));
    return`<section><h3>${Equip.NOMS[cat][0]}</h3>${L.map(id=>`<button class="objE ${P?.id===id?'on':''}" ${J.inv.some(o=>o.id===id&&o.u!==0)?'':'disabled'} data-a="equiper:${cat}:${id}" aria-pressed="${P?.id===id}"><img src="${image(id)}" alt=""><div><b>${h(def(id).nom)}</b>${Equip.attributs(id).map(([i,x])=>`<span>${i}${x}</span>`).join('')}</div></button>`).join('')||`<p>${Equip.NOMS[cat][1]}</p>`}</section>`}).join('')}</div></div></div>`},
 };
-actions.equipement=()=>{if(occupe||S.choix||S.combat?.appel||Equip.qui()==null)return;Bruit.clic();ouvrir(Equip.vue)};
+actions.equipement=()=>{if(occupe||S.choix||Equip.qui()==null)return;Bruit.clic();ouvrir(Equip.vue)};
 actions.equiper=(cat,id)=>{const j=Equip.qui();if(occupe||j==null)return;if(porte(S.joueurs[j],cat,ct)?.id===id)return;cat==='arme'?Bruit.e('epee',{v:.6})||Bruit.pose():cat==='bijou'?Bruit.piece():Bruit.pose();jouer({t:'equiper',j,cat,id})};
 
 // ---------- Inventaire : tout ce qui ne se porte pas, les objets identiques réunis ----------
@@ -3974,8 +3996,9 @@ Tous (peur) : PAS MOI !
 `];
 Object.assign(Histoire,{
  // ajoute à une histoire les scènes de la Lune qui lui manquent, avec les prénoms de ses lignes @role
- completer(n,t){if(!t||!LUNE[n-1])return t;const N={},K=['PP','MM','E1','E2'];let i=0;for(const m of t.matchAll(/^@role\s+(\w+)\s*=\s*([^,\r\n]+)/gm)){const k=K[i++];if(k){N[k]=m[2].trim().replace(/^./,l=>l.toUpperCase());N[k==='PP'?'p1':k==='MM'?'m1':k.toLowerCase()]=m[1]}}if(i<4)return t;
-  const l=LUNE[n-1].split(/\n(?=# )/).filter(s=>s.trim()&&!(n===1&&/^\s*#\s*base_lunaire/.test(s))&&!new RegExp('^#\\s*'+s.match(/^\s*#\s*(\w+)/)[1]+'\\s*\\|','m').test(t));if(!l.length)return t;// chaque scène se range avant celle qui la suit
+ completer(n,t){if(!t||n===1||!LUNE[n-1])return t; // l'histoire 1 s'arrête dans la tour, sans Ultime ni Lune
+  const N={},K=['PP','MM','E1','E2'];let i=0;for(const m of t.matchAll(/^@role\s+(\w+)\s*=\s*([^,\r\n]+)/gm)){const k=K[i++];if(k){N[k]=m[2].trim().replace(/^./,l=>l.toUpperCase());N[k==='PP'?'p1':k==='MM'?'m1':k.toLowerCase()]=m[1]}}if(i<4)return t;
+  const l=LUNE[n-1].split(/\n(?=# )/).filter(s=>s.trim()&&!new RegExp('^#\\s*'+s.match(/^\s*#\s*(\w+)/)[1]+'\\s*\\|','m').test(t));if(!l.length)return t;// chaque scène se range avant celle qui la suit
   const suite=['espace','base_lunaire','bebe_ultime','bebe_ultime_gagne','final'];for(const s of l.reverse()){const x=s.trim().replace(/\b(PP|MM|E1|E2|p1|m1|e1|e2)\b/g,k=>N[k])+'\n',c=s.match(/^\s*#\s*(\w+)/)[1];let f=-1;for(const k of suite.slice(suite.indexOf(c)+1)){f=t.search(new RegExp('^#\\s*'+k+'\\s*\\|','m'));if(f>=0)break}t=f<0?t.replace(/\s*$/,'\n\n')+x:t.slice(0,f)+x+'\n'+t.slice(f)}return t},
  // le Bébé Baveur devient Ultime
  async c_ultime(){this.fermer();const a=this.ac('monstre'),c=this.co('monstre'),q=centre(a,.5,.55);if(!this.rapide){Bruit.o(90,420,1.3,.4,'sawtooth');Bruit.b(200,2400,1.3,.4);await this.an(c,[{transform:'none'},{transform:'translateX(-7px) scale(1.04)'},{transform:'translateX(8px) scale(1.1,.96)'},{transform:'translateX(-9px) scale(1.14)'},{transform:'translateX(8px) scale(.9)'}],1200)}
@@ -4029,7 +4052,7 @@ const Espace={
  // le vaisseau repart de la dernière balise passée ; détruit, du début
  placer(){this.v={x:this.BALISES[S.espace.balise],y:S.espace.balise?368:407,vx:0,vy:0,angle:0};this.bouclier=1.6;this.reste=0;this.phase='pret';this.tour=0;this.lacher();this.sourd=performance.now()+700},
  coque(){$('.coque',this.e).innerHTML=Array.from({length:COQUE},(_,i)=>i<S.espace.coque?coeurP:coeurV).join('')},
- relais(k){const j=S.joueurs[S.espace.pilote],n=S.joueurs.length,p=$('.relais',this.e);p.hidden=false;p.innerHTML=`<img src="${Visages.fig(j,'souriant')}" alt=""><div>${k==='casse'?'<em>Fusée détruite !<br>Retour au départ</em>':''}<p>${k==='depart'||n<2?'À toi de piloter':'Passe la tablette à'}</p><b>${h(j.nom)}</b><p>Maintiens BOOST pour décoller</p></div>`;BB.mouvement(p,[{transform:'translate(-50%,-50%) scale(.7)',opacity:0},{transform:'translate(-50%,-50%) scale(1.05)',opacity:1,offset:.6},{transform:'translate(-50%,-50%)'}],300)},
+ relais(k){const j=S.joueurs[S.espace.pilote],n=S.joueurs.length,p=$('.relais',this.e);p.hidden=false;p.innerHTML=`<img src="${Visages.fig(j,'souriant')}" alt=""><div>${k==='casse'?'<em>Fusée détruite !<br>Retour au départ</em>':''}<p>${k==='depart'||n<2||Manettes.distant(S.espace.pilote)?'À toi de piloter':'Passe la tablette à'}</p><b>${h(j.nom)}</b><p>Maintiens BOOST pour décoller</p></div>`;BB.mouvement(p,[{transform:'translate(-50%,-50%) scale(.7)',opacity:0},{transform:'translate(-50%,-50%) scale(1.05)',opacity:1,offset:.6},{transform:'translate(-50%,-50%)'}],300)},
  // --- commandes : un doigt par bouton ; le pouce gauche peut glisser d'une flèche à l'autre ---
  tenu(k){for(const v of this.doigts.values())if(v===k)return true;return false},
  lacher(){this.doigts.clear();this.allumer()},
@@ -4385,10 +4408,10 @@ const ACTEURS={bebe_ultime:'A gardé les ailes. Refuse de les rendre.',bebe:'Dor
 const CLINS=['Que la sieste soit avec toi.','Un petit pas pour le bébé,<br>un grand pas pour la nounou.','Dans l’espace, personne ne t’entend réclamer un verre d’eau.','Carburant de la fusée :<br>carotte bio, sans gluten.','Effets spéciaux :<br>prouts enregistrés en conditions réelles.','La Lune a été rendue dans l’état où on l’a trouvée.<br>Presque.','Toute ressemblance avec un papa existant est parfaitement volontaire.','Scène coupée :<br>quatre heures de négociations pour aller au lit.','Aucune tétine n’a été rendue à son propriétaire.','Neige a réalisé toutes ses cascades.<br>Et mangé tous les accessoires.','Aucun robot n’a été maltraité.<br>Ils étaient encore sous garantie.','Traducteur officiel du Bébé :<br>« Areuh » veut dire « Areuh ».','Le réalisateur s’excuse pour l’odeur.','Si tu lis ceci,<br>tu devrais déjà être au lit.'];
 Object.assign(Fin,{
  // un bloc du défilé : texte couché sur le plan, image debout, tantôt à gauche, tantôt à droite
- suite(){const n=S.joueurs.length,H=['souriant','rire','etonne','chat','fache','epuise','degout','peur'],m=this.merites(),v=S.joueurs[S.vainqueurU]||S.joueurs[0],sup=['cheval_robot','papamouth_robot','mamamouth_robot','dragon_robot','oeil_robotique','papamouth','maman','bebe'],autres=melange(Object.keys(ACTEURS).filter(k=>MONSTRES[k]&&!sup.includes(k)&&k!=='bebe_ultime'));
+ suite(){const n=S.joueurs.length,H=['souriant','rire','etonne','chat','fache','epuise','degout','peur'],m=this.merites(),v=S.joueurs[S.vainqueurU??S.vainqueur]||S.joueurs[0],lune=S.vainqueurU!=null,sup=[...(lune?['cheval_robot','papamouth_robot','mamamouth_robot','dragon_robot','oeil_robotique','bebe']:[]),'papamouth','maman'],autres=melange(Object.keys(ACTEURS).filter(k=>MONSTRES[k]&&!sup.includes(k)&&(lune||!/_robot|robotique/.test(k))&&!/^bebe/.test(k)));
   // d'abord les monstres rencontrés pendant la partie
-  autres.sort((a,b)=>(S.battus?.[b]?1:0)-(S.battus?.[a]?1:0));const M=[...melange([...sup,...autres.slice(0,9)]),'bebe_ultime'].map(k=>({mon:k,nom:MONSTRES[k].nom,t:ACTEURS[k]}));
-  const T=[...S.joueurs.map((j,i)=>({j:i,h:'souriant',nom:j.nom,t:m[i].join('<br>')})),...phrasesDe(S,9).map((p,i)=>({j:p.j??i%n,h:H[(i+1)%H.length],t:h(p.t)}))],C=melange(CLINS).slice(0,9).map(t=>({clin:t})),L=[];
+  autres.sort((a,b)=>(S.battus?.[b]?1:0)-(S.battus?.[a]?1:0));const M=[...melange([...sup,...autres.slice(0,9)]),lune?'bebe_ultime':'bebe'].map(k=>({mon:k,nom:MONSTRES[k].nom,t:!lune&&k==='maman'?ROLES.maman[1]:ACTEURS[k]}));
+  const T=[...S.joueurs.map((j,i)=>({j:i,h:'souriant',nom:j.nom,t:m[i].join('<br>')})),...phrasesDe(S,9).map((p,i)=>({j:p.j??i%n,h:H[(i+1)%H.length],t:h(p.t)}))],C=melange(CLINS.filter(t=>lune||!/Lune|fusée|espace|robot/i.test(t))).slice(0,9).map(t=>({clin:t})),L=[];
   while(M.length||T.length||C.length){if(T.length)L.push(T.shift());if(M.length)L.push(M.shift());if(M.length>T.length&&M.length)L.push(M.shift());if(C.length)L.push(C.shift())}
   let c=0;for(const b of L)if(!b.clin)b.cote=c++%2;const G=Histoire.texteGenerique?.(),br=t=>h(t).replace(/\\n/g,'<br>'),titres=G?[{titre:`<h3>${br(G[0]||'')}</h3><h2>${br(G[1]||'')}</h2>`},...G.slice(2,5).filter(Boolean).map(t=>({titre:`<p>${br(t)}</p>`}))]:[{titre:'<h3>Épisode XLVII</h3><h2>La sieste<br>contre-attaque</h2>'},{titre:'<p>La nuit est tombée sur la galaxie. Une famille, un lapin et une carotte ont vaincu le BÉBÉ BAVEUR ULTIME et ses cinq ROBOTS.</p>'},{titre:'<p>Le Bébé dort enfin. Personne ne parle. Personne ne respire. Personne ne marche sur le parquet qui grince.</p>'},{titre:'<p>Mais quelque part, dans le noir, un petit orteil vient de bouger…</p>'}];return[...titres,...L,{clin:`Merci à ${h(v.nom)}<br>pour le coup final !`,gros:1},{clin:'Fin',gros:1}]},
  bloc(b){const e=document.createElement('div');if(b.titre){e.className='couche3 titreS';e.innerHTML=b.titre}
@@ -4405,7 +4428,7 @@ Object.assign(Fin,{
   const l=new Image();l.src=I('logo');l.className='logoS';f.append(l);BB.mouvement(l,[{transform:'translate(-50%,-50%) scale(2.300)',opacity:1},{transform:'translate(-50%,-50%) scale(.5)',opacity:1,offset:.7},{transform:'translate(-50%,-50%) scale(.06)',opacity:0}],8200,{easing:'cubic-bezier(.12,.6,.4,1)',fill:'both'});await this.attendre(4200);if(!ici())return;
   // le plan : chaque bloc a sa propre animation et disparaît une fois loin
   const V=84,LOIN=HAUT*2.700,L=this.suite(),rot=`rotateX(${A}rad)`,part=(e,d0,z=0,droit=false)=>{const T=d=>`perspective(${P}px) ${rot} translate3d(-50%,${-d}px,0)${droit?` rotateX(${-A}rad) translateY(-100%)`:''}`,dist=LOIN+d0;e.style.zIndex=z;return e.animate([{transform:T(-d0),opacity:1},{transform:T(-d0+dist*.72),opacity:1,offset:.72},{transform:T(LOIN),opacity:0}],{duration:dist/V*1000*VITESSE,fill:'both'})};
-  setTimeout(()=>l.remove(),3000*VITESSE);this.passages(f,ici);let dernier=null,z=1;
+  setTimeout(()=>l.remove(),3000*VITESSE);S.vainqueurU!=null&&this.passages(f,ici);let dernier=null,z=1;
   for(let k=0;k<L.length&&ici();k++){const b=L[k],suivants=L.slice(k+1,k+4).filter(x=>x.mon);suivants.forEach(x=>{const i=new Image();i.src=sprite(x.mon);i.decode?.().catch(()=>{})});
    const e=this.bloc(b);e.style.visibility='hidden';plan.append(e);const hb=e.offsetHeight;e.style.visibility='';const a=part(e,30,++z);a.onfinish=()=>e.remove();dernier=a;
    if(!b.clin&&!b.titre){const i=this.debout(b);plan.append(i);await i.firstChild.decode?.().catch(()=>{});const q=part(i,30+Math.max(hb,230),z,true);q.onfinish=()=>i.remove();
@@ -4678,6 +4701,140 @@ Object.assign(Histoire,{
  async c_extra(){this.fermer();this.formeU=2;const i=$('img',this.co('monstre'));if(!i)return;if(this.rapide){this.monstre='bebe_ultime';return this.trois()}await Ultime.muer(i,2,ms=>this.p(ms));this.srcM=i.src;secousse(this.e,1.500);await this.p(900)},
 });
 ETATS.add('extra');
+// ---------- Manettes : l'iPad garde la partie, chaque iPhone commande un joueur ----------
+// Liaison directe entre appareils (WebRTC). Un service public (PeerJS) ne sert qu'à les présenter l'un à l'autre.
+const PREFIXE='bebebaveur-',charger1=u=>new Promise((r,x)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>x(Error(u));document.head.append(s)});
+const PAIR=()=>({debug:0,...mem.get('pair')});// réglage de secours : autre serveur de mise en relation
+const Manettes={
+ on:mem.get('manettes')===true,peer:null,etat:'',l:new Map(),tetes:{},attente:{},
+ possible:()=>typeof IMG==='undefined'&&/^http/.test(location.protocol)&&window.MODE!=='studio'&&location.hash!=='#studio',
+ joueurs:()=>$('.prep')&&prep?prep.joueurs:S?.joueurs||prep?.joueurs||[],
+ // ce joueur est-il commandé par un iPhone présent en ce moment ?
+ parFig(f){for(const o of this.l.values())if(o.fig===f&&performance.now()-o.vu<7000)return o;return null},
+ distant(i){return this.on&&!!S?.joueurs[i]&&!!this.parFig(S.joueurs[i].fig)},
+ url(){return location.href.split('#')[0]+'#manette='+this.code},
+ regler(v){this.on=v;mem.set('manettes',v);v?this.ouvrir():this.fermer()},
+ async ouvrir(){if(!this.on||this.peer||!this.possible())return;this.code=mem.get('codeManette')||Array.from(crypto.getRandomValues(new Uint8Array(7)),n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');mem.set('codeManette',this.code);this.etat='attente';this.maj();
+  try{if(!window.Peer)await charger1('lib/peerjs.js');if(!window.qrcode)await charger1('lib/qr.js')}catch(e){this.etat='echec';this.maj();return setTimeout(()=>this.ouvrir(),6000)}
+  if(!this.on||this.peer)return;const p=this.peer=new Peer(PREFIXE+this.code,PAIR());
+  p.on('open',()=>{this.etat='pret';this.maj()});
+  p.on('connection',c=>{const o={c,vu:performance.now(),fig:null,id:null};c.on('open',()=>{this.l.set(c,o);this.dernier=null;c.send({t:'bonjour',v:VERSION,perso:Object.keys(perso).length?perso:null});for(const f in this.tetes)c.send({t:'tete',f,u:this.tetes[f]})});c.on('data',m=>{o.vu=performance.now();try{this.recu(o,m)}catch(e){console.error(e)}});c.on('close',()=>this.partir(o));c.on('error',()=>this.partir(o))});
+  p.on('disconnected',()=>{if(this.peer===p&&!p.destroyed)setTimeout(()=>{try{p.reconnect()}catch(e){}},1500)});
+  p.on('error',e=>{if(this.peer!==p)return;if(e.type==='peer-unavailable')return;if(!p.open||p.destroyed){this.etat='echec';this.maj();this.peer=null;try{p.destroy()}catch(x){}setTimeout(()=>this.ouvrir(),e.type==='unavailable-id'?2500:6000)}});
+  clearInterval(this.t);this.t=setInterval(()=>this.battre(),120)},
+ fermer(){clearInterval(this.t);for(const o of this.l.values())try{o.c.close()}catch(e){}this.l.clear();try{this.peer?.destroy()}catch(e){}this.peer=null;this.etat='';this.maj()},
+ partir(o){if(!this.l.delete(o.c))return;this.lacher(o);this.maj()},
+ lacher(o){if(o.doigts?.size){for(const k of o.doigts)Espace.doigts.delete(k);o.doigts.clear();Espace.allumer()}},
+ // --- ce que les iPhone doivent savoir, envoyé dès que quelque chose change ---
+ vue(){const jeu=!!S&&(!!$('.jeuM,.finale,.podium,.espace')||!!Histoire.e||!!Espace.e),b=B&&S?.combat?.atb&&!arene.hidden?B:null;
+  return{jeu,J:this.joueurs().map(j=>({nom:j.nom,fig:j.fig,pris:this.parFig(j.fig)?.id||0})),occ:occupe,sc:Histoire.e?1:0,bo:Boutique.e?1:0,es:Espace.e?1:0,fi:$('[data-a=passerFin]')?1:0,po:$('.podium')?1:0,av:ct.avance,
+   B:b&&{f:b.file,th:Object.fromEntries(b.eq.map(i=>[i,Math.round(b.j[i].th*25)/25])),pv:Object.fromEntries(b.eq.map(i=>[i,b.j[i].pv])),ko:b.eq.filter(i=>b.j[i].ko),e:b.pvE,tm:Math.round(b.tm*25)/25}}},
+ battre(){const n=performance.now();for(const o of[...this.l.values()])if(n-o.vu>7000){try{o.c.close()}catch(e){}this.partir(o)}
+  if(!this.l.size)return;this.visages();const tous=m=>{for(const o of this.l.values())try{o.c.send(m)}catch(e){}};
+  if(S!==this.dernier){this.dernier=S;if(S){const{hist,avant,evts,pioches,sol,...r}=S;tous({t:'S',S:{...r,sol:Object.fromEntries(Object.keys(sol||{}).map(k=>[k,1]))}})}else tous({t:'S',S:null})}
+  const u=JSON.stringify(this.vue());if(u!==this.dernierU||n-(this.tU||0)>2000){this.dernierU=u;this.tU=n;tous({t:'u',u})}
+  if(!occupe)for(const j in this.attente){const{m,n:d}=this.attente[j];delete this.attente[j];if(n-d<6000){this.faire(+j,m);if(occupe)break}}},
+ // les têtes sont des photos privées : elles passent directement d'un appareil à l'autre
+ async visages(){for(const j of this.joueurs()){const u=Visages.tete(j,'neutre')||I('tete_'+j.fig);if(!u||this.srcT?.[j.fig]===u)continue;(this.srcT=this.srcT||{})[j.fig]=u;try{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas'),k=200/Math.max(i.naturalWidth,i.naturalHeight);c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=this.tetes[j.fig]=c.toDataURL('image/webp',.85);for(const o of this.l.values())o.c.send({t:'tete',f:j.fig,u:d})}catch(e){}}},
+ // --- ce que demandent les iPhone ---
+ recu(o,m){if(!m||typeof m!=='object')return;if(m.t==='moi'){o.id=String(m.id).slice(0,20);for(const x of[...this.l.values()])if(x!==o&&x.id===o.id){try{x.c.close()}catch(e){}this.partir(x)}if(m.fig)this.prendre(o,m.fig);return}
+  if(m.t==='prendre')return this.prendre(o,m.fig);if(m.t==='suite')return void(Histoire.e?Histoire.suite?.():$('[data-a=passerFin]')&&actions.passerFin());if(m.t==='saut')return void $('.scX',Histoire.e||document)?.click();
+  if(!S)return;const j=S.joueurs.findIndex(x=>x.fig===o.fig);if(j<0)return;
+  if(m.t==='p'){if(S.espace?.pilote!==j||!Espace.e||!['gauche','droite','boost'].includes(m.v))return;const k='m'+j+m.v;o.doigts=o.doigts||new Set();if(m.on){o.doigts.add(k);Espace.presser(k,m.v)}else{o.doigts.delete(k);Espace.doigts.delete(k);Espace.allumer()}return}
+  if(m.t==='a'){if(occupe)this.attente[j]={m,n:performance.now()};else this.faire(j,m)}},
+ prendre(o,fig){const p=this.parFig(fig);if(!FIGS.includes(fig)||p&&p!==o)return;o.fig=fig;Bruit.pas(1);this.maj()},
+ faire(j,m){if(!S||occupe||Histoire.e)return;const moi=j===S.actif,n=v=>v==null?null:+v,cb=S.combat,x=cb?.atb;
+  if(m.k==='equiper')return jouer({t:'equiper',j,cat:String(m.cat),id:String(m.id)});
+  if(x){if(!B||!B.file.includes(j)||!(B.j[j].th>=1)||B.j[j].ko)return;B.sel=j;B.liste=B.don=null;ui.modal=null;if(m.k==='fuir')jouer({t:'fuir',j});else if(['attaque','defense','magie','objet','don'].includes(m.k))jouer({t:'atb',j,k:m.k,i:n(m.i),a:n(m.a)??undefined});return void atbMenu()}
+  if(!moi)return;if(m.k==='boutique')return void(m.v?actions.boutique():actions.fermerBoutique());if(m.k==='acheter')return void(Boutique.e&&Boutique.acheter(String(m.id)));
+  if(Boutique.e)Boutique.fermer();ui.modal=ui.sac=null;
+  ({lancer:()=>S.etape==='de'&&actions.lancer(),aller:()=>jouer({t:'aller',c:String(m.c)}),piege:()=>jouer({t:'piege',foulard:!!m.v}),fermer:()=>jouer({t:'fermer'}),user:()=>jouer({t:'utiliser',i:n(m.i),cible:n(m.cible),...(m.monde!=null?{monde:+m.monde}:{})}),de:()=>cb&&jouer({t:'de'}),sort:()=>jouer({t:'sort',i:n(m.i)}),jeter:()=>jouer({t:'jeter',i:n(m.i)}),magie:()=>jouer({t:'magie',i:n(m.i)}),fuir:()=>jouer({t:'fuir'})})[m.k]?.()},
+ // sur l'iPad, les commandes d'un joueur qui a son iPhone sont en pause
+ COMMANDES:new Set('lancer aller piege fermerVu user regarder boutique acheter fermerBoutique de sort jeter magie boire'.split(' ')),DUEL:new Set('atb atbListe atbDon fuir fuirOui'.split(' ')),
+ garde(n){if(!this.on||!S)return false;const i=n==='equiper'?Equip.qui():S.combat?.atb&&this.DUEL.has(n)?B?.sel:this.COMMANDES.has(n)||n==='fuir'||n==='fuirOui'?S.actif:null;if(i==null||!this.distant(i))return false;avertir(S.joueurs[i].nom+' joue sur son iPhone');return true},
+ // --- fenêtre avec le code à scanner ---
+ fenetre(){const J=this.joueurs(),q=this.etat==='pret'&&window.qrcode?(()=>{const q=qrcode(0,'M');q.addData(this.url());q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})})():`<p>${this.etat==='echec'?'Connexion impossible. Vérifie internet.':'Connexion…'}</p>`;
+  return fenetre(`<header><h2>iPhone</h2><button class="rond" data-a="fermer" aria-label="Fermer">${IC.fermer}</button></header><div class="qrF"><div class="qrC">${q}</div><ul>${J.map(j=>`<li class="${this.parFig(j.fig)?'la':''}"><img src="${Visages.tete(j)||I('tete_'+j.fig)}" alt=""><b>${h(j.nom)}</b><i>${this.parFig(j.fig)?TELEPHONE:''}</i></li>`).join('')}</ul></div>`,'equipF qrV')},
+ maj(){if($('.qrV'))couche.innerHTML=this.fenetre();document.querySelectorAll('.prep .heros:not(.vide)').forEach((e,i)=>{const la=this.on&&prep.joueurs[i]&&this.parFig(prep.joueurs[i].fig);let b=$('.telJ',e);if(la&&!b){b=document.createElement('i');b.className='telJ';b.innerHTML=TELEPHONE;$('.fig',e).append(b)}else if(!la)b?.remove()});if(S&&$('.jeuM')&&!occupe&&!S.combat)panneau()},
+};
+const TELEPHONE=tr('<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>');
+actions.modeManettes=v=>{Bruit.clic();Manettes.regler(!!+v);preparation();rhabiller();if(+v)actions.qr()};
+actions.qr=()=>{if(!Manettes.on)Manettes.regler(true);Manettes.ouvrir();ouvrir(()=>Manettes.fenetre())};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Manettes.peer?.disconnected&&!Manettes.peer.destroyed)try{Manettes.peer.reconnect()}catch(e){}});
+
+// ---------- L'iPhone : un écran vertical, une seule chose à faire à la fois ----------
+const Manette={
+ u:null,tetes:{},ouv:null,vu:0,lie:false,
+ async demarrer(){document.body.className='man';document.body.innerHTML='<div id="man"></div>';this.r=$('#man');this.m=mem.get('manette')||{};if(!this.m.id)this.m.id=Math.random().toString(36).slice(2,12);if(this.m.code!==MANETTE){this.m.code=MANETTE;this.m.fig=null}mem.set('manette',this.m);this.rendre();
+  try{await charger1('lib/peerjs.js')}catch(e){return setTimeout(()=>location.reload(),4000)}this.relier();setInterval(()=>this.veille(),1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){this.eveil();if(performance.now()-this.vu>2500)this.relier()}});
+  this.r.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;this.eveil();const[n,...p]=b.dataset.m.split(':');this.act(n,p)});
+  const doigt=(e,on)=>{const b=e.target.closest('[data-p]');if(!b)return;e.preventDefault();b.classList.toggle('on',on);this.dire({t:'p',v:b.dataset.p,on})};
+  this.r.addEventListener('pointerdown',e=>doigt(e,1));for(const t of['pointerup','pointercancel'])this.r.addEventListener(t,e=>doigt(e,0));for(const t of['touchstart','touchmove'])this.r.addEventListener(t,e=>e.target.closest('[data-p]')&&e.cancelable&&e.preventDefault(),{passive:false});this.r.addEventListener('contextmenu',e=>e.preventDefault())},
+ eveil(){try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}},
+ relier(){if(this.essai&&performance.now()-this.essai<5000)return;this.essai=performance.now();try{this.p?.destroy()}catch(e){}this.lie=false;this.rendre();const p=this.p=new Peer(PAIR());p.on('open',()=>{const c=this.c=p.connect(PREFIXE+MANETTE,{reliable:true});c.on('open',()=>{this.lie=true;this.vu=performance.now();c.send({t:'moi',id:this.m.id,fig:this.m.fig});this.rendre()});c.on('data',m=>{if(this.c===c)this.recu(m)});c.on('close',()=>{if(this.c===c){this.lie=false;this.rendre()}})});p.on('error',()=>{})},
+ veille(){if(this.lie)this.dire({t:'.'});if(!document.hidden&&(!this.lie||performance.now()-this.vu>7000))this.relier()},
+ dire(m){try{this.c?.open&&this.c.send(m)}catch(e){}},
+ recu(m){this.vu=performance.now();if(m.t==='bonjour'){if(m.perso)majContenu(m.perso)}else if(m.t==='tete')this.tetes[m.f]=m.u;else if(m.t==='S')S=m.S;else if(m.t==='u'){this.u=JSON.parse(m.u);ct.avance=this.u.av}this.rendre()},
+ agir(m){navigator.vibrate?.(12);this.dire({t:'a',...m})},
+ get j(){return S?.joueurs.findIndex(x=>x.fig===this.m.fig)??-1},
+ act(n,p){const v=this.ouv;
+  if(n==='prendre'){this.m.fig=p[0];mem.set('manette',this.m);this.dire({t:'prendre',fig:p[0]});this.ouv=null}
+  else if(n==='changer')this.m.fig=null;else if(n==='ouvrir')this.ouv=v===p[0]?null:p[0];else if(n==='retour')this.ouv=v?.startsWith('objet')?'sac':v?.startsWith('don-')?'don':null;
+  else if(n==='suite'||n==='saut')this.dire({t:n});
+  else if(n==='equiper')this.agir({k:'equiper',cat:p[0],id:p[1]});
+  else if(n==='boutique'){this.agir({k:'boutique',v:+p[0]})}else if(n==='acheter')this.agir({k:'acheter',id:p[0]});
+  else if(n==='aller')this.agir({k:'aller',c:p[0]});else if(n==='user'){this.ouv=null;this.agir({k:'user',i:p[0],...(p[1]==='c'?{cible:p[2]}:p[1]==='m'?{monde:p[2]}:{})})}
+  else if(n==='atb'){this.ouv=null;this.agir({k:p[0],i:p[1]||null,a:p[2]??null})}
+  else{this.ouv=null;this.agir({k:n,i:p[0],v:p[0]==='1'})}
+  this.rendre()},
+ // --- dessin : rien n'est refait si rien n'a changé, pour ne jamais perdre un toucher ---
+ rendre(){if(!this.r)return;const H=this.vue();if(H!==this.H){this.H=H;const y=$('.mL',this.r)?.scrollTop;this.r.innerHTML=H;if(y&&$('.mL',this.r))$('.mL',this.r).scrollTop=y}this.jauges()},
+ jauges(){const b=this.u?.B,j=this.j;if(!b||j<0)return;const f=(s,k)=>{const e=$(s,this.r);if(e)e.style.transform=`scaleX(${Math.max(0,Math.min(1,k))})`};f('.mT i',b.th[j]??0)},
+ tete(f,c=''){return`<img class="mTete ${c}" src="${this.tetes[f]||I('tete_'+f)}" alt="">`},
+ attente:(t,x='')=>`<main class="mC">${x}<p>${t}</p></main>`,
+ vue(){const u=this.u,j=this.j,J=S?.joueurs[j];if(!this.lie||!u)return this.attente('Connexion…');
+  const libre=x=>!x.pris||x.pris===this.m.id;if(!this.m.fig||!u.J.some(x=>x.fig===this.m.fig&&libre(x)))return`<main class="mC"><h1>Qui joue ici ?</h1><div class="mQ">${u.J.map(x=>`<button data-m="prendre:${x.fig}" ${libre(x)?'':'disabled'}>${this.tete(x.fig)}<b>${h(x.nom)}</b></button>`).join('')}</div></main>`;
+  if(!u.jeu||!J)return this.attente('En attente de la partie',this.tete(this.m.fig,'gd')+`<h1>${h(u.J.find(x=>x.fig===this.m.fig).nom)}</h1>`)+`<footer><button class="btn clair" data-m="changer">Changer de joueur</button></footer>`;
+  if(u.sc||u.fi)return`<main class="mC"><button class="mSuite" data-m="suite">${u.sc?'Suite':'Passer'}</button></main>${u.sc?'<footer><button class="btn clair" data-m="saut">Passer la scène</button></footer>':''}`;
+  if(u.po)return this.attente(exp(S,j)+' '+pvic,this.tete(J.fig,'gd')+`<h1>${h(J.nom)}</h1>`);
+  if(u.es&&S.espace){if(S.espace.pilote!==j)return this.attente(h(S.joueurs[S.espace.pilote].nom)+' pilote',this.tete(S.joueurs[S.espace.pilote].fig,'gd'));return`<main class="mV"><div><button data-p="gauche" aria-label="Tourner à gauche">↺</button><button data-p="droite" aria-label="Tourner à droite">↻</button></div><button data-p="boost">BOOST</button></main>`}
+  const c=u.av?Math.round(J.coeurs*heros(J,ct).max/VIE):J.coeurs,mx=u.av?heros(J,ct).max:VIE,pv=u.B?.pv[j]??c,t=atouts(J,ct),
+   tetiere=`<header>${this.tete(J.fig)}<div><b>${h(J.nom)}${u.av?`<em>Niv. ${niveauDe(xpDe(J))}</em>`:''}</b><div class="mB ${pv<mx*.3?'mBas':''}"><i style="transform:scaleX(${pv/mx})"></i><span>${pv} / ${mx}</span></div>${u.B?'<div class="mT"><i></i></div>':''}</div><span class="mOr">${J.or||0}${piece}</span></header>`;
+  const o=this.ouv,duel=S.combat,rev=duel?.atb?u.B&&!u.B.ko.includes(j):true,nS=Sac.nombre(J);let M;
+  if(o==='equip')M=this.equip(J,t);else if(o==='sac')M=this.sac(J);else if(o?.startsWith('objet-'))M=this.objet(J,+o.slice(6),j);
+  else if(duel?.atb)M=this.duel(J,j,u,o);else if(duel)M=j===S.actif&&duel.tour==='attaque'?this.simple(J,u):this.attente(h(MONSTRES[duel.id]?.nom||''));
+  else if(j!==S.actif)M=this.attente('Au tour de '+h(S.joueurs[S.actif].nom),this.tete(S.joueurs[S.actif].fig,'gd'));
+  else if(S.vu)M=`<main class="mL"><div class="mG">${S.vu.cartes.map(id=>this.tuile(id,def(id).nom,'')).join('')}</div></main><footer><button class="btn grand" data-m="fermer">Fermer</button></footer>`;
+  else if(S.choix)M=`<main class="mC">${this.grande(S.choix.id)}<div class="mD"><button class="btn grand" data-m="piege:0">Subir</button><button class="btn grand" data-m="piege:1">Foulard</button></div></main>`;
+  else if(u.bo)M=this.boutique(J);else if(S.etape==='aller'&&S.depl)M=this.carte(j);
+  else if(S.etape==='de'){const l=S.phase==='jeu'&&peutAcheter(S);M=`<main class="mC"><button class="mDe" data-m="lancer" ${u.occ?'disabled':''} aria-label="Lancer le dé">${face(S.dernier||6)}<span>Lancer</span></button>${l?`<button class="btn" data-m="boutique:1">Boutique</button>`:''}</main>`}
+  else M=this.attente('',face(S.dernier||6));
+  return tetiere+M+(rev&&!/<footer/.test(M)?`<footer><button class="btn ${o==='equip'?'on':''}" data-m="ouvrir:equip">${IC.epee}Équipement</button><button class="btn ${o==='sac'||o?.startsWith('objet')?'on':''}" data-m="ouvrir:sac">${IC.sac}Inventaire${nS?`<i>${nS}</i>`:''}</button></footer>`:'')},
+ tuile:(id,n,att,ext='',cl='')=>`<button class="mI ${cl}" ${att}><img src="${image(id)}" alt=""><u>${h(n)}</u>${ext}</button>`,
+ grande:id=>`<div class="mGr"><img src="${image(id)}" alt=""><h2>${h(def(id).nom)}</h2><p>${h(texteDe(def(id)))}</p></div>`,
+ lots(J,f){const g=new Map();J.inv.forEach((x,i)=>{if(!def(x.id)||!f(x))return;const y=g.get(x.id);if(y)y.n+=1;else g.set(x.id,{id:x.id,i,n:x.u>1?x.u:1})});return[...g.values()]},
+ duel(J,j,u,o){const b=u.B,x=S.combat.atb,m=MONSTRES[S.combat.id]||def(S.combat.id);if(!b)return this.attente(h(m.nom));const pret=b.f.includes(j),ko=b.ko.includes(j),cop=k=>x.equipe.filter(i=>i!==j&&(k||!b.ko.includes(i))),
+   E=`<div class="mE"><b>${h(S.combat.forme===2?NOM_EXTRA:m.nom)}</b><div class="mB mRouge"><i style="transform:scaleX(${b.e/x.max})"></i><span>${b.e} / ${x.max}</span></div></div>`,eq=x.equipe.length>1?`<div class="mEq">${x.equipe.filter(i=>i!==j).map(i=>`<div class="${b.ko.includes(i)?'ko':''}">${this.tete(S.joueurs[i].fig)}<div class="mB"><i style="transform:scaleX(${(b.pv[i]||0)/heros(S.joueurs[i],ct).max})"></i></div></div>`).join('')}</div>`:'';
+  if(ko)return`<main class="mC">${E}<h1>K.O.</h1>${eq}</main>`;
+  const ret='<footer><button class="btn clair" data-m="retour">Retour</button></footer>',L={magie:LISTES.magie,objet:LISTES.objet,don:q=>donnable(q,ct)&&cop(potion(q,ct)).length>0};
+  if(o?.startsWith('don-')){const i=+o.slice(4);if(J.inv[i])return`<main class="mL">${E}<div class="mQ">${cop(potion(J.inv[i],ct)).map(k=>`<button data-m="atb:don:${i}:${k}" ${pret?'':'disabled'}>${this.tete(S.joueurs[k].fig)}<b>${h(S.joueurs[k].nom)}</b></button>`).join('')}</div></main>${ret}`}
+  if(L[o]){const l=this.lots(J,L[o]),seul=o==='don'&&x.equipe.length===2;return`<main class="mL">${E}<div class="mG">${l.map(q=>this.tuile(q.id,def(q.id).nom,`data-m="${o==='don'?seul?`atb:don:${q.i}:${cop(1)[0]}`:'ouvrir:don-'+q.i:`atb:${o}:${q.i}`}" ${pret?'':'disabled'}`,q.n>1?`<i>${q.n}</i>`:'')).join('')}</div></main>${ret}`}
+  if(o==='fuir')return`<main class="mC"><p>Le monstre frappe une dernière fois et te vole une carte.</p><div class="mD"><button class="btn grand" data-m="atb:fuir" ${pret?'':'disabled'}>Fuir</button><button class="btn grand clair" data-m="retour">Rester</button></div></main>`;
+  const B1=(k,n,i,ok=true,l)=>`<button class="mA ${k}" data-m="${l?'ouvrir:'+k:'atb:'+k}" ${pret&&ok?'':'disabled'}>${i}<span>${n}</span></button>`,a=q=>J.inv.some(L[q]);
+  return`<main class="mL mK ${pret?'pret':''}">${E}<div class="mM">${B1('attaque','Attaque',poing)}${B1('defense','Défense',ecu)}${B1('magie','Magie',etoile,a('magie'),1)}${B1('objet','Objet',`<img src="${I('c_potion')}" alt="">`,a('objet'),1)}${x.equipe.length>1?B1('don','Donner',IC.don,a('don'),1):''}${S.phase==='jeu'?B1('fuir','Fuir',IC.fuir,true,1):''}</div>${eq}</main>`},
+ simple(J,u){const m=def(S.combat.id),cb=S.combat;return`<main class="mL"><div class="mE"><b>${h(m.nom)}</b><div class="mB mRouge"><i style="transform:scaleX(${cb.pv/cb.max})"></i><span>${cb.pv} / ${cb.max}</span></div></div><button class="mDe" data-m="de" ${u.occ?'disabled':''}>${face(6)}<span>Attaquer</span></button><div class="mG">${J.inv.map((o,i)=>{if(o.u===0)return'';const s=effetSort(o.id,m,ct),k=aEffet(o,'tue',ct)?'jeter':s!==null?'sort':aEffet(o,'charme',ct)&&!cb.charme||aEffet(o,'carapace',ct)&&!cb.carapace?'magie':def(o.id).effets.length===1&&def(o.id).effets[0].t==='soin'&&J.coeurs<VIE?'user':'';return k?this.tuile(o.id,def(o.id).nom,`data-m="${k}:${i}"`,'',cb.sort===i?'on':''):''}).join('')}</div>${S.phase==='jeu'?'<button class="btn clair" data-m="fuir">Fuir</button>':''}</main>`},
+ equip(J,t){const H=S&&ct.avance?heros(J,ct):null;return`<main class="mL"><div class="mBi"><span>${poing}Attaque <b>${H?H.att+10*t.att:'+'+t.att}</b></span><span>${ecu}Défense <b>${H?H.def:'+'+t.def}</b></span></div>${PORTES.map(cat=>{const P=porte(J,cat,ct),l=[...new Set(J.inv.filter(o=>def(o.id)?.cat===cat).map(o=>o.id))].sort((a,b)=>valeurEq(def(b))-valeurEq(def(a)));return`<h3>${Equip.NOMS[cat][0]}</h3>${l.map(id=>`<button class="mO ${P?.id===id?'on':''}" data-m="equiper:${cat}:${id}" ${J.inv.some(o=>o.id===id&&o.u!==0)?'':'disabled'}><img src="${image(id)}" alt=""><div><b>${h(def(id).nom)}</b>${Equip.attributs(id).map(([i,x])=>`<span>${i}${x}</span>`).join('')}</div></button>`).join('')||`<p>${Equip.NOMS[cat][1]}</p>`}`}).join('')}</main>`},
+ sac(J){const l=Sac.lots(J,false);return`<main class="mL">${l.length?`<div class="mG">${l.map(x=>this.tuile(x.id,x.c.nom,`data-m="ouvrir:objet-${x.i}"`,x.n>1?`<i>×${x.n}</i>`:J.inv[x.i].cd?`<i>${J.inv[x.i].cd}</i>`:'',J.inv[x.i].u===0?'use':'')).join('')}</div>`:'<p>Sac vide</p>'}</main>`},
+ objet(J,i,j){const o=J.inv[i];if(!o||!def(o.id))return this.sac(J);const e=def(o.id).effets.find(e=>UTILE.includes(e.t));let b='';
+  if(e&&j===S.actif&&o.u!==0&&!o.cd&&S.etape==='de'&&!S.combat&&S.phase==='jeu'){if(['voler','bloque','echange'].includes(e.t))b=`<div class="mQ">${S.joueurs.map((x,k)=>k!==j&&(e.t!=='voler'||x.case===J.case)?`<button data-m="user:${i}:c:${k}">${this.tete(x.fig)}<b>${h(x.nom)}</b></button>`:'').join('')}</div>`;else if(e.t==='voir')b=`<div class="mW">${ct.scenarios[S.scenario].mondes.map((m,k)=>`<button class="btn" data-m="user:${i}:m:${k}">${h(m.nom)}</button>`).join('')}</div>`;else b=`<button class="btn grand" data-m="user:${i}">Utiliser</button>`}
+  return`<main class="mL">${this.grande(o.id)}${b}</main><footer><button class="btn clair" data-m="retour">Retour</button></footer>`},
+ boutique(J){const o=J.or||0;return`<main class="mL"><div class="mG large">${etal(S,ct).map(id=>{const p=prix(id,ct),a=!enVente(J,id,ct);return`<div class="mP"><img src="${image(id)}" alt=""><b>${h(def(id).nom)}</b><small>${h(texteDe(def(id)))}</small><button class="btn" data-m="acheter:${id}" ${a||p>o?'disabled':''}>${a?'Déjà pris':p+piece}</button></div>`}).join('')}</div></main><footer><button class="btn grand" data-m="boutique:0">Quitter</button></footer>`},
+ // le morceau de plateau où se trouvent les cases possibles
+ carte(j){const O=Object.keys(S.depl.options),P=[S.joueurs[j].case,...O].map(c=>CASES[c]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),W=Math.min(innerWidth-20,620),Ht=Math.max(260,innerHeight-250),l=Math.max(...X)-Math.min(...X)+260,ht=Math.max(...Y)-Math.min(...Y)+280,k=Math.min(W/l,Ht/ht,1.1),L=W/k,T=Math.min(Ht/k,1932),x0=Math.max(0,Math.min(1932-L,(Math.min(...X)+Math.max(...X))/2-L/2)),y0=Math.max(0,Math.min(1932-T,(Math.min(...Y)+Math.max(...Y))/2-T/2)),pos=c=>`left:${((CASES[c][0]-x0)*k).toFixed(1)}px;top:${((CASES[c][1]-y0)*k).toFixed(1)}px`;
+  return`<main class="mC"><p>Choisis ta case</p><div class="mMap" style="width:${W}px;height:${(T*k).toFixed(0)}px"><img src="${I('plateau')}" alt="" style="width:${1932*k}px;left:${-x0*k}px;top:${-y0*k}px">${S.joueurs.map((q,i)=>`<img class="mPi ${i===j?'moi':''}" src="${this.tetes[q.fig]||I('tete_'+q.fig)}" alt="" style="${pos(q.case)}">`).join('')}${O.map(c=>`<button data-m="aller:${c}" class="${CASES[c][2]}" style="${pos(c)}" aria-label="Aller ici"></button>`).join('')}</div></main>`},
+};
+if(MANETTE)Equip.qui=()=>Manette.j;
 // ---------- Studio : la scène du jeu, pilotée par editeur.html ----------
 const Studio={
  num:0,actuel:Promise.resolve(),
@@ -4727,7 +4884,7 @@ const Essais={
   if(k==='boutique'){this.poser(1);S.joueurs[0].or=60;sauver();ecranJeu();dessiner();Boutique.ouvrir();return}
   if(k==='vol'){S.phase='espace';S.espace={balise:0,pilote:0,coque:COQUE,casse:0};sauver();dessiner();return}
   if(k==='base'){S.phase='base';S.base={c:0,z:0,vaincus:{}};for(const j of S.joueurs)j.case='L0';sauver();dessiner();return}
-  if(k==='fin'){S.phase='fin';S.vainqueur=0;S.vainqueurU=S.joueurs.length-1;ecranJeu();occupe=true;await sans(()=>Anim.fin({}));occupe=false;dessiner();return}
+  if(k==='fin'){S.phase='fin';S.vainqueur=0;if(Histoire.num!==1)S.vainqueurU=S.joueurs.length-1;ecranJeu();occupe=true;await sans(()=>Anim.fin({}));occupe=false;dessiner();return}
   const G=ct.scenarios.s1.base?.gardes||{},g=Object.keys(G).find(c=>G[c]===x);
   if(k==='combat'&&g!=null){S.phase='base';S.base={c:g-1,z:0,vaincus:{}};for(const c in G)if(+c<+g)S.base.vaincus[G[c]]=1;S.base.z=Object.keys(S.base.vaincus).length;for(const j of S.joueurs)j.case='L'+(g-1);ecranJeu();dessiner();await sans(()=>jouer({t:'lancer',v:1}));return}
   let m=ct.scenarios.s1.mondes.findIndex(w=>w.cartes?.[x]);if(m<0||!JAUNES(m).length)m=x==='bebe'?5:0;
@@ -4822,5 +4979,5 @@ Object.assign(actions,{
  fermerA:()=>{ui.modalA=null;atelier()},
 });
 
-(async()=>{Fx.init();S=mem.get('partie');if(S&&(!S.joueurs||!S.joueurs[0].case))S=null;try{majContenu(await Coffre.tout('contenu'));await Histoire.charger();await Visages.charger();await Musique.charger()}catch(e){}if(window.MODE==='studio'||location.hash==='#studio')return Studio.demarrer();accueil();try{if(sessionStorage.getItem('maj')){sessionStorage.removeItem('maj');avertir('Version '+VERSION+' installée')}}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})();
+(async()=>{if(MANETTE)return Manette.demarrer();Fx.init();S=mem.get('partie');if(S&&(!S.joueurs||!S.joueurs[0].case))S=null;try{majContenu(await Coffre.tout('contenu'));await Histoire.charger();await Visages.charger();await Musique.charger()}catch(e){}if(window.MODE==='studio'||location.hash==='#studio')return Studio.demarrer();accueil();Manettes.ouvrir();try{if(sessionStorage.getItem('maj')){sessionStorage.removeItem('maj');avertir('Version '+VERSION+' installée')}}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})();
 </script></body></html>
