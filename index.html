@@ -4765,7 +4765,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Manettes.
 // ---------- L'iPhone : un écran vertical, une seule chose à faire à la fois ----------
 const Manette={
  u:null,tetes:{},ouv:null,vu:0,lie:false,
- async demarrer(){document.body.className='man';document.body.innerHTML='<div id="man"></div>';this.r=$('#man');this.m=mem.get('manette')||{};if(!this.m.id)this.m.id=Math.random().toString(36).slice(2,12);if(this.m.code!==MANETTE){this.m.code=MANETTE;this.m.fig=null}mem.set('manette',this.m);this.rendre();
+ async demarrer(){document.body.className='man';document.body.innerHTML='<div id="man"></div>';this.r=$('#man');this.debut=performance.now();this.m=mem.get('manette')||{};if(!this.m.id)this.m.id=Math.random().toString(36).slice(2,12);if(this.m.code!==MANETTE){this.m.code=MANETTE;this.m.fig=null}mem.set('manette',this.m);this.rendre();
   try{await charger1('lib/peerjs.js')}catch(e){return setTimeout(()=>location.reload(),4000)}this.relier();setInterval(()=>this.veille(),1500);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){this.eveil();if(performance.now()-this.vu>2500)this.relier(1)}});
   this.r.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;this.eveil();const[n,...p]=b.dataset.m.split(':');this.act(n,p)});
@@ -4773,7 +4773,7 @@ const Manette={
   this.r.addEventListener('pointerdown',e=>doigt(e,1));for(const t of['pointerup','pointercancel'])this.r.addEventListener(t,e=>doigt(e,0));for(const t of['touchstart','touchmove'])this.r.addEventListener(t,e=>e.target.closest('[data-p]')&&e.cancelable&&e.preventDefault(),{passive:false});this.r.addEventListener('contextmenu',e=>e.preventDefault())},
  eveil(){try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}},
  relier(vite){if(this.essai&&performance.now()-this.essai<(vite?2500:15000))return;this.essai=performance.now();try{this.p?.destroy()}catch(e){}this.lie=false;this.rendre();const p=this.p=new Peer(PAIR());p.on('open',()=>{const c=this.c=p.connect(PREFIXE+MANETTE,{reliable:true});c.on('open',()=>{this.lie=true;this.vu=performance.now();c.send({t:'moi',id:this.m.id,fig:this.m.fig});this.rendre()});c.on('data',m=>{if(this.c===c)this.recu(m)});c.on('close',()=>{if(this.c===c){this.lie=false;this.rendre();this.relier(1)}})});p.on('error',e=>{if(this.p===p&&!this.lie)setTimeout(()=>this.p===p&&!this.lie&&this.relier(1),2600)})},
- veille(){if(this.lie)this.dire({t:'.'});if(!document.hidden&&(!this.lie||performance.now()-this.vu>7000))this.relier()},
+ veille(){if(!this.lie)this.rendre();if(this.lie)this.dire({t:'.'});if(!document.hidden&&(!this.lie||performance.now()-this.vu>7000))this.relier()},
  dire(m){try{this.c?.open&&this.c.send(m)}catch(e){}},
  recu(m){this.vu=performance.now();if(m.t==='bonjour'){if(m.perso)majContenu(m.perso)}else if(m.t==='tete')this.tetes[m.f]=m.u;else if(m.t==='S')S=m.S;else if(m.t==='u'){this.u=JSON.parse(m.u);ct.avance=this.u.av}this.rendre()},
  agir(m){navigator.vibrate?.(12);this.dire({t:'a',...m})},
@@ -4793,7 +4793,7 @@ const Manette={
  jauges(){const b=this.u?.B,j=this.j;if(!b||j<0)return;const f=(s,k)=>{const e=$(s,this.r);if(e)e.style.transform=`scaleX(${Math.max(0,Math.min(1,k))})`};f('.mT i',b.th[j]??0)},
  tete(f,c=''){return`<img class="mTete ${c}" src="${this.tetes[f]||I('tete_'+f)}" alt="">`},
  attente:(t,x='')=>`<main class="mC">${x}<p>${t}</p></main>`,
- vue(){const u=this.u,j=this.j,J=S?.joueurs[j];if(!this.lie||!u)return this.attente('Connexion…');
+ vue(){const u=this.u,j=this.j,J=S?.joueurs[j];if(!this.lie||!u)return this.attente(performance.now()-Math.max(this.vu,this.debut||0)>18000?'Connexion…<br>L’iPhone est-il sur le même Wi-Fi que l’iPad ?':'Connexion…');
   const libre=x=>!x.pris||x.pris===this.m.id;if(!this.m.fig||!u.J.some(x=>x.fig===this.m.fig&&libre(x)))return`<main class="mC"><h1>Qui joue ici ?</h1><div class="mQ">${u.J.map(x=>`<button data-m="prendre:${x.fig}" ${libre(x)?'':'disabled'}>${this.tete(x.fig)}<b>${h(x.nom)}</b></button>`).join('')}</div></main>`;
   if(!u.jeu||!J)return this.attente('En attente de la partie',this.tete(this.m.fig,'gd')+`<h1>${h(u.J.find(x=>x.fig===this.m.fig).nom)}</h1>`)+`<footer><button class="btn clair" data-m="changer">Changer de joueur</button></footer>`;
   if(u.sc||u.fi)return`<main class="mC"><button class="mSuite" data-m="suite">${u.sc?'Suite':'Passer'}</button></main>${u.sc?'<footer><button class="btn clair" data-m="saut">Passer la scène</button></footer>':''}`;
