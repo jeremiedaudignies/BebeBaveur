@@ -531,10 +531,13 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 .trioS{width:1140px;display:flex;justify-content:space-between;align-items:flex-start}.trioS div{width:368px}.trioS b{font-size:40px}.trioS p{font-size:34px}.trioD{width:1140px;height:270px;justify-content:space-between}.trioD span{width:368px;height:270px;display:flex;justify-content:center;align-items:flex-end}.trioD img{max-width:330px;max-height:270px}
 .commandes.haut .sensV svg{transform:rotate(90deg)}.commandes.haut [data-v=droite] svg{transform:rotate(90deg)}.commandes[hidden]{display:none}
 .scF{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:12}
+.plansF .bout3 svg{filter:grayscale(1) sepia(1) hue-rotate(170deg) saturate(3.2) brightness(1.05)}.heureS{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:9;padding:6px 26px 8px;border-radius:14px;background:#0a0f1e;border:4px solid #59626f;font:700 54px/1.1 'Fira Sans',monospace;font-variant-numeric:tabular-nums;color:#ff5a4a;text-shadow:0 0 14px rgba(255,70,50,.7)}.coucheP{position:absolute;left:104%;bottom:60%;width:82%;z-index:4;translate:-50% 0;rotate:8deg}.coucheP svg,.coucheP img{display:block;width:100%}
+.planQ{position:absolute;width:74px;height:74px;margin:-52px 0 0 -37px;z-index:3;border-radius:12px;background:#1b4e96;border:4px solid #bfe0ff;box-shadow:0 6px 12px rgba(0,0,0,.5),0 0 22px #4a90e8;animation:planQ 1.5s ease-in-out infinite;pointer-events:none}.planQ svg,.planI svg{display:block;width:100%;height:100%}@keyframes planQ{50%{transform:translateY(-10px)}}.pas.planI{background:#1b4e96;border-radius:8px}.planP.seul svg{height:300px}.planP.seul span{font-size:36px}
+.scene .plansF{right:10px;height:min(84%,410px)}.scene:has(.plansF) .ac[data-r=neige]{right:350px;height:min(34%,195px);width:150px;z-index:3}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.1.1';
+const VERSION='9.2';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -977,6 +980,8 @@ function agir(S0,a,ct){
  const defi=(id=sc.ultime)=>{S.combat=null;combattre(id);if(aMoitie())S.combat.forme=2};
  // à mi-vie, le Bébé Ultime prend sa seconde forme (Extra-Plus)
  const aMoitie=()=>{const c=S.combat,p=c?.atb||c;return!!c&&c.id===sc.ultime&&!c.forme&&p.pv>0&&p.pv<=p.max/2};
+ // les six morceaux du plan : un par monde, dans l'ordre, au plus près du chemin vers la tour
+ const poserPlan=()=>{const Q=S.quete,loin=d=>{const v={[d]:0},F=[d];while(F.length){const c=F.shift();for(const b of voisins(S,c))if(!(b in v)&&CASES[b][3]<6){v[b]=v[c]+1;F.push(b)}}return v},a=loin(Q.c||'D'),z=loin('A'),l=Object.keys(CASES).filter(c=>CASES[c][3]===Q.n&&CASES[c][2]==='o'&&c in a&&c in z&&c!==Q.c),m=Math.min(...l.map(c=>a[c]+z[c])),k=l.filter(c=>a[c]+z[c]<=m+2);Q.c=k[hasard(k.length)]};
  const finCombat=gagne=>{const cb=S.combat;S.combat=null;for(const j of S.joueurs)delete j.eq;recharger();S.etape='fini';
   S.blesses=S.blesses||{};if(!gagne){S.blesses[cb.id]=cb.atb?{pv:Math.max(1,Math.ceil(cb.max*cb.atb.pv/cb.atb.max)),max:cb.max,poing:cb.poing,a:{pv:cb.atb.pv,n:cb.atb.equipe?.length||1,E:{max:cb.atb.max,att:cb.atb.att}}}:{pv:cb.pv,max:cb.max,poing:cb.poing};if(S.phase==='espace'){S.actif=(S.actif+1)%S.joueurs.length;relever();defi();return}if(S.phase==='base'){const de=S.joueurs[0].case;relever();S.base.c=0;for(const j of S.joueurs)j.case='L0';ev('retour',{de});return}if(cb.id!==sc.boss&&!cb.hist)remettre(cb.id,cb.m);return}
   if(S.phase==='espace'||S.phase==='base'&&cb.id===sc.ultime){const vU=cb.atb?.ko?.[S.actif]&&a.j!=null?a.j:S.actif;relever();S.vainqueurU=vU;ev('victoire',{id:cb.id,boss:true,ultime:true,j:vU});S.phase='fin';ev('fin');return}
@@ -984,7 +989,7 @@ function agir(S0,a,ct){
   // seuls ceux encore debout touchent l'or, l'expérience et la carte ; si celui qui a lancé le dé est tombé, son butin va à qui porte le dernier coup
   const eq=cb.atb?.equipe||[S.actif],debout=eq.filter(i=>!cb.atb?.ko?.[i]),b=debout.includes(S.actif)||!debout.length?S.actif:debout.includes(a.j)?a.j:debout[0];for(const i of eq)if(!(S.joueurs[i].coeurs>0))S.joueurs[i].coeurs=3;
   for(const i of eq)S.joueurs[i].xp=xpDe(S.joueurs[i]);S.joueurs[b].monstres++;ev('victoire',{id:cb.id,boss:cb.id===sc.boss,j:b});if(cb.id===sc.boss)S.aides=debout.filter(i=>i!==b);else{const v=butin(ct.monstres[cb.id]),l=(debout.length?debout:[b]).map(i=>{const K=S.joueurs[i],y=xpDe(K);K.or=(K.or||0)+v;K.xp=y+v;if(cb.atb&&niveauDe(K.xp)>niveauDe(y))K.coeurs=Math.min(VIE,K.coeurs+2);return{j:i,v,xp:y,total:K.or}});ev('or',eq.length>1?{l}:{v,total:l[0].total,xp:cb.atb?l[0].xp:null})}
-  if(cb.id===sc.boss){S.vainqueur=b;trophees();if(sc.ultime&&ct.monstres[sc.ultime]&&S.histoire!==1){S.phase='espace';relever();S.espace={coque:COQUE,pilote:S.actif,balise:0,casse:0};ev('espace')}else{S.phase='fin';ev('fin')}return}
+  if(cb.id===sc.boss){S.vainqueur=b;trophees();if(sc.ultime&&ct.monstres[sc.ultime]&&S.histoire!==1){relever();S.quete={n:0};for(const j of S.joueurs)j.case='D';poserPlan();ev('espace')}else{S.phase='fin';ev('fin')}return}
   // robot de la Lune : l'équipe retrouve sa vie, le vainqueur gagne une arme ; le gardien d'une porte ouvre la zone suivante
   if(S.phase==='base'){const B=S.base,id=sc.base.armes[cb.id];B.vaincus[cb.id]=1;relever();if(id&&ct.cartes[id])recevoir(id,true,b);const z=sc.base.portes.filter(c=>B.c>=c).length;if(z>B.z){B.z=z;ev('zone',{z})}return}
   // récompense : une carte bonus du monde (ni piège, ni clé)
@@ -1042,7 +1047,8 @@ function agir(S0,a,ct){
   const total=Math.max(0,d-moins),options=accessibles(S,J,total,ct);ev('lancer',{d,moins,total});
   if(Object.keys(options).length){S.depl={total,options};S.etape='aller'}else{ev('bloque');S.etape='fini'}break}
  case'aller':{const p=S.depl?.options[a.c];if(!p||S.etape!=='aller')return S0;const m0=M();J.case=a.c;J.pas=(J.pas||0)+p.length;S.depl=null;S.etape='fini';S.decouvert=Math.max(decouvert(S),...p.map(decouvre));ev('aller',{chemin:p});
-  if(M()!==m0)ev('monde',{m:M()});const t=CASES[a.c][2];if(t==='j'&&(S.sol[a.c]||a.force))tirer(a.force);else if(t==='a')combattre(sc.boss);break}
+  if(S.quete){for(const c of p)if(c===S.quete.c){ev('plan',{n:S.quete.n,c});if(++S.quete.n>5){delete S.quete;S.phase='espace';relever();S.espace={coque:COQUE,pilote:S.actif,balise:0,casse:0};ev('fabrique');break}poserPlan()}if(S.phase==='espace')break}
+  if(M()!==m0)ev('monde',{m:M()});const t=CASES[a.c][2];if(t==='j'&&(S.sol[a.c]||a.force))tirer(a.force);else if(t==='a'&&!S.quete)combattre(sc.boss);break}
  case'piege':{if(!S.choix)return S0;const id=S.choix.id;S.choix=null;
   if(!a.foulard){subir(id);break}
   const f=J.inv.find(x=>aEffet(x,'refaire',ct));user(J,f);const n=S.pioches[M()].pop();remettre(id,M());if(n)reveler(n);break}
@@ -1776,7 +1782,7 @@ const viser=(...cs)=>{const b=boite(cs),tous=boite(S.joueurs.map(j=>j.case)),tie
  cam=v;plan(`translate(${v.x}px,${v.y}px) scale(${v.k})`)};
 // carrés jaunes déjà visités : vides comme les ronds
 const caseVide=(k,n='vide')=>`<img class="cv" data-c="${k}" src="${I('case_'+n)}" style="left:${pc(CASES[k][0])};top:${pc(CASES[k][1])}" alt="">`;
-const vider=()=>{const e=$('#vides');if(e&&!surLune())e.innerHTML=Object.keys(CASES).filter(k=>CASES[k][2]==='j'&&!S.sol[k]).map(k=>caseVide(k)).join('')};
+const vider=()=>{const e=$('#vides');if(e&&!surLune())e.innerHTML=Object.keys(CASES).filter(k=>CASES[k][2]==='j'&&!S.sol[k]).map(k=>caseVide(k)).join('')+(S.quete?`<div class="planQ" style="left:${pc(CASES[S.quete.c][0])};top:${pc(CASES[S.quete.c][1])}"><svg viewBox="-6 -4 112 108"><g fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${PIECESF.find(p=>p[0]===ORDREF[S.quete.n])[2]}</g></svg></div>`:'')};
 // pendant la marche : la position réelle du pion remplace celle déjà enregistrée
 const suivrePas=(i,k)=>{const j=S.joueurs[i],c=j.case;j.case=k;try{viser(k)}finally{j.case=c}};
 const suivre=()=>viser(S.joueurs[S.actif].case,...(S.etape==='aller'&&S.depl?Object.keys(S.depl.options):[]));
@@ -1794,7 +1800,7 @@ const stats=(t,x,plus='',J)=>`<div class="stats"><span>${ct.avance?heros(J,ct).a
 function panneau(){const p=$('#pan');if(!p)return;const sc=ct.scenarios[S.scenario],A=S.actif,J=S.joueurs[A],t=atouts(J,ct),pret=S.etape==='de'&&!S.combat&&!S.choix&&!Manettes.distant(A);
  const tro=i=>Object.keys(TROPHEES).filter(k=>S.trophees[k]===i).map(k=>`<button data-a="trophee:${k}" aria-label="${h(TROPHEES[k].nom)}"><img src="${I('t_'+k)}" alt=""></button>`).join('');
  const or=J.or||0,ach=peutAcheter(S),bourse=`<button class="bourse ${ach&&etal(S,ct).some(id=>enVente(J,id,ct)&&prix(id,ct)<=or)?'peut':''}" data-a="boutique" ${ach?'':'disabled'} aria-label="Boutique">${or}${piece}</button>`;
- p.innerHTML=`<div class="outils">${clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
+ p.innerHTML=`<div class="outils">${S.quete?ORDREF.map((k,i)=>`<div class="pas planI ${i<S.quete.n?'on':''}"><svg viewBox="-6 -4 112 108"><g fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round">${PIECESF.find(p=>p[0]===k)[2]}</g></svg></div>`).join(''):clesDe(sc,ct).map(c=>`<div class="pas ${S.passages[c]!=null?'on':''}"><img src="${image(c)}" alt="${h(ct.cartes[c].nom)}"></div>`).join('')}<button class="rond" data-a="menu" aria-label="Menu">${IC.menu}</button></div>
  <section class="actuel"><div class="tete grande"><div class="pitre" style="${Pitre.style(A)}"><img data-v="${A}" src="${Visages.fig(J,humeur(J))}" alt="">${Deguise.dessin(J,humeur(J))}</div></div><div class="id"><div class="nom"><b>${h(J.nom)}</b><div class="trs">${tro(A)}</div></div>${stats(t,exp(S,A),bourse,J)}</div><div class="cj" id="cj">${vie(J)}</div>
  <div class="menusP"><button class="btn" data-a="equipement">${IC.epee}<span>Équipement</span></button><button class="btn" data-a="inventaire">${IC.sac}<span>Inventaire</span>${Sac.nombre(J)?`<i>${Sac.nombre(J)}</i>`:''}</button></div></section>
  <section class="autres">${S.joueurs.map((j,i)=>i===A?'':`<button class="autre" data-a="voir:${i}"><div class="tete"><img data-v="${i}" src="${Visages.fig(j,humeur(j))}" alt=""></div><div><div class="nom"><b>${h(j.nom)}</b>${stats(atouts(j,ct),exp(S,i),'',j)}</div>${vie(j)}</div></button>`).join('')}</section>
@@ -4152,7 +4158,10 @@ addEventListener('blur',()=>Espace.geler());document.addEventListener('visibilit
 addEventListener('keydown',e=>{if(!Espace.e||!T[e.code])return;e.preventDefault();if(!e.repeat)Espace.presser(e.code,T[e.code])});addEventListener('keyup',e=>{if(Espace.doigts.delete(e.code))Espace.allumer()})}
 Object.assign(Anim,{
  // la victoire sur le Bébé Baveur ouvre la route de la Lune
- async espace(){arene.hidden=true;Musique.jouer('tour');await Histoire.jouer('espace');await Histoire.jouer('fabrique')},
+ async espace(){arene.hidden=true;Musique.jouer('tour');await Histoire.jouer('espace');$('.jeuM')||ecranJeu();dessiner();suivre()},
+ async fabrique(){Musique.jouer('tour');await Histoire.jouer('fabrique')},
+ // un morceau du plan est ramassé
+ async plan(x){viser(x.c);await dodo(500);const c=$('.planQ')||pionDe(x.j),q=centre(c);Bruit.fanfare();Fx.eclat(q.x,q.y,{n:60,c:['#9fd0ff','#fff','#4a90e8'],vit:9,haut:4});$('.planQ')?.remove();await dodo(700);const k='plan'+(x.n+1);if(!Histoire.prete(k)||Histoire.vue(k)){const[,n,p]=PIECESF.find(z=>z[0]===ORDREF[x.n]);await montrer(`<div class="planP seul"><svg viewBox="-6 -4 112 108"><g fill="none" stroke="#dff1ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${p}</g></svg><span>${n}</span></div>`,'leger',2200)}else await Histoire.jouer(k);dessiner()},
 });
 // ---------- Dernière ligne droite : la fusée file dans la ceinture d'astéroïdes ----------
 // Distances sur le même terrain que le dédale (480 de haut) ; la fusée reste à gauche, tout le reste défile.
@@ -4517,6 +4526,7 @@ Object.assign(Fin,{
 });
 // ---------- Gestes des histoires : château, imprimante 3D, comète, tourbillon, rajeunissement ----------
 const PIECESF=[['moteur','Moteur','<path d="M34 14h32l8 26H26z"/><path d="M30 40h40l12 34H18z"/><path d="M38 80l-6 14M50 80v16M62 80l6 14" />'],['ordinateur','Ordinateur de bord','<rect x="12" y="16" width="76" height="50" rx="6"/><path d="M24 30l10 9-10 9M42 50h20"/><path d="M8 84h84l-8-12H16z"/>'],['reservoir','Réservoir à carburant','<path d="M28 24q0-14 22-14t22 14v52q0 14-22 14T28 76z"/><path d="M28 34h44M28 66h44"/><path d="M50 42q-10 12 0 16 10-4 0-16z"/>'],['aile_g','Aile gauche','<path d="M78 10v66l-22-6-42 18q0-40 64-78z"/><path d="M66 30v36M50 44v28"/>'],['aile_d','Aile droite','<path d="M22 10v66l22-6 42 18q0-40-64-78z"/><path d="M34 30v36M50 44v28"/>'],['module','Module d’équipage','<path d="M50 6q34 30 34 78H16Q16 36 50 6z"/><circle cx="50" cy="46" r="15"/><path d="M30 84v-12h40v12"/>']];
+const ORDREF=['moteur','reservoir','aile_g','ordinateur','aile_d','module'];
 const CLIPSF={moteur:'72% 10% 0 10%',ordinateur:'0 24% 76% 24%',reservoir:'48% 27% 26% 27%',aile_g:'42% 70% 18% 0',aile_d:'42% 0 18% 70%',module:'22% 24% 50% 24%'};
 const COULP={papa:'#2f7de0',maman:'#e0457f',enfant1:'#2fae5c',enfant2:'#f59a23'};
 const svgImp=`<svg viewBox="0 0 260 300"><g ${_n}><path d="M34 20h192v40H34z" fill="#3a4150"/><g><circle cx="66" cy="40" r="15" fill="#2f7de0"/><circle cx="109" cy="40" r="15" fill="#e0457f"/><circle cx="152" cy="40" r="15" fill="#2fae5c"/><circle cx="195" cy="40" r="15" fill="#f59a23"/></g><rect x="14" y="60" width="232" height="228" rx="14" fill="#59626f"/><rect x="30" y="102" width="200" height="164" rx="8" fill="#10151f"/></g><g fill="#23160f"><circle cx="66" cy="40" r="4"/><circle cx="109" cy="40" r="4"/><circle cx="152" cy="40" r="4"/><circle cx="195" cy="40" r="4"/></g><rect x="34" y="106" width="192" height="156" rx="5" fill="url(#impL)"/><defs><linearGradient id="impL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f6ff" stop-opacity=".62"/><stop offset="1" stop-color="#8fc4ea" stop-opacity=".16"/></linearGradient></defs><rect x="60" y="240" width="140" height="11" rx="3" fill="#c9a24a" stroke="#23160f" stroke-width="4"/><g class="piIm"></g><g class="barIm"><path d="M34 132h192" stroke="#cfd6df" stroke-width="8"/><g class="buse"><path d="M114 116h32v30h-32z" fill="#e8edf3" stroke="#23160f" stroke-width="4"/><path d="M122 146h16l-5 11h-6z" fill="#ffb12e" stroke="#23160f" stroke-width="3"/></g></g><rect x="30" y="102" width="200" height="164" rx="8" fill="none" stroke="#23160f" stroke-width="5"/><path d="M48 116l24 0-34 60v-34z" fill="#fff" opacity=".16"/><rect x="28" y="69" width="86" height="25" rx="5" fill="#0c1220" stroke="#23160f" stroke-width="4"/><text class="pcIm" x="71" y="88" text-anchor="middle" font-family="Fira Sans,sans-serif" font-weight="700" font-size="18" fill="#7dff9a">Prête</text><circle cx="222" cy="81" r="8" fill="#ffd766" stroke="#23160f" stroke-width="4"/></svg>`;
@@ -4652,6 +4662,19 @@ Object.assign(Histoire,{
  async c_fondu(k='noir',s=1){let f=$('.scF',this.e);if(!f){f=document.createElement('div');f.className='scF';this.e.append(f);f.offsetWidth}const fin=k==='fin';if(!fin){this.fermer();f.style.background=k==='blanc'?'#fff':'#000'}f.style.transition=this.rapide?'none':`opacity ${s*VITESSE}s linear`;f.style.opacity=fin?0:1;await this.p(s*1000)},
 });
 {const v=Histoire.commande;Histoire.commande=function(c,p){if(PLEIN.has(c.c)&&this.vueC?.z>1)this.cadrer({},.35);return v.call(this,c,p)};for(const k of['plan','volume','fondu'])ETATS.add(k)}
+
+// ---------- Quête de la fusée, horloge, boucliers et couche ----------
+Object.assign(Histoire,{
+ // le plan de la fusée se complète, pièce après pièce
+ async c_piece(k){this.fermer();const i=ORDREF.indexOf(k);if(i<0)return;let m=$('.plansF .fuseeC',this.e);if(!m){const f=document.createElement('div');f.className='fuseeH posee plansF';f.innerHTML='<div class="fuseeC montage"></div>';$('.scP',this.e).prepend(f);m=f.firstChild}
+  const bout=k=>{const e=document.createElement('div');e.className='bout3';e.style.clipPath=`inset(${CLIPSF[k]})`;e.innerHTML=Fusee.svg;m.append(e);return e};m.innerHTML='';ORDREF.slice(0,i).forEach(bout);const e=bout(k);if(this.rapide)return;
+  Bruit.elan();await this.an(e,[{transform:'translate(-420px,-60px) scale(.3) rotate(-90deg)',opacity:0},{transform:'translate(-150px,-110px) scale(1.1) rotate(-20deg)',opacity:1,offset:.6},{transform:'none'}],700,{easing:'ease-in'});Bruit.clic();Bruit.o(150,80,.1,.5);const q=centre(m);Fx.eclat(q.x,q.y,{n:30,c:['#9fd0ff','#fff','#4a90e8'],vit:7});await this.p(500)},
+ c_heure(t){let d=$('.heureS',this.e);if(!/^\d/.test(t||''))return d?.remove();if(!d){d=document.createElement('div');d.className='heureS';this.e.append(d)}d.textContent=t.replace(':',' : ');if(this.rapide)return;for(const q of[0,.16])Bruit.o(1180,1180,.07,.14,'square',q);this.an(d,[{transform:'translateX(-50%) scale(1.5)'},{transform:'translateX(-50%)'}],260)},
+ // le bouclier imprimé se lève devant celui qui le porte
+ async c_bouclier(...l){l.pop();this.fermer();await Promise.all(l.filter(r=>FAMILLE.includes(r)).map(async(r,i)=>{const c=this.co(r);let b=$('.bclP',c);if(!b){b=document.createElement('div');b.className='bclP';b.innerHTML=BOUCLP(COULP[r]);c.append(b)}if(this.rapide)return;await this.p(i*160);Bruit.garde?.();await this.an(b,[{transform:'translateY(60%) scale(.4)',opacity:0},{transform:'translateY(-12%) scale(1.2)',opacity:1,offset:.6},{transform:'none'}],420)}))},
+ async c_couche(r){this.fermer();const c=this.co(r);if(!c||$('.coucheP',c))return;const d=document.createElement('div');d.className='coucheP';d.innerHTML=Perso.obj_couche?`<img src="${Perso.obj_couche}" alt="">`:OBJETS.couche;c.append(d);if(this.rapide)return;Bruit.pose();await this.an(d,[{transform:'translateY(70%) scale(.5)',opacity:0},{transform:'translateY(-8%) scale(1.1)',opacity:1,offset:.7},{transform:'none'}],420)},
+});
+for(const k of['piece','heure','bouclier','couche'])ETATS.add(k);
 // ---------- Cinématique : apparition du Bébé Baveur Ultime en 3D (30 s) ----------
 // Modèles « Ultime.glb » et « Extra-Plus.glb », convertis en img/ultime1.bin et ultime2.bin. Chaque image ne dépend que de l'instant t.
 const M4={mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
