@@ -530,7 +530,7 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.0.1';
+const VERSION='9.0.2';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -4902,7 +4902,7 @@ Object.assign(Studio,{
  // l'histoire livrée avec le fichier ; elle remplace la tienne seulement si tu n'y as rien changé
  monstres:()=>Essais.listes().monstres,
  origine:n=>typeof HISTOIRES_ESSAI==='object'?Histoire.completer(n,HISTOIRES_ESSAI[n-1]||''):null,
- async lireTexte(n=1){const e=this.origine(n),k=n>1?n:'',lu=c=>Coffre.tx('histoire','readonly',s=>s.get(c)).catch(()=>null),t=await lu('texte'+k),b=await lu('base'+k);if(e&&e!==b){if(t&&t!==e)await Coffre.poser('histoire','avant'+k,t).catch(()=>{});await Coffre.poser('histoire','base'+k,e).catch(()=>{});await Coffre.poser('histoire','texte'+k,e).catch(()=>{});return e}return t?Histoire.completer(n,t):null},
+ async lireTexte(n=1){const e=this.origine(n),k=n>1?n:'',lu=c=>Promise.race([Coffre.tx('histoire','readonly',s=>s.get(c)).catch(()=>null),new Promise(r=>setTimeout(r,2500,null))]),t=await lu('texte'+k),b=await lu('base'+k);if(e&&e!==b){if(t&&t!==e)await Coffre.poser('histoire','avant'+k,t).catch(()=>{});await Coffre.poser('histoire','base'+k,e).catch(()=>{});await Coffre.poser('histoire','texte'+k,e).catch(()=>{});return e}return t?Histoire.completer(n,t):null},
  // tout ce qui a été changé, en un seul fichier
  async retours(textes,notes){const F=[],E=new TextEncoder,t=await Coffre.tout('bruits'),src=[];for(const n in textes)F.push([`histoire${n>1?'_'+n:''}.txt`,E.encode(textes[n])]);F.push(['commentaires.txt',E.encode('\ufeff'+notes)]);for(const k in t)if(k.startsWith('choix:')){const n=k.slice(6),s=t[k].source||{};F.push([n+'.wav',new Uint8Array(t[k].data)]);src.push([n,s.nom,s.auteur,s.lien].filter(Boolean).join(' | '))}if(src.length)F.push(['sources.txt',E.encode(src.join('\n')+'\n')]);F.push(['reglages.json',E.encode(JSON.stringify({version:VERSION,sons:mem.get('sons'),gains:mem.get('gains'),aRefaire:mem.get('aRefaire')}))]);return Banque.zip(F)},
  version:()=>VERSION,
