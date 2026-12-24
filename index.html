@@ -534,7 +534,7 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.1';
+const VERSION='9.1.1';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -1180,6 +1180,8 @@ const Musique={
  volumes(k,n){if(k){this.vol[k]=n;mem.set('volumes',this.vol)}if(this.gMus){this.gMus.gain.value=this.vol.mus/100;Bruit.eff.gain.value=this.vol.eff/100}},
  niveau(v){const k=v.d?Math.min(1,(performance.now()-v.t0)/1000/v.d):1;return v.de+(v.vers-v.de)*k},
  fondre(v,vers,d=this.FONDU){vers*=v.k||1;v.de=this.niveau(v);v.vers=vers;v.t0=performance.now();v.d=d;clearTimeout(v.fin);
+  // un fondu jusqu'au silence met le morceau en pause : il repart là où il s'était arrêté
+  if(vers&&v===this.m[0]&&this.src&&!this.enJingle&&v.a.paused)v.a.play().catch(()=>{});
   if(v.g){const c=Bruit.c.currentTime,p=v.g.gain;p.cancelScheduledValues(c);p.setValueAtTime(v.de,c);p.linearRampToValueAtTime(vers,c+d)}
   if(!vers)v.fin=setTimeout(()=>v.a.pause(),d*1000+40)},
  // la musique d'un monde reprend là où elle s'était arrêtée ; les autres repartent du début
@@ -4752,7 +4754,7 @@ Object.assign(Histoire,{
   // le bouton « passer » ne saute que la cinématique
   let coupe=false;const x=$('.scX',e),vieux=x.onclick;x.onclick=v=>{v.stopPropagation();coupe=true};const M=Musique,mu=M.pret&&M.m[0];if(mu&&M.src)M.fondre(mu,0,2);let son=null;const orch=!!Bruit.ech.cine_ultime||Bruit.siens.has('cine_ultime'),F=orch?[]:[...Cine.SONS].sort((a,b)=>a[0]-b[0]),t0=this.h();
   while(!this.saut&&!coupe){const t=(this.h()-t0)/1000;if(t>=Cine.DUREE)break;if(this.enPause){son?.stop(.08);son=null}else{if(orch&&!son)son=Bruit.piste('cine_ultime',{de:t});while(F.length&&F[0][0]<=t)F.shift()[1]();Cine.rendre(t);if(t>28.5&&!this.boumC){this.boumC=true;Fx.eclat(LARG*.62,HAUT*.55,{n:60,c:COUL.or,vit:14,haut:4})}}await new Promise(r=>requestAnimationFrame(r))}
-  if(this.saut||coupe)son?.stop(.4);this.boumC=false;x.onclick=vieux;poser();e.classList.remove('enCine');if(mu&&M.src&&!this.o?.studio)M.fondre(mu,.35,1);if(!this.saut)await this.an(c,[{opacity:1},{opacity:0}],600,{fill:'forwards'});c.remove();if(!this.o?.studio){Cine.x.g.getExtension('WEBGL_lose_context')?.loseContext();Cine.x=null}},
+  if(this.saut||coupe)son?.stop(.4);this.boumC=false;x.onclick=vieux;poser();e.classList.remove('enCine');if(mu&&M.src&&!this.o?.fige)M.fondre(mu,.35,1);if(!this.saut)await this.an(c,[{opacity:1},{opacity:0}],600,{fill:'forwards'});c.remove();if(!this.o?.studio){Cine.x.g.getExtension('WEBGL_lose_context')?.loseContext();Cine.x=null}},
 });
 ETATS.add('cinematique');
 // ---------- Le Bébé Baveur Ultime (1) et Extra-Plus (2), en 3D dans les scènes et les combats ----------
