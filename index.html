@@ -570,10 +570,66 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 .grimM{background:url(img/grim_page.webp) 50% 0/100% 100%;color:#3a2010;font:400 20px/1.35 'IM Fell English','Lora',serif;padding:26px 24px 30px!important;display:flex!important;flex-direction:column;gap:14px;position:relative}.grimM h2{font-size:28px}.grimM .recG{font-size:21px;margin:0}.grimM .lettG{width:104px;height:104px;margin:4px 11px 2px 0}.grimM .tigeG{display:none!important}.grimM .numG{position:static;align-self:flex-end}.grimM .forG li{font-size:17px}.grimM .forG h3{font-size:19px}.grimM .cadG{margin:6px 8px}.grimM .gravG{width:100%}.grimM .ornG{height:24px}.grimM .tabG.t2 button{font-size:16px;min-height:44px}
 .grimM>*{flex:none}.grimM .tabG{flex:none}.mL.grimM p{opacity:1;color:#3a2010}.grimM .cadG{align-self:stretch}
 #man footer:has([data-m="ouvrir:grim"]) .btn{flex-direction:column;gap:1px;height:62px;font-size:14px;padding:0 2px}#man footer:has([data-m="ouvrir:grim"]) .btn i{position:absolute;right:3px;top:-7px}
+/* ---------- Menus et affichages façon jeu de rôle des années 90 : fenêtres bleues à bord clair, texte blanc, main qui montre ----------
+   Les cartes, le plateau, le grimoire et les objets de décor gardent leur propre style. */
+:root{--ff:linear-gradient(155deg,#0a5cc0,#0a2f9c 30%,#001b85 52%,#000223);--or:var(--ff);--encre:#fff;--trait:#e9edf6;--bordF:3px solid #e9edf6;--liseF:0 0 0 2px #5b6480,inset 0 0 0 2px #7f88a6;--ombT:2px 2px 0 #0a0c1c;--ti:'Fira Sans',Arial,sans-serif;--jaune:#ffe95a;--cyan:#4fd6d2}
+.carte,.livG,.grimM{--ti:'Lora',Georgia,serif;--encre:#3a1f0e;--trait:#e2a83e}
+.areuh,.onoma,.bulle{--encre:#3a1f0e}
+.ff,.panA,.barre,.actuel,.autre,.feuille.param,.feuille.equipF,.photo-j,.colJ,.progres,.appelQ,.appelR>div,.fuiteQ,.relais,#avis,.revele,.avoir,.rouleau,.btn,.feuille>.col,.acc>.col,.lance,.commandes button,.mSuite,.mA,.mV button,.mQ button,.mE,.nomA{background:var(--ff);border:var(--bordF);border-radius:12px;box-shadow:var(--liseF),0 8px 18px rgba(0,0,0,.45);color:#fff;text-shadow:var(--ombT)}
+.ff{border-width:4px}
+/* boutons seuls : une petite fenêtre */
+.btn,.btn.clair{color:#fff;font-weight:600}.btn:active{transform:none;filter:brightness(1.35);box-shadow:var(--liseF)}.btn.on{outline:0;color:var(--jaune)}.btn:disabled{color:#8e95ad;filter:none;opacity:1}
+/* listes : les lignes d'une même fenêtre */
+.feuille>.col,.acc>.col{gap:2px;padding:14px 18px 14px 66px}.feuille>.col{width:400px;margin:auto}.acc .col{width:360px}
+.feuille>.col .btn,.acc>.col .btn,.menuA .btn{background:none;border:0;box-shadow:none;justify-content:flex-start;min-height:52px;padding:0 6px;border-radius:4px;font-size:25px}.acc>.col .btn.grand{font-size:29px}
+.feuille>.col .btn:active,.acc>.col .btn:active,.menuA .btn:active{color:var(--jaune)}
+.rond{color:#fff;background:var(--ff);border:2px solid #e9edf6;border-radius:9px;box-shadow:0 0 0 1px #5b6480}.rond:active{filter:brightness(1.4)}
+.champ{color:#fff;background:#020a3c;border:2px solid #aab4d0;border-radius:7px;text-shadow:var(--ombT)}.champ option{color:#fff;background:#001b85}
+/* bandeaux */
+.rouleau{aspect-ratio:auto;min-height:54px;padding:6px 32px}.rouleau.geant{min-height:140px;border-width:5px;border-radius:16px;filter:none;box-shadow:0 0 0 3px #5b6480,inset 0 0 0 3px #7f88a6,0 16px 34px rgba(0,0,0,.6)}
+.chasseur .rouleau{min-height:84px;filter:none}.chasseur img,.gain img,.lots img{border-color:#e9edf6}
+#avis{font-weight:600;font-size:20px}
+.revele{border-width:4px}.revele.faible b{color:#8df07f}.revele.resiste b,.revele.brule b{color:#ff8a7a}.revele.protege b{color:#8fd4ff}.revele.rien b{color:#c3cadc}.revele span{color:#fff}.revele.faible,.revele.resiste,.revele.brule,.revele.protege,.revele.rien{background:var(--ff)}.revele img{border-radius:6px}
+/* portraits et vignettes */
+.tete,.actuel .tete.grande,.vign,.autre .tete,.objE img,.parE{border-radius:7px}.tete{border-color:#e9edf6}.vign{background:#020a3c;border-color:#aab4d0}.vign img{border-radius:4px}.vign.nomme img{border-radius:4px 4px 0 0}.vign.eqp,.vign.on{box-shadow:0 0 0 3px var(--jaune);outline:0}.vign i{border-radius:5px;background:#001b85}
+/* panneau du plateau */
+.jeuM{background:#00031c}#pan{border-left:0;box-shadow:inset 3px 0 #5b6480}.autre{padding:6px 10px 6px 6px}.autre b,.id b,.barre>b,.bm>b{font-weight:600}.pas{border-color:#7f88a6;border-radius:6px}.id>b{color:#fff}
+.vieB em,.stats,.autre .vieB em{color:var(--cyan)}.stats span{color:#fff}
+.bourse{border-radius:8px;border:2px solid #aab4d0;background:#020a3c;color:#fff}.bourse.peut{background:var(--ff);border-color:#e9edf6;color:var(--jaune)}.avoir{color:#fff}
+.lance{border-radius:14px;color:#8e95ad;opacity:1}.lance.pret{background:var(--ff);color:#fff;box-shadow:var(--liseF),0 0 24px #7fb0ff;animation:none}.lance:not(.pret) .fc{opacity:.45}
+/* combat */
+.barre,.panA{border-width:4px}.menuA{padding:10px 12px 10px 14px;gap:0 6px}.menuA .btn{height:58px;font-size:26px;padding-left:44px;gap:0;color:#fff;font-weight:600}.menuA .btn>.ic,.menuA .btn>svg,.menuA .btn>img{display:none}.menuA .btn:disabled{color:#7d86a5;filter:none}.menuA.pret{border-color:#fff;box-shadow:var(--liseF),0 0 24px #7fb0ff}
+.nomA{border-radius:9px;height:42px;top:-48px;color:#fff;border-width:2px}
+.jau{border-radius:4px;background:#0a0c1c;border:2px solid #e9edf6;box-shadow:0 0 0 1px #5b6480}.jau i{background:linear-gradient(90deg,#1466ff,#bed5ff)}.jau.faibleV i{background:linear-gradient(90deg,#d01818,#ffb0a0)}.bm .pv i{background:linear-gradient(90deg,#1466ff,#bed5ff)}
+.jau.temps{height:16px}.equipe .rangA .temps{height:16px}.jau.temps i{background:linear-gradient(#f4f7ff,#8d97b8)}.jau.temps.plein i{background:linear-gradient(#fff9b0,#f2b90c)}.jau.temps.plein{box-shadow:0 0 0 1px #5b6480}.jau.temps.alerte i{background:linear-gradient(#ffc27a,#ff6a1e)}
+.rangA.sel{background:none;box-shadow:none}.rangA.sel b{color:var(--jaune)}.choisit::before{border-top-color:#fff}
+.pop{text-shadow:4px 0 0 #0a1a5c,-4px 0 0 #0a1a5c,0 4px 0 #0a1a5c,0 -4px 0 #0a1a5c,0 7px 0 #0a1a5c,0 0 22px #000;color:#fff}.pop.bien{color:#a5ff9a;text-shadow:4px 0 0 #0c4a1c,-4px 0 0 #0c4a1c,0 4px 0 #0c4a1c,0 -4px 0 #0c4a1c,0 7px 0 #0c4a1c,0 0 22px #000}
+.deB span{color:#fff}
+.fuiteQ{border-width:4px;max-width:800px}.fuiteQ b,.fuiteQ .btn{font-weight:600}.fuiteQ b{color:var(--jaune)}
+.fuiteQ .duo .btn,.appelQ .duo .btn,.appelR .duo .btn{background:none;border:0;box-shadow:none;font-size:29px;width:190px;padding-left:54px;justify-content:flex-start}
+/* fenêtres */
+.feuille.param,.feuille.equipF{border-width:4px;border-radius:14px}.feuille h2,.photo-j h2,.progres h2{color:#fff;font-weight:600}.colE h3{color:var(--cyan)}.bilan b,.progres h2 b,.xp b{color:#fff}
+.objE{background:none;border:2px solid transparent;border-radius:7px}.objE.on{background:none;border-color:var(--jaune);box-shadow:none}.objE.on b{color:var(--jaune)}.objE span{color:#fff}
+.onglets,.sonsT thead th{background:#00137a}.onglets button{border-radius:7px;background:#020a3c;border-color:#aab4d0;color:#fff}.onglets button.on,.tri .on,.puces .on,.choixH button.on{background:#e9edf6;color:#001b85;border-color:#fff;text-shadow:none}
+.sonsT thead th{color:var(--cyan);border-bottom-color:#aab4d0}.sonsT td{color:#fff}.sonsT .tien{color:var(--jaune)}
+.volumes input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#1466ff,#bed5ff);border-color:#e9edf6}.volumes input::-webkit-slider-thumb{background:#fff;border-color:#5b6480}
+.choixH{color:#fff;text-shadow:var(--ombT)}.choixH button,.choixM button{border-radius:9px;background:var(--ff);text-shadow:none}
+.heros .fig{border-color:#e9edf6;border-radius:12px;background:var(--ff)}.heros.vide{border-color:#e9edf6;border-radius:12px}
+.colJ b,.colJ em{color:#fff}.colJ em{font-weight:600}
+.commandes button{border-radius:14px}.commandes>button{color:#fff}.commandes .on{filter:brightness(1.5)}.relais b{color:#fff}.routeV{background:#0a0c1c;border-color:#5b6480}.routeV i{background:linear-gradient(90deg,#1466ff,#bed5ff)}
+.portrait{border-color:#e9edf6;box-shadow:0 0 0 4px #5b6480,0 18px 34px rgba(0,0,0,.6)}
+.ate{background:#000a4a}.monde,.tri{border-color:#aab4d0;border-radius:9px}
+/* la main */
+#mainF{position:fixed;left:0;top:0;width:58px;height:40px;z-index:95;pointer-events:none;transition:transform .09s linear;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}#mainF svg{display:block;width:100%;height:100%}
+.colJ,.appelR .oui,.appelR .non{border-color:#e9edf6}.inter i{border-radius:8px;background:#020a3c;border-color:#aab4d0}.inter i:after{border-radius:5px}.inter input:checked+i{background:#1466ff;border-color:#fff}
+.menuA .rond{border-radius:9px}
+.mI,.mP{border-radius:12px;border-color:#aab4d0}
+.mMap{border-color:#e9edf6}.mDe span{color:#fff}
+.btn.clair{background:var(--ff)}.mE{padding:8px 14px}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.7.1';
+const VERSION='9.8';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -5512,4 +5568,40 @@ Object.assign(actions,{
 });
 
 (async()=>{if(MANETTE)return Manette.demarrer();Fx.init();S=mem.get('partie');if(S&&(!S.joueurs||!S.joueurs[0].case))S=null;try{majContenu(await Coffre.tout('contenu'));await Histoire.charger();await Visages.charger();await Musique.charger()}catch(e){}if(window.MODE==='studio'||location.hash==='#studio')return Studio.demarrer();accueil();Manettes.ouvrir();try{if(sessionStorage.getItem('maj')){sessionStorage.removeItem('maj');avertir('Version '+VERSION+' installée')}}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})})();
+// ---------- La main qui montre et les sons de menu ----------
+// La main se pose sur le premier choix d'un menu, puis suit le doigt, la souris ou les flèches du clavier. Un seul toucher suffit toujours.
+Object.assign(Bruit,{
+ curseur(){this.o(1568,1568,.035,.15,'square');this.o(2349,2349,.06,.11,'triangle',.028)},
+ valide(){this.o(1568,1568,.035,.15,'square');this.o(2093,2093,.05,.14,'square',.04);this.o(3136,3136,.08,.07,'triangle',.075)},
+ retour(){this.o(1175,1175,.04,.14,'square');this.o(784,740,.075,.14,'square',.04)},
+ refus(){this.o(165,160,.09,.24,'square');this.o(165,155,.13,.24,'square',.12)},
+ memoire(){[784,988,1175,1568,1976,2349].forEach((f,i)=>this.o(f,f,.16,.1,'triangle',i*.055));this.o(3136,3136,.4,.05,'sine',.34)},
+});
+const MainF={
+ e:null,sur:null,son:0,
+ // les menus où la main se pose, du plus haut au plus bas
+ MENUS:['.fuiteQ .btn','.appelR .btn','.appelQ .btn','.feuille>.col .btn','.menuA .btn','.acc>.col .btn'],
+ libre:b=>!!b&&b.isConnected&&!b.disabled&&b.getClientRects().length>0,
+ menu(){for(const s of this.MENUS){const l=[...document.querySelectorAll(s)].filter(this.libre);if(l.length)return couche.childElementCount&&!l[0].closest('#couche')&&$('.voile',couche)?[]:l}return[]},
+ poser(b,bruit){this.sur=b;if(!this.e){this.e=document.createElement('div');this.e.id='mainF';this.e.innerHTML='<svg viewBox="0 0 116 80"><g stroke="#1b2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 26 26 20v46L4 60z" fill="#3f63d8"/><path d="M24 18q14-12 32-9l12 5 40 5q7 2 7 9t-7 8l-32 1q6 6 2 12 4 6-1 11 1 6-5 9-6 6-20 6-18 0-28-9z" fill="#fbfcff"/><path d="M76 37 54 38M78 49H60M77 60H62" fill="none"/></g><path d="M34 60q10 7 26 7" fill="none" stroke="#b9c4e6" stroke-width="5" stroke-linecap="round"/></svg>';document.body.append(this.e)}
+  const r=b.getBoundingClientRect(),k=document.body.getBoundingClientRect(),z=k.width/document.body.offsetWidth||1,x=(r.left-k.left)/z,y=(r.top-k.top)/z,liste=b.matches(this.MENUS.join(','));
+  this.e.style.display='';this.e.style.transform=`translate(${Math.max(0,x-(b.closest('.menuA')?22:b.closest('.duo')?10:62))}px,${y+r.height/z/2-18}px)`;if(bruit)this.jouer('curseur')},
+ cacher(){this.sur=null;if(this.e)this.e.style.display='none'},
+ jouer(n){if(Histoire.e)return;this.son=performance.now();Bruit.reveil?.();Bruit[n]()},
+ maj(){const l=this.menu();if(!l.length)return this.cacher();if(!l.includes(this.sur))this.poser(l.find(b=>b.matches('.grand'))&&!l[0].closest('.duo')?l.find(b=>b.matches('.grand')):l[0]);else this.poser(this.sur)},
+ demander(){if(this.dem)return;this.dem=requestAnimationFrame(()=>{this.dem=0;this.maj()})},
+};
+{const RETOUR=/^(fermer|fermerSons|fermerBoutique|fermerBanque|fermerG|accueil|retour|saut|atbListe:$)/,bouton=e=>e.target.closest?.('button,label.btn,select,label.inter');
+ document.addEventListener('pointerdown',e=>{const b=bouton(e)||document.elementFromPoint(e.clientX,e.clientY)?.closest?.('button');if(!b||b.closest('.scene,.vol,.livG')||b.classList.contains('fondV'))return;const a=b.dataset.a||b.dataset.m||'';
+  if(b.disabled)return MainF.jouer('refus');if(MainF.menu().includes(b))MainF.poser(b);
+  const l=b.classList.contains('lance')&&!b.classList.contains('pret');MainF.jouer(l?'refus':RETOUR.test(a)||/^Retour/.test(b.getAttribute('aria-label')||'')||/^(Non|Rester|Quitter|Fermer|Retour)$/.test(b.textContent.trim())?'retour':/^(sauver|charger):/.test(a)?'memoire':/^(lancerPartie|reprendre|acheter|user|atb:|fuirOui)/.test(a)?'valide':'curseur')},true);
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=bouton(e);if(b&&b!==MainF.sur&&MainF.menu().includes(b))MainF.poser(b,true)});
+ document.addEventListener('keydown',e=>{if(Histoire.e||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox')return;const l=MainF.menu();if(!l.length)return;const i=Math.max(0,l.indexOf(MainF.sur));
+  if(e.key==='Enter'&&MainF.libre(MainF.sur)&&l.includes(MainF.sur)){e.preventDefault();MainF.jouer('valide');return MainF.sur.click()}
+  const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D)return;e.preventDefault();const c=b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=c(l[i]);
+  // le voisin dans cette direction ; au bout, on revient de l'autre côté
+  const P=l.filter(b=>b!==l[i]).map(b=>{const[u,v]=c(b),dx=u-x,dy=v-y;return{b,av:dx*D[0]+dy*D[1],cote:Math.abs(dx*D[1])+Math.abs(dy*D[0])}}),v=P.filter(p=>p.av>8).sort((p,q)=>p.av+p.cote*3-q.av-q.cote*3)[0]||P.filter(p=>p.cote<30).sort((p,q)=>p.av-q.av)[0];if(v)MainF.poser(v.b,true)});
+ new MutationObserver(m=>{if(m.some(x=>x.target!==MainF.e&&!MainF.e?.contains(x.target)))MainF.demander()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','hidden']});addEventListener('resize',()=>MainF.demander());
+ // un bouton vient de sonner : son ancien clic se tait
+ for(const n of['clic','carte']){const f=Bruit[n];Bruit[n]=function(...a){if(n==='clic'&&performance.now()-MainF.son<260)return;return f.apply(this,a)}}}
 </script></body></html>
