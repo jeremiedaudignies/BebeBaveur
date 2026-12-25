@@ -626,10 +626,12 @@ html:has(body.man){padding:0;background:#0d1a38}body.man{position:static;transfo
 .mI,.mP{border-radius:12px;border-color:#aab4d0}
 .mMap{border-color:#e9edf6}.mDe span{color:#fff}
 .btn.clair{background:var(--ff)}.mE{padding:8px 14px}
+.menuA .listeA{padding-left:34px}
+@media(hover:hover) and (pointer:fine){html,body,button,label,select,.scene,.finale{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='32' viewBox='0 0 116 80'%3E%3Cg stroke='%231b2140' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M4 26 26 20v46L4 60z' fill='%233f63d8'/%3E%3Cpath d='M24 18q14-12 32-9l12 5 40 5q7 2 7 9t-7 8l-32 1q6 6 2 12 4 6-1 11 1 6-5 9-6 6-20 6-18 0-28-9z' fill='%23fbfcff'/%3E%3Cpath d='M76 37 54 38M78 49H60M77 60H62' fill='none'/%3E%3C/g%3E%3C/svg%3E") 45 11,pointer!important}}
 </style></head><body><div id="app"></div><div id="arene" hidden></div><div id="couche"></div><canvas id="fx"></canvas><div id="avis" role="status"></div>
 <script>
 const MANETTE=typeof location==='undefined'?'':/^#manette=(\w+)/.exec(location.hash)?.[1]||'';
-const VERSION='9.8';
+const VERSION='9.8.1';
 // ---------- Contenu du jeu : cartes, monstres, trophées, scénario ----------
 const C=(nom,cat,texte,effets,plus)=>Object.assign({type:'carte',nom,cat,texte,effets},plus||{});
 const SENS="+2 points d'attaque sur créatures sensibles";
@@ -5580,23 +5582,24 @@ Object.assign(Bruit,{
 const MainF={
  e:null,sur:null,son:0,
  // les menus où la main se pose, du plus haut au plus bas
- MENUS:['.fuiteQ .btn','.appelR .btn','.appelQ .btn','.feuille>.col .btn','.menuA .btn','.acc>.col .btn'],
+ MENUS:['.fuiteQ .btn','.appelR .btn','.appelQ .btn','.feuille>.col .btn','#couche .carteF>.btn','#couche .carteF .duo .tete','#couche .parE','#couche .objE','#couche .sacI .vign','#couche .onglets button',
+  '.echoppe .etalB .btn','.menuA .listeA .vign','.menuA .btn','.prep .ligneP .btn','.acc>.col .btn','.jeuM .lance.pret','.mA','.mI[data-m]','.mD .btn','.mQ button','.mDe'],
  libre:b=>!!b&&b.isConnected&&!b.disabled&&b.getClientRects().length>0,
- menu(){for(const s of this.MENUS){const l=[...document.querySelectorAll(s)].filter(this.libre);if(l.length)return couche.childElementCount&&!l[0].closest('#couche')&&$('.voile',couche)?[]:l}return[]},
+ menu(){for(const s of this.MENUS){if(Histoire.e||Grimoire.e)break;const l=[...document.querySelectorAll(s)].filter(this.libre);if(!l.length)continue;if(couche.childElementCount&&!l[0].closest('#couche'))return[];if(typeof occupe!=='undefined'&&occupe&&l[0].closest('.jeuM'))return[];return l}return[]},
  poser(b,bruit){this.sur=b;if(!this.e){this.e=document.createElement('div');this.e.id='mainF';this.e.innerHTML='<svg viewBox="0 0 116 80"><g stroke="#1b2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 26 26 20v46L4 60z" fill="#3f63d8"/><path d="M24 18q14-12 32-9l12 5 40 5q7 2 7 9t-7 8l-32 1q6 6 2 12 4 6-1 11 1 6-5 9-6 6-20 6-18 0-28-9z" fill="#fbfcff"/><path d="M76 37 54 38M78 49H60M77 60H62" fill="none"/></g><path d="M34 60q10 7 26 7" fill="none" stroke="#b9c4e6" stroke-width="5" stroke-linecap="round"/></svg>';document.body.append(this.e)}
-  const r=b.getBoundingClientRect(),k=document.body.getBoundingClientRect(),z=k.width/document.body.offsetWidth||1,x=(r.left-k.left)/z,y=(r.top-k.top)/z,liste=b.matches(this.MENUS.join(','));
-  this.e.style.display='';this.e.style.transform=`translate(${Math.max(0,x-(b.closest('.menuA')?22:b.closest('.duo')?10:62))}px,${y+r.height/z/2-18}px)`;if(bruit)this.jouer('curseur')},
+  const r=b.getBoundingClientRect(),k=document.body.getBoundingClientRect(),z=k.width/document.body.offsetWidth||1,x=(r.left-k.left)/z,y=(r.top-k.top)/z,rang=b.matches('.feuille>.col .btn,.acc>.col .btn'),bord=b.matches('.menuA .btn,.duo .btn'),x0=bord?x-(b.closest('.menuA')?22:10):rang?x-62:x-46;
+  this.e.style.display='';this.e.style.transform=`translate(${Math.max(-6,x0)}px,${y+r.height/z/2-18}px)`;if(bruit)this.jouer('curseur')},
  cacher(){this.sur=null;if(this.e)this.e.style.display='none'},
  jouer(n){if(Histoire.e)return;this.son=performance.now();Bruit.reveil?.();Bruit[n]()},
- maj(){const l=this.menu();if(!l.length)return this.cacher();if(!l.includes(this.sur))this.poser(l.find(b=>b.matches('.grand'))&&!l[0].closest('.duo')?l.find(b=>b.matches('.grand')):l[0]);else this.poser(this.sur)},
+ maj(){const l=this.menu();if(!l.length)return this.cacher();if(!l.includes(this.sur))this.poser(l.find(b=>b.matches('.on'))||l.find(b=>b.matches('.grand')&&!b.closest('.duo'))||l[0]);else this.poser(this.sur)},
  demander(){if(this.dem)return;this.dem=requestAnimationFrame(()=>{this.dem=0;this.maj()})},
 };
 {const RETOUR=/^(fermer|fermerSons|fermerBoutique|fermerBanque|fermerG|accueil|retour|saut|atbListe:$)/,bouton=e=>e.target.closest?.('button,label.btn,select,label.inter');
  document.addEventListener('pointerdown',e=>{const b=bouton(e)||document.elementFromPoint(e.clientX,e.clientY)?.closest?.('button');if(!b||b.closest('.scene,.vol,.livG')||b.classList.contains('fondV'))return;const a=b.dataset.a||b.dataset.m||'';
-  if(b.disabled)return MainF.jouer('refus');if(MainF.menu().includes(b))MainF.poser(b);
+  if(b.disabled)return MainF.jouer('refus');MainF.poser(b);clearTimeout(MainF.att);MainF.att=setTimeout(()=>MainF.maj(),700);
   const l=b.classList.contains('lance')&&!b.classList.contains('pret');MainF.jouer(l?'refus':RETOUR.test(a)||/^Retour/.test(b.getAttribute('aria-label')||'')||/^(Non|Rester|Quitter|Fermer|Retour)$/.test(b.textContent.trim())?'retour':/^(sauver|charger):/.test(a)?'memoire':/^(lancerPartie|reprendre|acheter|user|atb:|fuirOui)/.test(a)?'valide':'curseur')},true);
  document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=bouton(e);if(b&&b!==MainF.sur&&MainF.menu().includes(b))MainF.poser(b,true)});
- document.addEventListener('keydown',e=>{if(Histoire.e||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox')return;const l=MainF.menu();if(!l.length)return;const i=Math.max(0,l.indexOf(MainF.sur));
+ document.addEventListener('keydown',e=>{if(Histoire.e||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox')return;const l=MainF.menu();if(!l.length)return;const i=Math.max(0,l.indexOf(MainF.sur));if(e.key==='Enter'&&document.activeElement?.matches?.('button:focus-visible'))return;
   if(e.key==='Enter'&&MainF.libre(MainF.sur)&&l.includes(MainF.sur)){e.preventDefault();MainF.jouer('valide');return MainF.sur.click()}
   const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D)return;e.preventDefault();const c=b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=c(l[i]);
   // le voisin dans cette direction ; au bout, on revient de l'autre côté
